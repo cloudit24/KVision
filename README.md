@@ -404,6 +404,14 @@ If **Stream Encryption** is enabled on the recorder (*Configuration → Network 
 
 Note: encrypted channels are decoded by the SDK on the CPU, without GPU acceleration, so big grids of encrypted cameras use noticeably more CPU. Recorders with an empty **Stream key** keep the GPU-accelerated RTSP path. Clip downloads and thumbnails of encrypted recorders are not decrypted yet.
 
+### 🖼️ Video Fit (Fill / Fit / Stretch)
+
+Cameras rarely share one shape (16:9, 4:3, panoramic). *Settings → Video fit* decides how each tile shows them:
+
+* **Fill** (default): every tile is filled, with no black bars and no distortion; the edges of differently shaped cameras are cropped.
+* **Fit**: the whole picture is visible, with black bars.
+* **Stretch**: fills the tile but distorts the picture (the behaviour before this setting existed).
+
 ### 🌐 Remote Recorders (WAN / NAT / Internet) & Port Forwarding Guide
 
 > [!WARNING]

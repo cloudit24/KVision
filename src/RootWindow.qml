@@ -411,6 +411,7 @@ ApplicationWindow {
         property bool enableDiagnosticLogs: false
         property bool checkForUpdatesEnabled: true
         property bool muteUpdateGlow: false
+        property string videoFillMode: "fill"   // "fill" | "fit" | "stretch"
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
     }
@@ -507,6 +508,13 @@ ApplicationWindow {
         var diskMuteUpdateGlow = Context.readSetting("", "muteUpdateGlow", false);
         if (generalSettings.muteUpdateGlow !== diskMuteUpdateGlow) {
             generalSettings.muteUpdateGlow = diskMuteUpdateGlow;
+        }
+        var diskVideoFillMode = String(Context.readSetting("", "videoFillMode", "fill"));
+        if (diskVideoFillMode !== "fit" && diskVideoFillMode !== "stretch") {
+            diskVideoFillMode = "fill";
+        }
+        if (generalSettings.videoFillMode !== diskVideoFillMode) {
+            generalSettings.videoFillMode = diskVideoFillMode;
         }
     }
 
@@ -3138,6 +3146,7 @@ ApplicationWindow {
         Context.writeSetting("", "enableDiagnosticLogs", generalSettings.enableDiagnosticLogs);
         Context.writeSetting("", "checkForUpdatesEnabled", generalSettings.checkForUpdatesEnabled);
         Context.writeSetting("", "muteUpdateGlow", generalSettings.muteUpdateGlow);
+        Context.writeSetting("", "videoFillMode", generalSettings.videoFillMode);
         Context.writeSetting("", "language", Context.getLanguage());
 
         Context.writeSetting("Hikvision", "recordersJson", rootWindow.hikvisionRecordersJson);

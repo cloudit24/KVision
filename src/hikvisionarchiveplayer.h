@@ -29,6 +29,8 @@ class HikvisionArchivePlayer : public QQuickPaintedItem
     // Hikvision "Stream Encryption" verification code. Empty = stream is not encrypted.
     Q_PROPERTY(QString streamKey READ streamKey WRITE setStreamKey NOTIFY streamKeyChanged)
     Q_PROPERTY(bool isLive READ isLive NOTIFY isLiveChanged)
+    // How the picture fills the item: "fit" (letterbox, default), "fill" (crop) or "stretch".
+    Q_PROPERTY(QString fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
     Q_PROPERTY(qint64 currentPlayheadMs READ currentPlayheadMs NOTIFY playheadChanged)
     Q_PROPERTY(bool isPlaying READ isPlaying NOTIFY playingChanged)
     Q_PROPERTY(int videoWidth READ videoWidth NOTIFY videoSizeChanged)
@@ -63,6 +65,8 @@ public:
 
     QString streamKey() const;
     void setStreamKey(const QString &key);
+    QString fillMode() const;
+    void setFillMode(const QString &mode);
 
     bool isLive() const { return m_isLive.load(); }
 
@@ -118,6 +122,7 @@ signals:
     void usernameChanged();
     void passwordChanged();
     void streamKeyChanged();
+    void fillModeChanged();
     void isLiveChanged();
     void playheadChanged();
     void playingChanged();
@@ -146,6 +151,8 @@ private:
     QString m_username;
     QString m_password;
     QString m_streamKey;            // GUI-thread copy, as set from QML
+    enum FillMode { FillFit = 0, FillCrop = 1, FillStretch = 2 };
+    std::atomic<int> m_fillMode{FillFit}; // read by paint() on the render thread
     QByteArray m_sessionStreamKey;  // copy captured for the running session, guarded by m_stateMutex
     std::atomic<bool> m_isLive{false};
 

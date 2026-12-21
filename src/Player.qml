@@ -102,6 +102,12 @@ FocusScope {
     readonly property bool useSdkLive: isHikvision && recorderStreamKey !== "" && hikPlayerSettings.useRealStreams && !isDemoViewport
     onUseSdkLiveChanged: updateSource()
 
+    // Settings -> Video fit: "fill" (crop, no bars), "fit" (black bars) or "stretch" (distorts).
+    // Applied the same way to RTSP (VideoOutput) and SDK (HikvisionArchivePlayer) tiles.
+    readonly property string videoFillMode: (typeof generalSettings !== "undefined" && generalSettings && generalSettings.videoFillMode) ? generalSettings.videoFillMode : "fill"
+    readonly property int videoOutputFillMode: videoFillMode === "fit" ? VideoOutput.PreserveAspectFit
+                                              : (videoFillMode === "stretch" ? VideoOutput.Stretch : VideoOutput.PreserveAspectCrop)
+
     // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
     readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive && !recorderDisablePtz && !cameraDisablePtz
     // Result of HikvisionISAPI.queryPtzCapability: 1 PTZ, 0 no PTZ, -1 unknown, -2 not probed yet.
@@ -1133,7 +1139,7 @@ FocusScope {
                 y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
                 height: root.isOneToOne ? (sourceRect.height > 0 ? sourceRect.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
-                fillMode: VideoOutput.Stretch
+                fillMode: root.videoOutputFillMode
                 visible: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport
                 opacity: activePlayerIndex === 1 ? 1.0 : 0.0
                 z: activePlayerIndex === 1 ? 2 : 1
@@ -1156,7 +1162,7 @@ FocusScope {
                 y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
                 height: root.isOneToOne ? (sourceRect.height > 0 ? sourceRect.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
-                fillMode: VideoOutput.Stretch
+                fillMode: root.videoOutputFillMode
                 visible: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport
                 opacity: activePlayerIndex === 2 ? 1.0 : 0.0
                 z: activePlayerIndex === 2 ? 2 : 1
@@ -1222,6 +1228,7 @@ FocusScope {
                     username: root.username
                     password: root.password
                     streamKey: root.recorderStreamKey
+                    fillMode: root.videoFillMode
                     channelId: root.channelId
                     port: root.recorderPort
                     muted: root.muted
@@ -1261,6 +1268,7 @@ FocusScope {
                     username: root.username
                     password: root.password
                     streamKey: root.recorderStreamKey
+                    fillMode: root.videoFillMode
                     channelId: root.channelId
                     port: root.sdkPort || root.recorderPort || 8000
                     muted: root.muted

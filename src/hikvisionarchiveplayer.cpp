@@ -542,6 +542,24 @@ void HikvisionArchivePlayer::setStreamKey(const QString &key) {
     }
 }
 
+QString HikvisionArchivePlayer::fillMode() const {
+    switch (m_fillMode.load()) {
+    case FillCrop: return QStringLiteral("fill");
+    case FillStretch: return QStringLiteral("stretch");
+    default: return QStringLiteral("fit");
+    }
+}
+
+void HikvisionArchivePlayer::setFillMode(const QString &mode) {
+    const int value = mode == QLatin1String("fill") ? FillCrop
+                    : mode == QLatin1String("stretch") ? FillStretch
+                    : FillFit;
+    if (m_fillMode.exchange(value) != value) {
+        emit fillModeChanged();
+        update();
+    }
+}
+
 // Hikvision "Stream Encryption" (Hik-Connect verification code) is AES-128.
 // PlayM4 must get the key after PlayM4_OpenStream and before PlayM4_Play.
 // The key is passed as a zero-padded 16-byte buffer so the SDK never reads past it.
@@ -1622,14 +1640,21 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
     if (!m_currentImage.isNull()) {
         QRectF rect = boundingRect();
         QSizeF imgSize = m_currentImage.size();
-        QSizeF scaledSize = imgSize.scaled(rect.size(), Qt::KeepAspectRatio);
+        const int fill = m_fillMode.load();
+        const Qt::AspectRatioMode aspectMode = fill == FillCrop ? Qt::KeepAspectRatioByExpanding
+                                             : fill == FillStretch ? Qt::IgnoreAspectRatio
+                                             : Qt::KeepAspectRatio;
+        QSizeF scaledSize = imgSize.scaled(rect.size(), aspectMode);
         QRectF targetRect(
             rect.center().x() - scaledSize.width() / 2.0,
             rect.center().y() - scaledSize.height() / 2.0,
             scaledSize.width(),
             scaledSize.height()
         );
+        painter->save();
+        painter->setClipRect(rect); // "fill" overflows the item; crop it to the tile
         painter->drawImage(targetRect, m_currentImage);
+        painter->restore();
     } else {
         QString msg = m_playerStatusMessage;
         if (msg.isEmpty()) {

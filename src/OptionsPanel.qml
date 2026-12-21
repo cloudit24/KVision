@@ -2740,6 +2740,65 @@ FocusScope {
                     }
 
                     GroupBox {
+                        title: qsTr("LNG_00785")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            RowLayout {
+                                spacing: 8
+                                Layout.fillWidth: true
+
+                                Repeater {
+                                    model: [
+                                        { mode: "fill", label: qsTr("LNG_00786") },
+                                        { mode: "fit", label: qsTr("LNG_00787") },
+                                        { mode: "stretch", label: qsTr("LNG_00788") }
+                                    ]
+                                    delegate: Button {
+                                        id: fillModeBtn
+                                        text: modelData.label
+                                        highlighted: generalSettings.videoFillMode === modelData.mode
+                                        Layout.fillWidth: true
+                                        background: Rectangle {
+                                            radius: 6
+                                            implicitWidth: 80
+                                            implicitHeight: 36
+                                            color: fillModeBtn.down ? fillModeBtn.palette.mid : (fillModeBtn.highlighted ? fillModeBtn.palette.dark : fillModeBtn.palette.button)
+                                            border.color: fillModeBtn.palette.highlight
+                                            border.width: fillModeBtn.highlighted || fillModeBtn.visualFocus ? 2 : 0
+                                        }
+                                        onClicked: setPersistedSetting(generalSettings, "", "videoFillMode", modelData.mode)
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00789")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    GroupBox {
                         title: qsTr("LNG_00269")
                         Layout.fillWidth: true
 

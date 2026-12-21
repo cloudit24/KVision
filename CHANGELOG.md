@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
   * **Trade-off**: Encrypted channels are decoded by the SDK on the CPU, not GPU-accelerated, so large grids of encrypted cameras cost more CPU. Recorders without a key are unchanged (GPU RTSP path).
   * **Not yet covered**: clip downloads and SDK thumbnails of encrypted recorders. The new UI strings are English in every language except Polish (TODO: translate).
 * **One-line installer**: `tools/install_deb.sh` (published as `install.sh` on the fork's release) detects the Debian / Ubuntu release, downloads the matching pre-built `.deb` and installs it with apt.
+* **Video fit setting** (*Settings → Video fit*): **Fill** (new default) crops the picture so every tile is filled without black bars or distortion; **Fit** shows the whole picture with black bars; **Stretch** is the previous behaviour. Live RTSP tiles and SDK-decoded (encrypted) tiles now follow the same setting, so cameras with different shapes no longer end up different sizes.
 
 ## [3.1.1] - 2026-12-19
 
