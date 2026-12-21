@@ -386,6 +386,16 @@ cd KVision
    kvision
    ```
 
+### 🔐 Hikvision Stream Encryption (Verification Code)
+
+If **Stream Encryption** is enabled on the recorder (*Configuration → Network → Advanced Settings → Platform Access → Hik-Connect*), RTSP clients only receive scrambled video. To view it in KVision:
+
+1. In the side menu, use **Add Hikvision Recorder** for a new recorder, or click one under **Connected Recorders** to edit it.
+2. Enter the recorder's **Verification Code / Encryption Key** in **Stream key**, exactly as set on the recorder (it is case-sensitive).
+3. Save. Live View, quick playback, and archive playback for that recorder now go through the Hikvision SDK, which decrypts the stream.
+
+Note: encrypted channels are decoded by the SDK on the CPU, without GPU acceleration, so big grids of encrypted cameras use noticeably more CPU. Recorders with an empty **Stream key** keep the GPU-accelerated RTSP path. Clip downloads and thumbnails of encrypted recorders are not decrypted yet.
+
 ### 🌐 Remote Recorders (WAN / NAT / Internet) & Port Forwarding Guide
 
 > [!WARNING]

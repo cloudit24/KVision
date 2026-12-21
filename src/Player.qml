@@ -96,6 +96,11 @@ FocusScope {
     property string username: ""
     property string password: ""
     property int channelId: 1
+    // Hikvision "Stream Encryption" verification code from the recorder settings.
+    // When set, live view uses the SDK decoder (which can decrypt) instead of RTSP/FFmpeg.
+    readonly property string recorderStreamKey: (isHikvision && recorderIp !== "" && typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderStreamKey) ? rootWindow.getRecorderStreamKey(recorderIp) : ""
+    readonly property bool useSdkLive: isHikvision && recorderStreamKey !== "" && hikPlayerSettings.useRealStreams && !isDemoViewport
+    onUseSdkLiveChanged: updateSource()
 
     // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
     readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive && !recorderDisablePtz && !cameraDisablePtz
@@ -679,6 +684,22 @@ FocusScope {
             return;
         }
 
+        if (root.useSdkLive) {
+            // Encrypted recorder: RTSP would only show garbage, so the SDK live player
+            // (sdkLivePlayerLoader) renders this viewport instead.
+            staggerStartTimer.stop();
+            staggerStartTimer.pendingUrl = "";
+            autoReconnectTimer.stop();
+            seamlessSwitchTimer.stop();
+            qmlAvPlayer1.source = "";
+            qmlAvPlayer1.isSubStreamOfPlayer = false;
+            qmlAvPlayer2.source = "";
+            qmlAvPlayer2.isSubStreamOfPlayer = false;
+            activeStreamUrl = "";
+            activeCameraId = "";
+            return;
+        }
+
         if (root.isQuickPlayback) {
             newUrl = "";
             newCameraId = "";
@@ -1200,6 +1221,7 @@ FocusScope {
                     recorderIp: root.recorderIp
                     username: root.username
                     password: root.password
+                    streamKey: root.recorderStreamKey
                     channelId: root.channelId
                     port: root.recorderPort
                     muted: root.muted
@@ -1228,6 +1250,53 @@ FocusScope {
                 onLoaded: {
                     root.tryAlignQuickPlaybackStart();
                 }
+            }
+
+            // Live view for recorders with Stream Encryption: SDK RealPlay + PlayM4 decrypt/decode.
+            Component {
+                id: sdkLivePlayerComponent
+                HikvisionArchivePlayer {
+                    id: sdkLivePlayer
+                    recorderIp: root.recorderIp
+                    username: root.username
+                    password: root.password
+                    streamKey: root.recorderStreamKey
+                    channelId: root.channelId
+                    port: root.sdkPort || root.recorderPort || 8000
+                    muted: root.muted
+                    volume: root.volume
+
+                    readonly property int requestedStreamType: root.isSubStream ? 1 : 0
+
+                    function restartLive() {
+                        if (recorderIp !== "") {
+                            playLive(requestedStreamType);
+                        }
+                    }
+
+                    // Changing any connection property stops the stream (see the C++ setters),
+                    // so restart it; Qt.callLater collapses several changes into one restart.
+                    onRequestedStreamTypeChanged: Qt.callLater(restartLive)
+                    onStreamKeyChanged: Qt.callLater(restartLive)
+                    onRecorderIpChanged: Qt.callLater(restartLive)
+                    onChannelIdChanged: Qt.callLater(restartLive)
+                    onPortChanged: Qt.callLater(restartLive)
+                    onUsernameChanged: Qt.callLater(restartLive)
+                    onPasswordChanged: Qt.callLater(restartLive)
+                    Component.onCompleted: Qt.callLater(restartLive)
+                }
+            }
+
+            Loader {
+                id: sdkLivePlayerLoader
+                z: 3
+                active: root.useSdkLive && root.visible && !root.isQuickPlayback && !root.pausedForArchive
+                visible: active
+                x: -root.zoomX * width
+                y: -root.zoomY * height
+                width: videoContainer.width / Math.max(0.001, root.zoomWidth)
+                height: videoContainer.height / Math.max(0.001, root.zoomHeight)
+                sourceComponent: sdkLivePlayerComponent
             }
         }
 

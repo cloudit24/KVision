@@ -315,11 +315,16 @@ void HikvisionArchivePlayer::cleanupPlayback()
     m_playbackSessionId++;
     LONG playHandle = -1;
     LONG port = -1;
+    bool wasLive = false;
     {
         std::lock_guard<std::mutex> lock(m_stateMutex);
         playHandle = m_lPlayHandle.exchange(-1);
         port = m_nPort.exchange(-1);
         m_isPlaying.store(false);
+        wasLive = m_isLive.exchange(false);
+    }
+    if (wasLive) {
+        QMetaObject::invokeMethod(this, [this]() { emit isLiveChanged(); }, Qt::QueuedConnection);
     }
 
     m_lastAudioStamp = 0;
@@ -328,7 +333,13 @@ void HikvisionArchivePlayer::cleanupPlayback()
 
     qDebug() << "[HikArchive] cleanupPlayback: playHandle=" << playHandle << "port=" << port << "m_lUserID=" << m_lUserID;
 
-    if (playHandle >= 0) {
+    if (playHandle >= 0 && wasLive) {
+        if (!NET_DVR_StopRealPlay(playHandle)) {
+            qWarning() << "[HikArchive] NET_DVR_StopRealPlay FAILED. Error:" << NET_DVR_GetLastError();
+        } else {
+            qDebug() << "[HikArchive] NET_DVR_StopRealPlay OK";
+        }
+    } else if (playHandle >= 0) {
         if (!NET_DVR_StopPlayBack(playHandle)) {
             qWarning() << "[HikArchive] NET_DVR_StopPlayBack FAILED. Error:" << NET_DVR_GetLastError();
         } else {
@@ -522,6 +533,38 @@ void HikvisionArchivePlayer::setPassword(const QString &pw) {
     }
 }
 
+QString HikvisionArchivePlayer::streamKey() const { return m_streamKey; }
+void HikvisionArchivePlayer::setStreamKey(const QString &key) {
+    if (m_streamKey != key) {
+        // Takes effect on the next playAtTime()/playLive(); QML restarts live view on change.
+        m_streamKey = key;
+        emit streamKeyChanged();
+    }
+}
+
+// Hikvision "Stream Encryption" (Hik-Connect verification code) is AES-128.
+// PlayM4 must get the key after PlayM4_OpenStream and before PlayM4_Play.
+// The key is passed as a zero-padded 16-byte buffer so the SDK never reads past it.
+void HikvisionArchivePlayer::applyStreamKey(LONG port, const QByteArray &key)
+{
+    if (key.isEmpty() || port < 0) {
+        return;
+    }
+    constexpr int kKeyBytes = 16; // 128 bit
+    if (key.size() > kKeyBytes) {
+        qWarning() << "[HikArchive] Stream key longer than 16 bytes; extra characters are ignored.";
+    }
+    char keyBuf[kKeyBytes + 1];
+    std::memset(keyBuf, 0, sizeof(keyBuf));
+    std::memcpy(keyBuf, key.constData(), static_cast<size_t>(qMin(key.size(), kKeyBytes)));
+    if (!PlayM4_SetSecretKey(port, 1, keyBuf, kKeyBytes * 8)) {
+        qWarning() << "[HikArchive] PlayM4_SetSecretKey FAILED. PlayM4 error:" << PlayM4_GetLastError(port);
+    } else {
+        qDebug() << "[HikArchive] PlayM4_SetSecretKey OK - encrypted stream will be decrypted";
+    }
+    std::memset(keyBuf, 0, sizeof(keyBuf));
+}
+
 qint64 HikvisionArchivePlayer::currentPlayheadMs() const { return m_currentPlayheadMs; }
 bool HikvisionArchivePlayer::isPlaying() const { return m_isPlaying.load(); }
 
@@ -655,11 +698,16 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
     QString user = m_username;
     QString pass = m_password;
     int channelId = m_channelId;
+    QByteArray streamKey = m_streamKey.toUtf8();
     const uint64_t reqGen = ++m_loginGeneration;
     setSdkLoginFailed(false);
 
-    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId, reqGen]() {
+    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId, reqGen, streamKey]() {
         cleanupPlayback();
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sessionStreamKey = streamKey;
+        }
 
         if (!ensureLogin(ip, port, user, pass)) {
             qWarning() << "[HikArchive] Cannot play - login failed";
@@ -792,6 +840,102 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
         }
 
         QMetaObject::invokeMethod(this, [this]() {
+            emit playingChanged();
+        }, Qt::QueuedConnection);
+    }, Qt::QueuedConnection);
+}
+
+void HikvisionArchivePlayer::playLive(int streamType)
+{
+    if (Context::isDemoMode()) {
+        return;
+    }
+
+    QString ip = m_recorderIp;
+    int port = m_port;
+    QString user = m_username;
+    QString pass = m_password;
+    int channelId = m_channelId;
+    QByteArray streamKey = m_streamKey.toUtf8();
+    const DWORD sdkStreamType = (streamType == 1) ? 1 : 0;
+    const uint64_t reqGen = ++m_loginGeneration;
+    m_currentSpeedMultiplier.store(1);
+    setSdkLoginFailed(false);
+
+    qDebug() << "[HikArchive] playLive called: ip=" << ip << "channel=" << channelId
+             << "stream=" << (sdkStreamType == 0 ? "MAIN" : "SUB")
+             << "encrypted=" << !streamKey.isEmpty();
+
+    QMetaObject::invokeMethod(m_worker, [this, ip, port, user, pass, channelId, reqGen, streamKey, sdkStreamType]() {
+        cleanupPlayback();
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sessionStreamKey = streamKey;
+        }
+
+        if (!ensureLogin(ip, port, user, pass)) {
+            qWarning() << "[HikArchive] Cannot start live view - login failed";
+            if (m_loginGeneration.load() == reqGen) {
+                setSdkLoginFailed(true);
+            }
+            return;
+        }
+        if (m_loginGeneration.load() != reqGen) {
+            return; // superseded by a newer request
+        }
+        setSdkLoginFailed(false);
+        m_realSdkChannel = computeRealSdkChannel(channelId);
+
+        // Allocate the decoder port first so the callback has somewhere to send the header.
+        LONG tempPort = -1;
+        if (!PlayM4_GetPort(&tempPort)) {
+            qWarning() << "[HikArchive] PlayM4_GetPort FAILED (live).";
+            return;
+        }
+        if (!PlayM4_SetStreamOpenMode(tempPort, STREAME_REALTIME)) {
+            qWarning() << "[HikArchive] PlayM4_SetStreamOpenMode(REALTIME) FAILED.";
+        }
+
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sysHeadReceived.store(false);
+            m_nPort = tempPort;
+            m_isLive.store(true);
+            m_isPlaying.store(true);
+        }
+
+        NET_DVR_PREVIEWINFO previewInfo;
+        std::memset(&previewInfo, 0, sizeof(NET_DVR_PREVIEWINFO));
+        previewInfo.lChannel = static_cast<LONG>(m_realSdkChannel);
+        previewInfo.dwStreamType = sdkStreamType;
+        previewInfo.dwLinkMode = 0;   // TCP
+        previewInfo.hPlayWnd = 0;     // we decode ourselves through PlayM4
+        previewInfo.bBlocked = 1;
+
+        // Same pattern as archive playback: open the stream without a callback, publish the
+        // handle, then register the callback. The SDK delivers the stream header (SYSHEAD)
+        // to a newly registered callback, and PlayDataCallBack drops data whose handle does
+        // not match m_lPlayHandle, so nothing arrives before we are ready for it.
+        LONG playHandle = NET_DVR_RealPlay_V40(m_lUserID, &previewInfo, nullptr, nullptr);
+        if (playHandle < 0) {
+            qWarning() << "[HikArchive] NET_DVR_RealPlay_V40 FAILED. Error:" << NET_DVR_GetLastError()
+                       << "Channel used:" << m_realSdkChannel;
+            cleanupPlayback();
+            return;
+        }
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_lPlayHandle = playHandle;
+        }
+        if (!NET_DVR_SetRealDataCallBackEx(playHandle, PlayDataCallBack, this)) {
+            qWarning() << "[HikArchive] NET_DVR_SetRealDataCallBackEx FAILED. Error:" << NET_DVR_GetLastError();
+            cleanupPlayback();
+            return;
+        }
+        qDebug() << "[HikArchive] Live view STARTED. Handle:" << playHandle << "Port:" << tempPort;
+
+        QMetaObject::invokeMethod(this, [this]() {
+            emit isLiveChanged();
             emit playingChanged();
         }, Qt::QueuedConnection);
     }, Qt::QueuedConnection);
@@ -1066,6 +1210,15 @@ void HikvisionArchivePlayer::PlayDataCallBack(LONG lPlayHandle, DWORD dwDataType
         }
         qDebug() << "[HikArchive] PlayM4_OpenStream OK";
 
+        {
+            QByteArray key;
+            {
+                std::lock_guard<std::mutex> lock(player->m_stateMutex);
+                key = player->m_sessionStreamKey;
+            }
+            applyStreamKey(activePort, key);
+        }
+
         if (!PlayM4_SetDisplayBuf(activePort, 15)) {
             qWarning() << "[HikArchive] PlayM4_SetDisplayBuf FAILED. PlayM4 error:" << PlayM4_GetLastError(activePort);
         } else {
@@ -1093,7 +1246,7 @@ void HikvisionArchivePlayer::PlayDataCallBack(LONG lPlayHandle, DWORD dwDataType
 
             // Restore playback speed if it's not 1x
             const int targetSpeed = player->m_currentSpeedMultiplier.load();
-            if (targetSpeed != 1) {
+            if (targetSpeed != 1 && !player->m_isLive.load()) {
                 qDebug() << "[HikArchive] Restoring playback speed to:" << targetSpeed;
                 player->setPlaybackSpeed(targetSpeed);
             }

@@ -739,7 +739,7 @@
             <source>LNG_00534</source>
             <translation>RTSP Port (554)</translation>
         </message>
-    <message><source>LNG_00632</source><translation>Save changes</translation></message><message><source>LNG_00646</source><translation>Thumbnails: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ enabled (click to disable PTZ for this recorder)</translation></message><message><source>LNG_00774</source><translation>PTZ disabled for this recorder (click to enable)</translation></message></context>
+    <message><source>LNG_00632</source><translation>Save changes</translation></message><message><source>LNG_00646</source><translation>Thumbnails: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ enabled (click to disable PTZ for this recorder)</translation></message><message><source>LNG_00774</source><translation>PTZ disabled for this recorder (click to enable)</translation></message><message><source>LNG_00782</source><translation>Stream key (Hik-Connect verification code)</translation></message><message><source>LNG_00783</source><translation>Optional: only if Stream Encryption is on</translation></message><message><source>LNG_00784</source><translation>The Verification Code / Encryption Key from the recorder: Network, Advanced, Platform Access. Case-sensitive. When set, live view and playback are decrypted by the Hikvision SDK decoder (uses CPU instead of GPU).</translation></message></context>
     <context>
         <name>NvrStatusDialog</name>
         <message>

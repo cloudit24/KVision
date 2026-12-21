@@ -14,7 +14,9 @@ ColumnLayout {
     Layout.margins: 10
 
     // Persist active recorders in application settings as JSON
-    // Format: [{"ip":"...", "port":8000, "username":"...", "password":"...", "cameras":[{"channelId":1, "name":"..."}]}]
+    // Format: [{"ip":"...", "port":8000, "username":"...", "password":"...", "streamKey":"...", "cameras":[{"channelId":1, "name":"..."}]}]
+    // streamKey: optional Hikvision "Stream Encryption" verification code. When set, live view and
+    // archive playback go through the SDK decoder, which decrypts the stream with this key.
     property var recorders: []
 
     // Map of active session IPs (IP -> bool)
@@ -34,6 +36,7 @@ ColumnLayout {
         rtspPortField.text = "554";
         userField.text = "admin";
         passField.text = "";
+        streamKeyField.text = "";
         rtspTransportField.currentIndex = 0;
         remoteRecorderCheckBox.checked = false;
         rootPanel.hasPortTestResult = false;
@@ -64,6 +67,7 @@ ColumnLayout {
             rtspPort: rtspP,
             username: userField.text.trim(),
             password: passField.text,
+            streamKey: streamKeyField.text,
             cameras: oldRec.cameras || [],
             rtspTransport: rtspTransport,
             remoteRecorder: remoteRecorderCheckBox.checked,
@@ -271,6 +275,7 @@ ColumnLayout {
                 rtspPort: rtspP,
                 username: userField.text.trim(),
                 password: passField.text,
+                streamKey: streamKeyField.text,
                 cameras: cameras,
                 rtspTransport: rtspTransport,
                 remoteRecorder: remoteRecorderCheckBox.checked,
@@ -755,6 +760,37 @@ ColumnLayout {
                         }
                         onTextChanged: rootPanel.statusMessage = ""
                     }
+                }
+            }
+
+            ColumnLayout {
+                spacing: 2
+                Layout.fillWidth: true
+
+                Text {
+                    text: qsTr("LNG_00782")
+                    color: "#8898a6"
+                    font.pixelSize: 10
+                }
+
+                TextField {
+                    id: streamKeyField
+                    placeholderText: qsTr("LNG_00783")
+                    // Case-sensitive verification code (6-12 chars on current firmware); sent to the SDK as typed.
+                    echoMode: TextInput.Password
+                    selectByMouse: true
+                    Layout.fillWidth: true
+                    color: "white"
+                    background: Rectangle {
+                        color: "#0f151b"
+                        radius: 4
+                        border.color: streamKeyField.activeFocus ? "#ff7a00" : "#2a3540"
+                    }
+                    onTextChanged: rootPanel.statusMessage = ""
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: streamKeyField.hovered
+                    ToolTip.text: qsTr("LNG_00784")
                 }
             }
 
@@ -1697,6 +1733,7 @@ ColumnLayout {
                                     rtspPortField.text = modelData.rtspPort || "554";
                                     userField.text = modelData.username;
                                     passField.text = modelData.password;
+                                    streamKeyField.text = modelData.streamKey || "";
 
                                     if (modelData.rtspTransport === "tcp") {
                                         rtspTransportField.currentIndex = 1;

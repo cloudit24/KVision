@@ -705,6 +705,25 @@ ApplicationWindow {
         return "";
     }
 
+    // Hikvision "Stream Encryption" verification code for a recorder ("" when not set).
+    // Accepts "ip" or "ip:port". Reads hikvisionRecordersJson, so bindings re-evaluate on edits.
+    function getRecorderStreamKey(ip) {
+        var needle = String(ip || "").trim().split(":")[0];
+        if (needle === "") return "";
+        try {
+            var list = JSON.parse(rootWindow.hikvisionRecordersJson);
+            for (var i = 0; i < list.length; ++i) {
+                var recIp = String(list[i].ip || "").trim();
+                if (recIp === needle || recIp.split(":")[0] === needle) {
+                    return list[i].streamKey || "";
+                }
+            }
+        } catch(e) {
+            console.log("[RootWindow Error] Failed to parse recorders JSON:", e);
+        }
+        return "";
+    }
+
     function getRecorderName(ip) {
         var rec = findRecorderByIp(ip);
         if (rec && rec.name && rec.name.trim() !== "") {

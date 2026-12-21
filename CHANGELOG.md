@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - fork: cloudit24/KVision
+
+### New Features & Improvements
+* **Hikvision Stream Encryption (verification code) support**: Recorders with **Stream Encryption** enabled (Hik-Connect *Platform Access*) can now be viewed. Added an optional, case-sensitive **Stream key** field to the recorder settings, saved per recorder as `streamKey`.
+  * **Live View**: Viewports of a recorder that has a stream key no longer use RTSP/FFmpeg, which cannot decrypt the stream. They play through the Hikvision SDK instead (`NET_DVR_RealPlay_V40`, real-data callback), reusing the archive player's PlayM4 decode, audio, and render pipeline via the new `HikvisionArchivePlayer::playLive()`. Main/Sub stream follows the viewport as before.
+  * **Decryption**: The key is applied with `PlayM4_SetSecretKey` (AES-128) after `PlayM4_OpenStream` and before `PlayM4_Play`, so archive and quick playback of encrypted recordings are decrypted too.
+  * **Trade-off**: Encrypted channels are decoded by the SDK on the CPU, not GPU-accelerated, so large grids of encrypted cameras cost more CPU. Recorders without a key are unchanged (GPU RTSP path).
+  * **Not yet covered**: clip downloads and SDK thumbnails of encrypted recorders. The new UI strings are English in every language except Polish (TODO: translate).
+
 ## [3.1.1] - 2026-12-19
 
 ### New Features & Improvements
