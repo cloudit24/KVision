@@ -8,6 +8,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QSettings>
+#ifndef QT_NO_SSL
+#include <QSslSocket>
+#endif
 #ifdef _WIN32
   #include <process.h>
   typedef unsigned long uid_t;
@@ -306,6 +309,14 @@ int main(int argc, char *argv[])
 
     QApplication app(argc, argv);
     app.setFont(QFont("DejaVu Sans Condensed"));
+
+#ifndef QT_NO_SSL
+    // Make Qt pick its OpenSSL now, before the Hikvision SDK loads its private OpenSSL 1.1
+    // (see hikvisionsdkopenssl.h); Qt keeps this choice for the rest of the run.
+    if (!QSslSocket::supportsSsl()) {
+        qWarning() << "[TLS] No usable OpenSSL found; HTTPS features (update check, demo media) are unavailable.";
+    }
+#endif
     app.setDesktopFileName(resolvedDesktopName);
 
     QIcon appIcon;

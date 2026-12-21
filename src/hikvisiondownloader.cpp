@@ -1,3 +1,4 @@
+#include "hikvisionsdkopenssl.h"
 #include "hikvisiondownloader.h"
 #include "hikvisionmanager.h"
 #include "qmlav/src/qmlavdemuxer.h"
@@ -261,7 +262,7 @@ void HikvisionDownloader::startDownload(const QVariantMap &recorderInfo, int cha
             mgr->ensureInitialized();
         } else {
             static std::once_flag s_fallbackInitOnce;
-            std::call_once(s_fallbackInitOnce, []() { NET_DVR_Init(); });
+            std::call_once(s_fallbackInitOnce, []() { hikvisionConfigureSdkOpenSsl(); NET_DVR_Init(); });
         }
 
         QString ip = recorderInfo["ip"].toString();

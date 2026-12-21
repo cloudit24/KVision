@@ -1,3 +1,4 @@
+#include "hikvisionsdkopenssl.h"
 #include "hikvisionarchiveplayer.h"
 #ifdef __linux__
 #include <malloc.h>
@@ -629,7 +630,7 @@ bool HikvisionArchivePlayer::ensureLogin(const QString &ip, int port, const QStr
         mgr->ensureInitialized();
     } else {
         static std::once_flag s_fallbackInitOnce;
-        std::call_once(s_fallbackInitOnce, []() { NET_DVR_Init(); });
+        std::call_once(s_fallbackInitOnce, []() { hikvisionConfigureSdkOpenSsl(); NET_DVR_Init(); });
     }
 
     if (m_lUserID >= 0) return true;

@@ -17,6 +17,9 @@ All notable changes to this project will be documented in this file.
   * **Keep the screen on** (default on): while KVision is open it blocks screen blanking, the screensaver and automatic suspend through D-Bus (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager` and the systemd-logind `sleep:idle` inhibitor; `SetThreadExecutionState` on Windows). The block is released when KVision closes or the option is switched off. KVision now links Qt 5 DBus on Linux (part of qtbase, no new package).
   * **Start KVision full screen when I log in** (Linux): writes or removes `~/.config/autostart/kvision.desktop`, which runs `kvision --full-screen`.
 
+### Fixes
+* **HTTPS was broken on Linux ("TLS initialization failed")**: Qt looks for OpenSSL by scanning the folders of already-loaded libraries and could pick the Hikvision SDK's bundled OpenSSL 1.1 instead of the system OpenSSL 3, so the update check, demo-mode pictures and every other HTTPS request failed. The SDK's `libcrypto.so.1.1` / `libssl.so.1.1` now live in a private `hik-openssl/` subfolder that the SDK is pointed at with `NET_DVR_SetSDKInitCfg` (`src/hikvisionsdkopenssl.h`), and Qt chooses its OpenSSL at startup, before the SDK loads.
+
 ## [3.1.1] - 2026-12-19
 
 ### New Features & Improvements

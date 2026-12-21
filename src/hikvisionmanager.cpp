@@ -19,6 +19,7 @@
 #ifndef QT_NO_SSL
 #include <QSslError>
 #endif
+#include "hikvisionsdkopenssl.h"
 #include <algorithm>
 #include <cstring>
 #include <memory>
@@ -32,6 +33,7 @@ HikvisionManager::HikvisionManager(QObject *parent)
     m_instance = this;
 
     m_initThread = std::thread([this]() {
+        hikvisionConfigureSdkOpenSsl();
         if (NET_DVR_Init()) {
             NET_DVR_SetConnectTime(5000, 2);
             NET_DVR_SetReconnect(10000, TRUE);

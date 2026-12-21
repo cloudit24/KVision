@@ -212,6 +212,7 @@ set(PROJ_FILES
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
     src/systemintegration.cpp src/systemintegration.h
+    src/hikvisionsdkopenssl.h
     src/DownloadDialog.qml
     src/NvrStatusDialog.qml
     ${RESOURCES}
