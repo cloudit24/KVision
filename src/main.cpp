@@ -40,6 +40,7 @@ extern "C" {
 #include "eventfilter.h"
 #include "clipboard.h"
 #include "systemintegration.h"
+#include "appedition.h"
 #include "singleapplication.h"
 #include "viewportslayoutscollectionmodel.h"
 #include "hikvisionmanager.h"
@@ -190,6 +191,16 @@ void customMessageHandler(QtMsgType type, const QMessageLogContext &context, con
 
 void registerQmlTypes()
 {
+    // AppInfo.edition / AppInfo.nameSuffix: the edition name from CMake (APP_EDITION),
+    // appended to the app name in window titles and the About box.
+    qmlRegisterSingletonType("CCTV_Viewer.Core", 1, 0, "AppInfo",
+                             []([[maybe_unused]] QQmlEngine *engine, QJSEngine *scriptEngine) -> QJSValue {
+        QJSValue info = scriptEngine->newObject();
+        const QString edition = appEdition();
+        info.setProperty(QStringLiteral("edition"), edition);
+        info.setProperty(QStringLiteral("nameSuffix"), edition.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(edition));
+        return info;
+    });
     qmlRegisterSingletonType<Context>("CCTV_Viewer.Core", 1, 0, "Context",
                                       []([[maybe_unused]] QQmlEngine *engine,
                                          [[maybe_unused]] QJSEngine *scriptEngine) -> QObject * {

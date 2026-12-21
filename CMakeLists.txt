@@ -10,6 +10,9 @@ endif()
 
 set(APP_NAME "KVision")
 set(ORG_NAME "KVision")
+# Edition name shown after the app name: "KVision VMS (Station)". Empty = no suffix.
+# Display only: package, command and settings folder stay "kvision".
+set(APP_EDITION "Station")
 set(ORG_DOMAIN "kvision.org")
 
 set(VERSION "${VER_MAJ}.${VER_MIN}.${VER_PAT}")
@@ -73,6 +76,7 @@ add_compile_definitions(
     $<$<COMPILE_LANGUAGE:C,CXX>:APP_NAME="${APP_NAME}">
     $<$<COMPILE_LANGUAGE:C,CXX>:APP_VERSION="${VERSION}">
     $<$<COMPILE_LANGUAGE:C,CXX>:ORG_NAME="${ORG_NAME}">
+    $<$<COMPILE_LANGUAGE:C,CXX>:APP_EDITION="${APP_EDITION}">
     $<$<COMPILE_LANGUAGE:C,CXX>:ORG_DOMAIN="${ORG_DOMAIN}">
 )
 
@@ -213,6 +217,7 @@ set(PROJ_FILES
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
     src/systemintegration.cpp src/systemintegration.h
     src/hikvisionsdkopenssl.h
+    src/appedition.h
     src/DownloadDialog.qml
     src/NvrStatusDialog.qml
     ${RESOURCES}

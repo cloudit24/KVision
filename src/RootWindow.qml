@@ -16,7 +16,7 @@ import Qt.labs.platform 1.1 as Platform
 ApplicationWindow {
     id: rootWindow
 
-    title: (Context.isAuxiliary ? qsTr("LNG_00018") : qsTr("LNG_00003")) + " " + Qt.application.version
+    title: (Context.isAuxiliary ? qsTr("LNG_00018") : qsTr("LNG_00003")) + AppInfo.nameSuffix + " " + Qt.application.version
 
     visible: true
     visibility: Context.config.fullScreen ? Window.FullScreen : Window.Windowed

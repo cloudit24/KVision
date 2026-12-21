@@ -1,4 +1,5 @@
 #include "systemintegration.h"
+#include "appedition.h"
 
 #include <QCoreApplication>
 #include <QDebug>
@@ -201,8 +202,8 @@ void SystemIntegration::setStartAtLogin(bool on)
     QTextStream out(&file);
     out << "[Desktop Entry]\n"
         << "Type=Application\n"
-        << "Name=KVision\n"
-        << "Comment=Open KVision full screen at login\n"
+        << "Name=KVision" << appEditionSuffix() << "\n"
+        << "Comment=Open KVision" << appEditionSuffix() << " full screen at login\n"
         << "Exec=" << exec << "\n"
         << "Icon=kvision\n"
         << "Terminal=false\n"

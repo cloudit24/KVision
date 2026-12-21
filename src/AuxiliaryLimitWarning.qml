@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Window 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
+import CCTV_Viewer.Core 1.0
 
 Window {
     id: warningWindow
@@ -13,7 +14,7 @@ Window {
     maximumWidth: 380
     maximumHeight: 150
     color: "#1c242c"
-    title: qsTr("LNG_00003")
+    title: qsTr("LNG_00003") + AppInfo.nameSuffix
 
     flags: Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint
 

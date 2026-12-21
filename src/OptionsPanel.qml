@@ -846,12 +846,14 @@ FocusScope {
                     }
 
                     Text {
-                        text: qsTr("LNG_00003")
+                        text: qsTr("LNG_00003") + AppInfo.nameSuffix
                         color: "#ffffff"
                         font {
                             pixelSize: 20
                             bold: true
                         }
+                        fontSizeMode: Text.HorizontalFit  // shrink to the sidebar width instead of clipping
+                        minimumPixelSize: 9
                         horizontalAlignment: Text.AlignHCenter
                         Layout.fillWidth: true
                     }
@@ -863,6 +865,8 @@ FocusScope {
                             pixelSize: 12
                             bold: true
                         }
+                        fontSizeMode: Text.HorizontalFit  // shrink to the sidebar width instead of clipping
+                        minimumPixelSize: 9
                         horizontalAlignment: Text.AlignHCenter
                         Layout.fillWidth: true
                     }

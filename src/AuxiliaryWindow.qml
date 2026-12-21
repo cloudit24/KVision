@@ -11,7 +11,7 @@ import CCTV_Viewer.Themes 1.0
 Window {
     id: auxWindow
 
-    title: qsTr("LNG_00018") + " " + Qt.application.version
+    title: qsTr("LNG_00018") + AppInfo.nameSuffix + " " + Qt.application.version
     width: 800
     height: 600
     color: "#0f151b"

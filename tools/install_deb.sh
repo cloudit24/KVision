@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# KVision - one-line installer for the pre-built .deb packages
+# KVision (Station) - one-line installer for the pre-built .deb packages
 #
 #   curl -fsSL <release-url>/install.sh | sh                    (asks about camera station)
 #   curl -fsSL <release-url>/install.sh | sh -s -- --station    (camera station, no question)
@@ -16,7 +16,7 @@
 # ==============================================================================
 set -eu
 
-RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.1.1-streamkey.3}"
+RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.1}"
 PKG_VERSION="${KVISION_PKG_VERSION:-3.1.1-1}"
 
 say()  { printf '[*] %s\n' "$*"; }
@@ -99,10 +99,10 @@ if [ "$IS_UBUNTU" = yes ] && ! apt-cache policy 2>/dev/null | grep -q '/universe
     $SUDO add-apt-repository -y universe >/dev/null 2>&1 || true
 fi
 
-say "Installing KVision and its dependencies (you may be asked for your password)..."
+say "Installing KVision (Station) and its dependencies (you may be asked for your password)..."
 $SUDO apt-get update -qq
 $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y "$TMP/$FILE"
-ok "KVision installed."
+ok "KVision (Station) installed."
 
 # ------------------------------------------------------------------------------
 # 2. Camera station (optional)
@@ -259,7 +259,7 @@ else
         AUTOSTART_DIR="$USER_HOME/.config/autostart"
         $SUDO mkdir -p "$AUTOSTART_DIR"
         # Same entry the app writes for Settings -> Camera station -> Start at login.
-        printf '[Desktop Entry]\nType=Application\nName=KVision\nComment=Open KVision full screen at login\nExec=/usr/bin/kvision --full-screen\nIcon=kvision\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=5\n' \
+        printf '[Desktop Entry]\nType=Application\nName=KVision (Station)\nComment=Open KVision (Station) full screen at login\nExec=/usr/bin/kvision --full-screen\nIcon=kvision\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=5\n' \
             | $SUDO tee "$AUTOSTART_DIR/kvision.desktop" >/dev/null
         $SUDO chown -R "$TARGET_USER:" "$USER_HOME/.config/autostart" 2>/dev/null || true
         ok "KVision will open full screen when $TARGET_USER logs in."

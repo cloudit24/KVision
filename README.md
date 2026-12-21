@@ -1,4 +1,13 @@
-# KVision VMS
+# KVision VMS (Station)
+
+**KVision (Station)** is an upgraded edition of [KVision VMS](https://github.com/Arkanista/KVision) by Arkanista, maintained at [cloudit24/KVision](https://github.com/cloudit24/KVision). It keeps everything in KVision and adds:
+
+* **Encrypted Hikvision streams:** live view and playback of recorders with *Stream Encryption* (verification code) turned on.
+* **Video fit:** Fill, Fit or Stretch, so every camera tile is the same size.
+* **Camera station:** keeps the screen awake, starts full screen at login, and the installer can set up the GPU driver and automatic login.
+* **One-line installer** for Debian and Ubuntu, and a fix for secure (HTTPS) connections on Linux.
+
+It installs as the `kvision` package and command, so it upgrades an existing KVision install and keeps its settings.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-yellow.svg?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/arkanis)
@@ -391,7 +400,7 @@ cd KVision
 **Install this fork on Debian / Ubuntu (amd64)** with one command. It picks the right package for Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 or a derivative such as Linux Mint, and installs it with its dependencies:
 
 ```bash
-curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.1.1-streamkey.3/install.sh | sh
+curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.1/install.sh | sh
 ```
 
 After installing, it asks whether to set the PC up as a **camera station**. Answering yes installs the video-decoding (VA-API) driver for an Intel, AMD or NVIDIA graphics card (the NVIDIA driver itself through `ubuntu-drivers` on Ubuntu), turns on automatic login for your user (GDM, LightDM or SDDM, the old file is backed up first) and opens KVision full screen at login. Skip the question with `sh -s -- --station` or `sh -s -- --no-station`. Automatic login means anyone at the PC gets your desktop without a password.
