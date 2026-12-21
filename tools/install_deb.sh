@@ -16,7 +16,7 @@
 # ==============================================================================
 set -eu
 
-RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.1.1-streamkey.2}"
+RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.1.1-streamkey.3}"
 PKG_VERSION="${KVISION_PKG_VERSION:-3.1.1-1}"
 
 say()  { printf '[*] %s\n' "$*"; }
