@@ -36,6 +36,7 @@ extern "C" {
 #include "demomode.h"
 #include "eventfilter.h"
 #include "clipboard.h"
+#include "systemintegration.h"
 #include "singleapplication.h"
 #include "viewportslayoutscollectionmodel.h"
 #include "hikvisionmanager.h"
@@ -379,6 +380,10 @@ int main(int argc, char *argv[])
 
     auto *hikvisionManager = new HikvisionManager(&app);
     qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
+
+    // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
+    auto *systemIntegration = new SystemIntegration(&app);
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
 
     auto *nvrStatusManager = new NvrStatusManager();
     qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);

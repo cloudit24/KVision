@@ -4636,6 +4636,10 @@
     <message><source>LNG_00787</source><translation>Dopasuj</translation></message>
     <message><source>LNG_00788</source><translation>Rozciągnij</translation></message>
     <message><source>LNG_00789</source><translation>Wypełnij: każdy kafelek jest wypełniony, bez czarnych pasów; krawędzie kamer o innych proporcjach są przycinane. Dopasuj: widoczny cały obraz, z czarnymi pasami. Rozciągnij: wypełnia kafelek, ale zniekształca obraz.</translation></message>
+    <message><source>LNG_00790</source><translation>Stanowisko monitoringu</translation></message>
+    <message><source>LNG_00791</source><translation>Nie wygaszaj ekranu i nie usypiaj komputera, gdy KVision jest otwarty</translation></message>
+    <message><source>LNG_00792</source><translation>Uruchamiaj KVision na pełnym ekranie po zalogowaniu</translation></message>
+    <message><source>LNG_00793</source><translation>Aby komputer logował się automatycznie po restarcie lub zaniku zasilania, uruchom ponownie instalator i odpowiedz „tak” na pytanie o stanowisko monitoringu.</translation></message>
 </context>
     <context>
         <name>SingleInstanceWarning</name>

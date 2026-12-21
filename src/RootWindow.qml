@@ -412,8 +412,16 @@ ApplicationWindow {
         property bool checkForUpdatesEnabled: true
         property bool muteUpdateGlow: false
         property string videoFillMode: "fill"   // "fill" | "fit" | "stretch"
+        property bool keepAwake: true           // block screensaver / sleep while KVision runs
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
+    }
+
+    // Only the main window holds the keep-awake lock; auxiliary windows are separate processes.
+    Binding {
+        target: SystemIntegration
+        property: "keepAwake"
+        value: generalSettings.keepAwake && !Context.isAuxiliary
     }
 
     function loadGeneralSettings() {
@@ -515,6 +523,10 @@ ApplicationWindow {
         }
         if (generalSettings.videoFillMode !== diskVideoFillMode) {
             generalSettings.videoFillMode = diskVideoFillMode;
+        }
+        var diskKeepAwake = Context.readSetting("", "keepAwake", true);
+        if (generalSettings.keepAwake !== diskKeepAwake) {
+            generalSettings.keepAwake = diskKeepAwake;
         }
     }
 
@@ -3147,6 +3159,7 @@ ApplicationWindow {
         Context.writeSetting("", "checkForUpdatesEnabled", generalSettings.checkForUpdatesEnabled);
         Context.writeSetting("", "muteUpdateGlow", generalSettings.muteUpdateGlow);
         Context.writeSetting("", "videoFillMode", generalSettings.videoFillMode);
+        Context.writeSetting("", "keepAwake", generalSettings.keepAwake);
         Context.writeSetting("", "language", Context.getLanguage());
 
         Context.writeSetting("Hikvision", "recordersJson", rootWindow.hikvisionRecordersJson);

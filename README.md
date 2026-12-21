@@ -412,6 +412,13 @@ Cameras rarely share one shape (16:9, 4:3, panoramic). *Settings → Video fit* 
 * **Fit**: the whole picture is visible, with black bars.
 * **Stretch**: fills the tile but distorts the picture (the behaviour before this setting existed).
 
+### 🖥️ Camera Station (always on, start at login)
+
+*Settings → Camera station*:
+
+* **Keep the screen on and stop the computer from sleeping while KVision is open** (on by default). Works on KDE, GNOME, XFCE, Cinnamon, MATE and LXQt, and through systemd-logind on any desktop. Closing KVision gives the normal power settings back.
+* **Start KVision full screen when I log in** (Linux) adds an autostart entry, `~/.config/autostart/kvision.desktop`.
+
 ### 🌐 Remote Recorders (WAN / NAT / Internet) & Port Forwarding Guide
 
 > [!WARNING]

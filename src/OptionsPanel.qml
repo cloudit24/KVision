@@ -2799,6 +2799,59 @@ FocusScope {
                     }
 
                     GroupBox {
+                        title: qsTr("LNG_00790")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            CheckBox {
+                                text: qsTr("LNG_00791")
+                                checked: generalSettings.keepAwake
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "keepAwake", checked);
+                                    checked = Qt.binding(function() { return generalSettings.keepAwake; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00792")
+                                visible: SystemIntegration.startAtLoginSupported
+                                checked: SystemIntegration.startAtLogin
+                                onToggled: {
+                                    SystemIntegration.startAtLogin = checked;
+                                    checked = Qt.binding(function() { return SystemIntegration.startAtLogin; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00793")
+                                visible: SystemIntegration.startAtLoginSupported
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    GroupBox {
                         title: qsTr("LNG_00269")
                         Layout.fillWidth: true
 

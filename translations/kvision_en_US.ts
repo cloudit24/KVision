@@ -4451,6 +4451,10 @@
     <message><source>LNG_00787</source><translation>Fit</translation></message>
     <message><source>LNG_00788</source><translation>Stretch</translation></message>
     <message><source>LNG_00789</source><translation>Fill: every tile is filled with no black bars; edges of cameras with a different shape are cropped. Fit: the whole picture is shown, with black bars. Stretch: fills the tile but distorts the picture.</translation></message>
+    <message><source>LNG_00790</source><translation>Camera station</translation></message>
+    <message><source>LNG_00791</source><translation>Keep the screen on and stop the computer from sleeping while KVision is open</translation></message>
+    <message><source>LNG_00792</source><translation>Start KVision full screen when I log in</translation></message>
+    <message><source>LNG_00793</source><translation>To log in automatically after a restart or power cut, run the installer again and answer yes to the camera-station question.</translation></message>
 </context>
     <context>
         <name>SingleInstanceWarning</name>

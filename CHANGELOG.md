@@ -12,6 +12,9 @@ All notable changes to this project will be documented in this file.
   * **Not yet covered**: clip downloads and SDK thumbnails of encrypted recorders. The new UI strings are English in every language except Polish (TODO: translate).
 * **One-line installer**: `tools/install_deb.sh` (published as `install.sh` on the fork's release) detects the Debian / Ubuntu release, downloads the matching pre-built `.deb` and installs it with apt.
 * **Video fit setting** (*Settings → Video fit*): **Fill** (new default) crops the picture so every tile is filled without black bars or distortion; **Fit** shows the whole picture with black bars; **Stretch** is the previous behaviour. Live RTSP tiles and SDK-decoded (encrypted) tiles now follow the same setting, so cameras with different shapes no longer end up different sizes.
+* **Camera station settings** (*Settings → Camera station*):
+  * **Keep the screen on** (default on): while KVision is open it blocks screen blanking, the screensaver and automatic suspend through D-Bus (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager` and the systemd-logind `sleep:idle` inhibitor; `SetThreadExecutionState` on Windows). The block is released when KVision closes or the option is switched off. KVision now links Qt 5 DBus on Linux (part of qtbase, no new package).
+  * **Start KVision full screen when I log in** (Linux): writes or removes `~/.config/autostart/kvision.desktop`, which runs `kvision --full-screen`.
 
 ## [3.1.1] - 2026-12-19
 
