@@ -1187,7 +1187,8 @@ FocusScope {
                 source: root.demoImageUrl
                 cache: false
                 asynchronous: true
-                fillMode: Image.PreserveAspectCrop
+                fillMode: root.videoFillMode === "fit" ? Image.PreserveAspectFit
+                        : (root.videoFillMode === "stretch" ? Image.Stretch : Image.PreserveAspectCrop)
                 x: demoPtzTransform
                     ? -((width - parent.width) / 2) * (1 + root.demoPtzPan)
                     : (root.isOneToOne ? root.oneToOneX : -root.zoomX * width)
