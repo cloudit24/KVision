@@ -388,6 +388,14 @@ cd KVision
 
 ### 🔐 Hikvision Stream Encryption (Verification Code)
 
+**Install this fork on Debian / Ubuntu (amd64)** with one command. It picks the right package for Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 or a derivative such as Linux Mint, and installs it with its dependencies:
+
+```bash
+curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.1.1-streamkey.1/install.sh | sh
+```
+
+The script is [`tools/install_deb.sh`](tools/install_deb.sh); set `KVISION_RELEASE_URL` to install from a different release.
+
 If **Stream Encryption** is enabled on the recorder (*Configuration → Network → Advanced Settings → Platform Access → Hik-Connect*), RTSP clients only receive scrambled video. To view it in KVision:
 
 1. In the side menu, use **Add Hikvision Recorder** for a new recorder, or click one under **Connected Recorders** to edit it.

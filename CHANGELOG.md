@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
   * **Decryption**: The key is applied with `PlayM4_SetSecretKey` (AES-128) after `PlayM4_OpenStream` and before `PlayM4_Play`, so archive and quick playback of encrypted recordings are decrypted too.
   * **Trade-off**: Encrypted channels are decoded by the SDK on the CPU, not GPU-accelerated, so large grids of encrypted cameras cost more CPU. Recorders without a key are unchanged (GPU RTSP path).
   * **Not yet covered**: clip downloads and SDK thumbnails of encrypted recorders. The new UI strings are English in every language except Polish (TODO: translate).
+* **One-line installer**: `tools/install_deb.sh` (published as `install.sh` on the fork's release) detects the Debian / Ubuntu release, downloads the matching pre-built `.deb` and installs it with apt.
 
 ## [3.1.1] - 2026-12-19
 
