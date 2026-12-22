@@ -10,9 +10,22 @@ extern "C" {
 #include <libavutil/hwcontext.h>
 }
 
+#include <atomic>
+#include <chrono>
+
 #define PACKETS_LIMIT 64
 #define VIDEO_FRAMES_LIMIT 8
 #define AUDIO_FRAMES_LIMIT 32
+
+namespace {
+// Time of the last decoded video frame of all streams, [0] = CPU, [1] = GPU
+std::atomic<int64_t> lastVideoFrameMs[2] = {{0}, {0}};
+
+int64_t steadyNowMs()
+{
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+}
 
 QmlAVDecoder::QmlAVDecoder(QmlAVMediaContextHolder *context, Type type)
     : m_avCodecCtx(nullptr)
@@ -178,7 +191,13 @@ bool QmlAVVideoDecoder::initVideoDecoder(const QmlAVOptions &avOptions)
         }
 
         // TODO: Use parameters to initialize the HW device. See ffmpeg_hw.c (-hwaccel_device, -init_hw_device options)
-        if (av_hwdevice_ctx_create(&avHWDeviceCtx, avHWDeviceType, nullptr, opts, 0) < 0) {
+        if (!m_hwOutput) {
+            avHWDeviceCtx = QmlAVHWDevice::acquire(avHWDeviceType);
+        } else if (av_hwdevice_ctx_create(&avHWDeviceCtx, avHWDeviceType, nullptr, opts, 0) < 0) {
+            avHWDeviceCtx = nullptr;
+        }
+
+        if (!avHWDeviceCtx) {
             logWarning() << "Failed to create specified HW device - falling back to software decoding";
             m_hwOutput.reset();
             return true;
@@ -186,6 +205,8 @@ bool QmlAVVideoDecoder::initVideoDecoder(const QmlAVOptions &avOptions)
 
         // NOTE: This field should be set before avcodec_open2() is called and must not be written to thereafter
         m_avCodecCtx->hw_device_ctx = av_buffer_ref(avHWDeviceCtx);
+        // Decoded frames wait in our queue, so the fixed-size GPU frame pool needs room for them
+        m_avCodecCtx->extra_hw_frames = VIDEO_FRAMES_LIMIT + 2;
 
         av_buffer_unref(&avHWDeviceCtx);
     }
@@ -224,8 +245,15 @@ AVPixelFormat QmlAVVideoDecoder::negotiatePixelFormatCb(AVCodecContext *avCodecC
     return *avCodecPixelFormats;
 }
 
+bool QmlAVVideoDecoder::decodedWithin(bool hardware, int64_t ms)
+{
+    const int64_t last = lastVideoFrameMs[hardware ? 1 : 0];
+    return last != 0 && steadyNowMs() - last <= ms;
+}
+
 const std::shared_ptr<QmlAVFrame> QmlAVVideoDecoder::makeFrame(const AVFramePtr &avFrame, const std::shared_ptr<QmlAVMediaContextHolder> &context) const
 {
+    lastVideoFrameMs[avFrame->hw_frames_ctx ? 1 : 0] = steadyNowMs();
     return std::make_shared<QmlAVVideoFrame>(avFrame, context);
 }
 

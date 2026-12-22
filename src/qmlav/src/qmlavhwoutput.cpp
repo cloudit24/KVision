@@ -1,5 +1,57 @@
 #include "qmlavhwoutput.h"
 
+#include <map>
+#include <mutex>
+
+AVBufferRef *QmlAVHWDevice::acquire(AVHWDeviceType type)
+{
+    static std::mutex mutex;
+    static std::map<AVHWDeviceType, AVBufferRef *> devices; // Kept until exit; nullptr = does not open
+
+    if (type == AV_HWDEVICE_TYPE_NONE) {
+        return nullptr;
+    }
+
+    std::lock_guard<std::mutex> lock(mutex);
+    auto it = devices.find(type);
+    if (it == devices.end()) {
+        AVBufferRef *device = nullptr;
+        if (av_hwdevice_ctx_create(&device, type, nullptr, nullptr, 0) < 0) {
+            device = nullptr;
+        }
+        it = devices.emplace(type, device).first;
+    }
+
+    return it->second ? av_buffer_ref(it->second) : nullptr;
+}
+
+AVHWDeviceType QmlAVHWDevice::autoType()
+{
+#if defined(_WIN32)
+    const AVHWDeviceType candidates[] = {AV_HWDEVICE_TYPE_D3D11VA, AV_HWDEVICE_TYPE_DXVA2};
+#else
+    const AVHWDeviceType candidates[] = {AV_HWDEVICE_TYPE_VAAPI, AV_HWDEVICE_TYPE_CUDA};
+#endif
+
+    for (AVHWDeviceType type : candidates) {
+        if (AVBufferRef *device = acquire(type)) {
+            av_buffer_unref(&device);
+            return type;
+        }
+    }
+
+    return AV_HWDEVICE_TYPE_NONE;
+}
+
+QString QmlAVHWDevice::displayName(AVHWDeviceType type)
+{
+    switch (type) {
+    case AV_HWDEVICE_TYPE_NONE: return QString();
+    case AV_HWDEVICE_TYPE_VAAPI: return QStringLiteral("VA-API");
+    default: return QString::fromLatin1(av_hwdevice_get_type_name(type)).toUpper();
+    }
+}
+
 #if defined(__linux__) && !defined(__ANDROID__)
 #include <va/va_x11.h>
 

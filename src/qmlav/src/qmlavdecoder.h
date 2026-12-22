@@ -112,6 +112,9 @@ public:
 
     std::shared_ptr<QmlAVHWOutput> hwOutput() const { return m_hwOutput; }
 
+    // True when any stream delivered a GPU-decoded (or CPU-decoded) frame in the last "ms" milliseconds
+    static bool decodedWithin(bool hardware, int64_t ms);
+
 protected:
     bool initVideoDecoder(const QmlAVOptions &avOptions) override;
     static AVPixelFormat negotiatePixelFormatCb(struct AVCodecContext *avCodecCtx, const AVPixelFormat *avCodecPixelFormats);

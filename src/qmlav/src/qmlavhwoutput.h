@@ -6,6 +6,22 @@
 #include "qmlavutils.h"
 #include "qmlavformat.h"
 
+extern "C" {
+#include <libavutil/hwcontext.h>
+}
+
+// Hardware decoding devices, opened once and shared by all streams.
+class QmlAVHWDevice
+{
+public:
+    // First device type that opens on this computer, or AV_HWDEVICE_TYPE_NONE.
+    static AVHWDeviceType autoType();
+    // New reference to the shared device, or nullptr when it does not open. The caller unrefs it.
+    static AVBufferRef *acquire(AVHWDeviceType type);
+    // Name for the user interface; empty for AV_HWDEVICE_TYPE_NONE.
+    static QString displayName(AVHWDeviceType type);
+};
+
 class QmlAVHWOutput
 {
 public:
