@@ -640,8 +640,35 @@ FocusScope {
         Qt.callLater(updateSource);
     }
 
+    // Applies Settings -> Graphics card. An "-hwaccel" written in the FFmpeg options wins over "auto".
+    function withVideoDecoding(options) {
+        if (root.videoDecoding === "cpu") {
+            options["hwaccel"] = "none";
+            delete options["hwaccel_output"];
+        } else if (options["hwaccel"] === undefined) {
+            options["hwaccel"] = "auto";
+        }
+        return options;
+    }
+
     onIsSubStreamChanged: {
         Qt.callLater(updateSource);
+    }
+
+    // Changing the decoder resets both players, which leaves them stopped: open the stream again
+    // now instead of waiting for the reconnect timer.
+    readonly property string videoDecoding: typeof generalSettings !== "undefined" ? generalSettings.videoDecoding : "auto"
+    onVideoDecodingChanged: Qt.callLater(restartStream)
+
+    function restartStream() {
+        if (activeStreamUrl === "" || root.isQuickPlayback || root.pausedForArchive) {
+            return;
+        }
+        autoReconnectTimer.stop();
+        var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+        activePlayer.source = "";
+        activePlayer.source = activeStreamUrl;
+        activePlayer.play();
     }
 
     // Shared Hikvision Settings to sync real/mock stream toggle in real-time
@@ -1468,7 +1495,7 @@ FocusScope {
                 if (root.rtspTransport === "tcp" || root.rtspTransport === "udp") {
                     avOpts["rtsp_transport"] = root.rtspTransport;
                 }
-                return avOpts;
+                return root.withVideoDecoding(avOpts);
             }
 
             onStatusChanged: {
@@ -1527,7 +1554,7 @@ FocusScope {
                 if (root.rtspTransport === "tcp" || root.rtspTransport === "udp") {
                     avOpts2["rtsp_transport"] = root.rtspTransport;
                 }
-                return avOpts2;
+                return root.withVideoDecoding(avOpts2);
             }
 
             onStatusChanged: {

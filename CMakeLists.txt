@@ -13,6 +13,10 @@ set(ORG_NAME "KVision")
 # Edition name shown after the app name: "KVision VMS (Station)". Empty = no suffix.
 # Display only: package, command and settings folder stay "kvision".
 set(APP_EDITION "Station")
+# Edition release number, the N in the release tag "v<version>-station.N". Raise it for every release.
+set(APP_EDITION_RELEASE 2)
+# GitHub repository whose releases the update check offers.
+set(APP_REPOSITORY "cloudit24/KVision")
 set(ORG_DOMAIN "kvision.org")
 
 set(VERSION "${VER_MAJ}.${VER_MIN}.${VER_PAT}")
@@ -77,6 +81,8 @@ add_compile_definitions(
     $<$<COMPILE_LANGUAGE:C,CXX>:APP_VERSION="${VERSION}">
     $<$<COMPILE_LANGUAGE:C,CXX>:ORG_NAME="${ORG_NAME}">
     $<$<COMPILE_LANGUAGE:C,CXX>:APP_EDITION="${APP_EDITION}">
+    $<$<COMPILE_LANGUAGE:C,CXX>:APP_EDITION_RELEASE=${APP_EDITION_RELEASE}>
+    $<$<COMPILE_LANGUAGE:C,CXX>:APP_REPOSITORY="${APP_REPOSITORY}">
     $<$<COMPILE_LANGUAGE:C,CXX>:ORG_DOMAIN="${ORG_DOMAIN}">
 )
 
@@ -216,6 +222,9 @@ set(PROJ_FILES
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
     src/systemintegration.cpp src/systemintegration.h
+    src/systeminstaller.cpp src/systeminstaller.h
+    src/videodecoding.cpp src/videodecoding.h
+    src/remotecontrol.cpp src/remotecontrol.h
     src/hikvisionsdkopenssl.h
     src/appedition.h
     src/DownloadDialog.qml
@@ -329,5 +338,6 @@ if (UNIX AND NOT ANDROID)
     install(FILES "images/512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "kvision.png")
     install(FILES "images/512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/pixmaps" RENAME "kvision.png")
     install(FILES "kvision.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
+    install(FILES "tools/install_deb.sh" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/kvision")
     install(DIRECTORY "src/hikvision_sdk/lib/" DESTINATION "${CMAKE_INSTALL_LIBDIR}/kvision")
 endif()

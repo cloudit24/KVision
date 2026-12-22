@@ -110,6 +110,16 @@
         <file>src/CursorShape.qml</file>
         <file>src/CctvButton.qml</file>
         <file>src/SingleInstanceWarning.qml</file>
+        <file>src/SettingsGroupBox.qml</file>
+        <file>src/SettingsButton.qml</file>
+        <file>src/SettingsHint.qml</file>
+        <file>src/SettingsField.qml</file>
+        <file>src/ManualCommand.qml</file>
+        <file>src/UpdateButton.qml</file>
+        <file>src/GraphicsSettingsGroup.qml</file>
+        <file>src/StreamSettingsGroup.qml</file>
+        <file>src/RemoteControlGroup.qml</file>
+        <file>src/remote.html</file>
         <file>src/AuxiliaryLimitWarning.qml</file>
         <file>src/SnapshotSavedDialog.qml</file>
     </qresource>

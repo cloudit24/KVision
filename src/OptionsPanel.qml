@@ -68,7 +68,6 @@ FocusScope {
 
     readonly property bool hasNewVersion: (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.hasNewVersion : false
     readonly property string newVersionString: (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.newVersionString : ""
-    readonly property string newVersionUrl: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.newVersionUrl) ? rootWindow.newVersionUrl : "https://github.com/Arkanista/KVision/releases/latest"
 
     function updateIndices() {
         var regs = [];
@@ -1457,86 +1456,14 @@ FocusScope {
                     Layout.fillHeight: true
                 }
 
-                MouseArea {
-                    id: updateArea
+                UpdateButton {
                     Layout.fillWidth: true
-                    implicitHeight: updateLayout.implicitHeight
-                    visible: rootOptionsPanel.hasNewVersion
-                    cursorShape: Qt.PointingHandCursor
-                    hoverEnabled: true
-                    onClicked: {
-                        Qt.openUrlExternally(rootOptionsPanel.newVersionUrl)
-                    }
-
-                    ColumnLayout {
-                        id: updateLayout
-                        anchors.fill: parent
-                        spacing: 6
-                        Layout.alignment: Qt.AlignHCenter
-
-                        Item {
-                            implicitWidth: 80
-                            implicitHeight: 80
-                            Layout.alignment: Qt.AlignHCenter
-
-                            // Glow Ring
-                            Rectangle {
-                                id: glowRing
-                                anchors.centerIn: parent
-                                width: 32
-                                height: 32
-                                radius: 16
-                                color: "transparent"
-                                border.color: "#2ecc71"
-                                border.width: 2.0
-
-                                NumberAnimation on scale {
-                                    from: 1.0
-                                    to: 2.2
-                                    duration: 1600
-                                    loops: Animation.Infinite
-                                    easing.type: Easing.OutQuad
-                                }
-                                OpacityAnimator on opacity {
-                                    from: 0.8
-                                    to: 0.0
-                                    duration: 1600
-                                    loops: Animation.Infinite
-                                    easing.type: Easing.OutQuad
-                                }
-                            }
-
-                            // Core
-                            Rectangle {
-                                id: pulsingDot
-                                anchors.centerIn: parent
-                                width: 32
-                                height: 32
-                                radius: 16
-                                color: "#2ecc71" // Green
-
-                                SequentialAnimation on opacity {
-                                    loops: Animation.Infinite
-                                    PropertyAnimation { to: 0.4; duration: 800; easing.type: Easing.InOutQuad }
-                                    PropertyAnimation { to: 1.0; duration: 800; easing.type: Easing.InOutQuad }
-                                }
-                            }
-                        }
-
-                        Text {
-                            text: qsTr("LNG_00309").arg(rootOptionsPanel.newVersionString)
-                            color: updateArea.containsMouse ? "#55efc4" : "#2ecc71"
-                            font.pixelSize: 11
-                            font.bold: true
-                            horizontalAlignment: Text.AlignHCenter
-                            Layout.fillWidth: true
-                        }
-                    }
+                    visible: !Context.isAuxiliary && !Context.isFlatpak
                 }
 
                 // Footer version link
                 Text {
-                    text: "<a href=\"https://github.com/arkanista/kvision\" style=\"color: #8898a6; text-decoration: none;\">GitHub Project</a>"
+                    text: "<a href=\"https://github.com/" + AppInfo.repository + "\" style=\"color: #8898a6; text-decoration: none;\">GitHub Project</a>"
                     font.pixelSize: 11
                     textFormat: Text.RichText
                     horizontalAlignment: Text.AlignHCenter
@@ -2741,6 +2668,19 @@ FocusScope {
                                 }
                             }
                         }
+                    }
+
+                    StreamSettingsGroup {
+                        Layout.fillWidth: true
+                    }
+
+                    GraphicsSettingsGroup {
+                        Layout.fillWidth: true
+                    }
+
+                    RemoteControlGroup {
+                        Layout.fillWidth: true
+                        visible: !Context.isAuxiliary
                     }
 
                     GroupBox {

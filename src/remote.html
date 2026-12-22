@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVision</title>
+<style>
+  body { margin: 0; background: #0f151b; color: #eee; font: 16px/1.4 "DejaVu Sans Condensed", system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 14px; color: #00f5d4; margin: 0 0 12px; }
+  p { margin: 4px 0 20px; color: #a3b0bd; font-size: 14px; }
+  section { background: #141a21; border: 1px solid #2a3540; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { flex: 1 1 140px; min-height: 48px; padding: 8px 14px; font: inherit; color: #eee; background: #1c242c; border: 1px solid #2a3540; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+  button:hover { background: #2a3540; }
+  button:focus-visible { outline: 2px solid #ff7a00; outline-offset: 2px; }
+  button[aria-pressed="true"] { border-color: #00f5d4; color: #00f5d4; }
+  button:disabled { color: #8898a6; cursor: default; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p id="info" role="status"></p>
+  <section><h2 data-l="layouts"></h2><div class="row" id="layouts"></div></section>
+  <section><h2 data-l="streams"></h2><div class="row" id="streams"></div></section>
+  <section><h2 data-l="program"></h2><div class="row" id="program"></div></section>
+</main>
+<script>
+"use strict";
+let labels = {};
+let shown = "";
+const el = id => document.getElementById(id);
+
+async function send(name, value) {
+  try {
+    const r = await fetch(location.origin + "/api/command", { method: "POST", headers: { "X-KVision": "1", "Content-Type": "application/json" }, body: JSON.stringify({ name, value: String(value ?? "") }) });
+    if (!r.ok) throw new Error(r.status);
+    setTimeout(refresh, 500);
+  } catch (e) { offline(); }
+}
+function offline() { el("info").textContent = labels.offline || "\u2026"; }
+function button(text, pressed, onclick, disabled) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = text; b.disabled = !!disabled; b.onclick = onclick;
+  if (pressed !== null) b.setAttribute("aria-pressed", pressed);
+  return b;
+}
+function render(s) {
+  labels = s.labels;
+  document.title = s.name;
+  el("title").textContent = s.name;
+  el("info").textContent = [s.version, s.updateText].filter(Boolean).join(" \u00b7 ");
+  const key = JSON.stringify(s);
+  if (key === shown) return; // keep focus while nothing changed
+  shown = key;
+  document.querySelectorAll("[data-l]").forEach(n => n.textContent = labels[n.dataset.l]);
+  el("layouts").replaceChildren(...s.layouts.map(l => button(l.name, l.index === s.currentLayout, () => send("layout", l.index))));
+  el("streams").replaceChildren(...["auto", "main", "sub"].map(m => button(labels[m], m === s.streamMode, () => send("stream", m))));
+  el("program").replaceChildren(
+    button(labels.fullScreen, s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
+    button(labels.checkUpdates, null, () => send("check-updates")),
+    button(labels.restart, null, () => { if (confirm(labels.restartConfirm)) send("restart"); }));
+}
+async function refresh() {
+  try {
+    const r = await fetch(location.origin + "/api/status");
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  } catch (e) { offline(); }
+}
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

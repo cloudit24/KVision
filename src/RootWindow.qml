@@ -236,105 +236,77 @@ ApplicationWindow {
     property bool hasNewVersion: false
     readonly property bool showUpdateGlow: rootWindow.hasNewVersion && !generalSettings.muteUpdateGlow
     property string newVersionString: ""
-    property string newVersionUrl: "https://github.com/Arkanista/KVision/releases/latest"
+    property string newVersionUrl: releasesPageUrl
     property bool isCheckingUpdates: false
     property string updateCheckStatus: ""
 
-    function parseVersion(vStr) {
-        var clean = String(vStr || "").trim().replace(/^v/i, "");
-        var match = clean.match(/^(\d+(?:\.\d+)*)(?:-(\d+))?/);
-        if (!match) {
-            return { base: [0], rel: 0 };
+    // Releases of this edition are tagged "v<version>-<edition>.<release>", e.g. "v3.1.1-station.2".
+    readonly property string releasesPageUrl: "https://github.com/" + AppInfo.repository + "/releases"
+
+    // "v3.1.1-station.2" -> [3, 1, 1, 2]; null for tags that are not a release of this edition.
+    function parseReleaseTag(tag) {
+        var match = String(tag || "").trim().match(/^v?(\d+)\.(\d+)\.(\d+)-([a-z]+)\.(\d+)$/i);
+        if (!match || match[4].toLowerCase() !== AppInfo.edition.toLowerCase()) {
+            return null;
         }
-        var baseParts = match[1].split(".").map(Number);
-        var rel = match[2] ? Number(match[2]) : 0;
-        return { base: baseParts, rel: rel };
+        return [Number(match[1]), Number(match[2]), Number(match[3]), Number(match[5])];
     }
 
-    function compareVersions(v1, v2) {
-        var parsed1 = parseVersion(v1);
-        var parsed2 = parseVersion(v2);
-        var len = Math.max(parsed1.base.length, parsed2.base.length);
-        for (var i = 0; i < len; ++i) {
-            var p1 = parsed1.base[i] || 0;
-            var p2 = parsed2.base[i] || 0;
-            if (p1 !== p2) {
-                return p1 - p2;
+    function compareReleases(a, b) {
+        for (var i = 0; i < 4; ++i) {
+            if (a[i] !== b[i]) {
+                return a[i] - b[i];
             }
         }
-        return parsed1.rel - parsed2.rel;
+        return 0;
     }
 
-    function effectiveCurrentVersion() {
-        var mocked = String(Context.mockCurrentVersion || "").trim();
-        return mocked !== "" ? mocked : String(Qt.application.version || "0.0.0");
-    }
-
-    function applyUpdateCheckResult(latestVersion, releaseUrl) {
-        var latest = String(latestVersion || "").trim();
-        if (latest === "") {
-            return false;
+    function currentRelease() {
+        var mocked = parseReleaseTag(Context.mockCurrentVersion);
+        if (mocked) {
+            return mocked;
         }
-        var current = effectiveCurrentVersion();
-        var cmp = compareVersions(latest, current);
+        var base = String(Qt.application.version).split(" ")[0].split("-")[0].split(".").map(Number);
+        return [base[0], base[1], base[2], AppInfo.release];
+    }
+
+    function applyReleaseList(releases) {
+        var newest = null;
+        for (var i = 0; i < releases.length; ++i) {
+            var parsed = releases[i].draft ? null : parseReleaseTag(releases[i].tag_name);
+            if (parsed && (!newest || compareReleases(parsed, newest.release) > 0)) {
+                newest = { release: parsed, tag: releases[i].tag_name, url: releases[i].html_url };
+            }
+        }
+        hasNewVersion = newest !== null && compareReleases(newest.release, currentRelease()) > 0;
+        newVersionString = hasNewVersion ? newest.tag : "";
+        newVersionUrl = hasNewVersion ? newest.url : releasesPageUrl;
+        updateCheckStatus = hasNewVersion ? "available" : "up_to_date";
         if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
-            console.log("[Update] Comparing remote version", latest, "vs current", current, "-> diff:", cmp);
+            console.log("[Update] Newest release:", newest ? newest.tag : "none", "current:", currentRelease().join("."), "->", updateCheckStatus);
         }
-        if (cmp > 0) {
-            hasNewVersion = true;
-            newVersionString = latest;
-            var url = String(releaseUrl || "").trim();
-            newVersionUrl = url !== "" ? url : "https://github.com/Arkanista/KVision/releases/latest";
-            updateCheckStatus = "available";
-        } else {
-            hasNewVersion = false;
-            newVersionString = "";
-            newVersionUrl = "https://github.com/Arkanista/KVision/releases/latest";
-            updateCheckStatus = "up_to_date";
-        }
-        isCheckingUpdates = false;
-        return true;
     }
 
-    // Legacy fallback to GitHub Releases REST API — keep for ~3 releases for backwards compatibility
-    function checkForUpdatesLegacy(isManual) {
-        if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
-            console.log("[Update] Falling back to legacy GitHub Releases API check...");
-        }
-        var xhr = new XMLHttpRequest();
-        xhr.open("GET", "https://api.github.com/repos/Arkanista/KVision/releases/latest", true);
-        xhr.setRequestHeader("Accept", "application/vnd.github+json");
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === XMLHttpRequest.DONE) {
-                if (xhr.status === 200) {
-                    try {
-                        var response = JSON.parse(xhr.responseText);
-                        if (!applyUpdateCheckResult(response.tag_name, response.html_url)) {
-                            updateCheckStatus = "error";
-                            isCheckingUpdates = false;
-                        }
-                    } catch (e) {
-                        console.error("[Update] Failed to parse legacy GitHub API update response:", e);
-                        updateCheckStatus = "error";
-                        isCheckingUpdates = false;
-                    }
-                } else {
-                    if (Context.mockCurrentVersion !== "" || Context.enableLogs || isManual) {
-                        console.log("[Update] Legacy GitHub API check failed with HTTP status:", xhr.status);
-                    }
-                    updateCheckStatus = "error";
-                    isCheckingUpdates = false;
+    // Same stream for every camera ("auto" | "main" | "sub"): drops the choices made per camera.
+    function setLiveStreamModeForAll(mode) {
+        generalSettings.liveStreamMode = mode;
+        Context.writeSetting("", "liveStreamMode", mode);
+        for (var i = 0; i < layoutsCollectionModel.count; ++i) {
+            var layout = layoutsCollectionModel.get(i);
+            for (var j = 0; layout && j < layout.count; ++j) {
+                var item = layout.get(j);
+                if (item && item.streamMode !== 0) {
+                    item.streamMode = 0;
                 }
             }
-        };
-        xhr.send();
+        }
     }
 
     function checkForUpdates(isManual) {
         if (Context.mockNewVersion) {
             hasNewVersion = true;
             newVersionString = "v9.9.9 (MOCK)";
-            newVersionUrl = "https://github.com/Arkanista/KVision/releases/latest";
+            newVersionUrl = releasesPageUrl;
             updateCheckStatus = "available";
             isCheckingUpdates = false;
             return;
@@ -349,26 +321,113 @@ ApplicationWindow {
         updateCheckStatus = "checking";
 
         var xhr = new XMLHttpRequest();
-        xhr.open("GET", "https://github.com/Arkanista/KVision/releases/latest/download/version.json", true);
+        xhr.open("GET", "https://api.github.com/repos/" + AppInfo.repository + "/releases?per_page=30", true);
+        xhr.setRequestHeader("Accept", "application/vnd.github+json");
         xhr.onreadystatechange = function() {
-            if (xhr.readyState === XMLHttpRequest.DONE) {
-                if (xhr.status === 200) {
-                    try {
-                        var response = JSON.parse(xhr.responseText);
-                        var latestVersion = response.tag || response.version || "";
-                        if (applyUpdateCheckResult(latestVersion, response.releaseUrl)) {
-                            return;
-                        }
-                    } catch (e) {
-                        console.warn("[Update] Failed to parse version.json, trying legacy API fallback:", e);
-                    }
-                } else if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
-                    console.log("[Update] version.json returned HTTP", xhr.status, "- trying legacy API fallback");
+            if (xhr.readyState !== XMLHttpRequest.DONE) {
+                return;
+            }
+            isCheckingUpdates = false;
+            try {
+                if (xhr.status !== 200) {
+                    throw new Error("HTTP " + xhr.status);
                 }
-                checkForUpdatesLegacy(isManual);
+                applyReleaseList(JSON.parse(xhr.responseText));
+            } catch (e) {
+                console.warn("[Update] Check failed:", e);
+                updateCheckStatus = "error";
             }
         };
         xhr.send();
+    }
+
+    // Web remote control (main window only). The password itself is never stored, only its hash.
+    readonly property QtObject remoteSettings: QtObject {
+        property int port: Number(Context.readSetting("Remote", "port", 8787))
+        property string username: String(Context.readSetting("Remote", "username", ""))
+        property string passwordHash: String(Context.readSetting("Remote", "passwordHash", ""))
+    }
+
+    function enableRemoteControl(username, password, port) {
+        var hash = password !== "" ? RemoteControl.hashPassword(username, password) : remoteSettings.passwordHash;
+        if (!RemoteControl.start(port, username, hash)) {
+            return false;
+        }
+        remoteSettings.username = username;
+        remoteSettings.passwordHash = hash;
+        remoteSettings.port = port;
+        Context.writeSetting("Remote", "username", username);
+        Context.writeSetting("Remote", "passwordHash", hash);
+        Context.writeSetting("Remote", "port", port);
+        Context.writeSetting("Remote", "enabled", true);
+        SystemInstaller.setRemotePort(port, true);
+        return true;
+    }
+
+    function disableRemoteControl() {
+        RemoteControl.stop();
+        Context.writeSetting("Remote", "enabled", false);
+        SystemInstaller.setRemotePort(remoteSettings.port, false);
+    }
+
+    function remoteStatus() {
+        var layouts = [];
+        for (var i = 0; i < layoutsCollectionModel.count; ++i) {
+            if (isLayoutIndexVisible(i)) {
+                layouts.push({ index: i, name: formatLayoutViewLabel(i, layoutsCollectionModel.get(i)) });
+            }
+        }
+        return {
+            name: qsTr("LNG_00003") + AppInfo.nameSuffix,
+            version: String(Qt.application.version).split(" ")[0] + "-" + AppInfo.edition.toLowerCase() + "." + AppInfo.release,
+            updateText: hasNewVersion ? qsTr("LNG_S0081").arg(newVersionString) : (updateCheckStatus === "up_to_date" ? qsTr("LNG_S0082") : ""),
+            layouts: layouts,
+            currentLayout: stackLayout.currentIndex,
+            streamMode: generalSettings.liveStreamMode,
+            fullScreen: Context.config.fullScreen,
+            labels: {
+                layouts: qsTr("LNG_S0070"), streams: qsTr("LNG_S0071"), program: qsTr("LNG_S0072"),
+                auto: qsTr("LNG_S0073"), main: qsTr("LNG_S0074"), sub: qsTr("LNG_S0075"),
+                fullScreen: qsTr("LNG_S0076"), checkUpdates: qsTr("LNG_S0077"), restart: qsTr("LNG_S0078"),
+                restartConfirm: qsTr("LNG_S0079"), offline: qsTr("LNG_S0080")
+            }
+        };
+    }
+
+    Connections {
+        target: RemoteControl
+        function onStatusRequested() {
+            RemoteControl.setStatus(rootWindow.remoteStatus());
+        }
+        function onCommandReceived(name, value) {
+            if (name === "layout" && /^\d+$/.test(value) && rootWindow.isLayoutIndexVisible(Number(value))) {
+                stackLayout.currentIndex = Number(value);
+            } else if (name === "stream" && ["auto", "main", "sub"].indexOf(value) >= 0) {
+                rootWindow.setLiveStreamModeForAll(value);
+            } else if (name === "fullscreen") {
+                Context.config.fullScreen = value === "on";
+            } else if (name === "check-updates") {
+                rootWindow.checkForUpdates(true);
+            } else if (name === "restart") {
+                rootWindow.restartApplication();
+            }
+        }
+    }
+
+    function startRemoteControlIfEnabled() {
+        if (!Context.isAuxiliary && String(Context.readSetting("Remote", "enabled", false)) === "true") {
+            RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash);
+        }
+    }
+
+    // Saves everything and starts the (updated) program again.
+    function restartApplication() {
+        if (!Context.isAuxiliary && !rootWindow.isSyncing) {
+            rootWindow.flushSettingsToDisk();
+        }
+        SystemInstaller.relaunchAfterExit();
+        rootWindow.closeAccepted = true;
+        Qt.quit();
     }
 
     Timer {
@@ -413,6 +472,8 @@ ApplicationWindow {
         property bool muteUpdateGlow: false
         property string videoFillMode: "fill"   // "fill" | "fit" | "stretch"
         property bool keepAwake: true           // block screensaver / sleep while KVision runs
+        property string videoDecoding: "auto"   // "auto" (GPU when available) | "cpu"
+        property string liveStreamMode: "auto"  // "auto" | "main" | "sub", for cameras without their own choice
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
     }
@@ -527,6 +588,17 @@ ApplicationWindow {
         var diskKeepAwake = Context.readSetting("", "keepAwake", true);
         if (generalSettings.keepAwake !== diskKeepAwake) {
             generalSettings.keepAwake = diskKeepAwake;
+        }
+        var diskVideoDecoding = String(Context.readSetting("", "videoDecoding", "auto")) === "cpu" ? "cpu" : "auto";
+        if (generalSettings.videoDecoding !== diskVideoDecoding) {
+            generalSettings.videoDecoding = diskVideoDecoding;
+        }
+        var diskLiveStreamMode = String(Context.readSetting("", "liveStreamMode", "auto"));
+        if (diskLiveStreamMode !== "main" && diskLiveStreamMode !== "sub") {
+            diskLiveStreamMode = "auto";
+        }
+        if (generalSettings.liveStreamMode !== diskLiveStreamMode) {
+            generalSettings.liveStreamMode = diskLiveStreamMode;
         }
     }
 
@@ -3160,6 +3232,8 @@ ApplicationWindow {
         Context.writeSetting("", "muteUpdateGlow", generalSettings.muteUpdateGlow);
         Context.writeSetting("", "videoFillMode", generalSettings.videoFillMode);
         Context.writeSetting("", "keepAwake", generalSettings.keepAwake);
+        Context.writeSetting("", "videoDecoding", generalSettings.videoDecoding);
+        Context.writeSetting("", "liveStreamMode", generalSettings.liveStreamMode);
         Context.writeSetting("", "language", Context.getLanguage());
 
         Context.writeSetting("Hikvision", "recordersJson", rootWindow.hikvisionRecordersJson);
@@ -3197,6 +3271,7 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
+        startRemoteControlIfEnabled();
         stackLayout.visible = true;
 
         var snapPath = Context.sanitizePlatformPath(generalSettings.snapshotPath, Context.defaultPicturesPath());

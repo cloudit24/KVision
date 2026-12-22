@@ -5,6 +5,8 @@
 #   curl -fsSL <release-url>/install.sh | sh                    (asks about camera station)
 #   curl -fsSL <release-url>/install.sh | sh -s -- --station    (camera station, no question)
 #   curl -fsSL <release-url>/install.sh | sh -s -- --no-station (KVision only, no question)
+#   sh /usr/share/kvision/install_deb.sh --gpu-driver           (only the graphics driver)
+#   sh /usr/share/kvision/install_deb.sh --open-port 8787       (firewall, local network only; or --close-port)
 #
 # 1. Picks the package that matches this Debian / Ubuntu release, downloads it
 #    from the release and installs it with apt (dependencies included).
@@ -16,7 +18,7 @@
 # ==============================================================================
 set -eu
 
-RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.1}"
+RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.2}"
 PKG_VERSION="${KVISION_PKG_VERSION:-3.1.1-1}"
 
 say()  { printf '[*] %s\n' "$*"; }
@@ -25,12 +27,48 @@ warn() { printf '[!] %s\n' "$*" >&2; }
 die()  { printf '[-] %s\n' "$*" >&2; exit 1; }
 
 STATION=ask
+GPU_ONLY=no
+
+# Remote-control port: allow or remove it for private networks in ufw or firewalld.
+change_port() {
+    action="$1"; port="$2"
+    case "$port" in ''|*[!0-9]*) die "Invalid port: $port" ;; esac
+    { [ "$port" -ge 1024 ] && [ "$port" -le 65535 ]; } || die "The port must be between 1024 and 65535."
+    SUDO=""; [ "$(id -u)" -eq 0 ] || SUDO=sudo
+    networks="10.0.0.0/8 172.16.0.0/12 192.168.0.0/16"
+    if command -v ufw >/dev/null 2>&1 && $SUDO ufw status | grep -q '^Status: active'; then
+        for net in $networks; do
+            if [ "$action" = open ]; then
+                $SUDO ufw allow proto tcp from "$net" to any port "$port" comment 'KVision remote control'
+            else
+                $SUDO ufw delete allow proto tcp from "$net" to any port "$port"
+            fi || die "ufw refused the change."
+        done
+        ok "Port $port: $action (ufw)."
+    elif command -v firewall-cmd >/dev/null 2>&1 && $SUDO firewall-cmd --state >/dev/null 2>&1; then
+        [ "$action" = open ] && verb=add || verb=remove
+        for net in $networks; do
+            $SUDO firewall-cmd --quiet --permanent "--$verb-rich-rule=rule family=\"ipv4\" source address=\"$net\" port port=\"$port\" protocol=\"tcp\" accept" \
+                || die "firewalld refused the change."
+        done
+        $SUDO firewall-cmd --quiet --reload || die "firewalld could not reload."
+        ok "Port $port: $action (firewalld)."
+    else
+        ok "No active ufw or firewalld firewall, so there is nothing to change."
+    fi
+}
+case "${1:-}" in
+    --open-port)  change_port open "${2:-}"; exit 0 ;;
+    --close-port) change_port close "${2:-}"; exit 0 ;;
+esac
+
 for arg in "$@"; do
     case "$arg" in
         --station)    STATION=yes ;;
         --no-station) STATION=no ;;
-        -h|--help)    sed -n '2,17p' "$0" 2>/dev/null || true; exit 0 ;;
-        *) die "Unknown option: $arg (use --station or --no-station)" ;;
+        --gpu-driver) GPU_ONLY=yes ;;
+        -h|--help)    sed -n '2,19p' "$0" 2>/dev/null || true; exit 0 ;;
+        *) die "Unknown option: $arg (use --station, --no-station or --gpu-driver)" ;;
     esac
 done
 
@@ -79,6 +117,7 @@ else
     [ "$TARGET_USER" = "root" ] && TARGET_USER=""
 fi
 
+if [ "$GPU_ONLY" = no ]; then
 FILE="kvision_${PKG_VERSION}_${LABEL}_amd64.deb"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -127,6 +166,7 @@ if [ "$STATION" != yes ]; then
     say "Done. Start KVision from your application menu or run: kvision"
     exit 0
 fi
+fi # GPU_ONLY = no
 
 REBOOT_NEEDED=no
 apt_try() {
@@ -150,7 +190,7 @@ apt_first() {
     warn "None of these packages is available: $*"
 }
 
-# --- 2a. GPU video-decode driver (KVision decodes on the GPU through VA-API) ---
+# --- 2a. GPU video-decode driver (KVision decodes on the GPU through VA-API or CUDA) ---
 if [ -n "${KVISION_LSPCI_FILE:-}" ]; then
     PCI="$(cat "$KVISION_LSPCI_FILE")"
 else
@@ -200,6 +240,15 @@ if [ "$HAS_NVIDIA" = yes ]; then
 fi
 # shellcheck disable=SC2086
 apt_try $GPU_PKGS
+
+if [ "$GPU_ONLY" = yes ]; then
+    if [ "$REBOOT_NEEDED" = yes ]; then
+        ok "Graphics driver installed. Restart the PC to load it."
+    else
+        ok "Graphics driver setup finished. Restart KVision to use it."
+    fi
+    exit 0
+fi
 
 # --- 2b. Automatic login and KVision at login ---
 if [ -z "$TARGET_USER" ]; then

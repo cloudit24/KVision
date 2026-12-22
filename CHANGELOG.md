@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased] - fork: cloudit24/KVision
 
 ### New Features & Improvements
+* **Update button**: The settings sidebar has a button that checks for updates, installs them (`pkexec` asks for the password) and restarts KVision. The update check now follows this edition's releases instead of the original project's, whose packages do not include this edition's features.
+* **Graphics card settings**: *Settings → General → Graphics card (GPU)* chooses automatic or CPU-only decoding, shows whether a GPU decoder works and what live video is using, and can install the driver.
+* **GPU decoding is now on by default**: Live RTSP video was decoded on the CPU unless `-hwaccel` was added to the FFmpeg options by hand. *Automatic* now tries VA-API, then CUDA, and falls back to the CPU. All streams share one GPU device.
+* **Main / sub stream for all cameras**: *Settings → General → Camera stream* sets automatic, main or sub stream for every camera at once.
+* **Remote control**: An optional, password-protected web page for controlling KVision from another device on the local network, off by default. Turning it on opens its port in `ufw` or `firewalld` for private networks only.
 * **Edition name "KVision (Station)"**: window titles, the About box, the application menu entry, the autostart entry and the installer now show *KVision VMS (Station)*. The edition is set once in `CMakeLists.txt` (`APP_EDITION`) and reaches QML as `AppInfo.nameSuffix`. Display only: the package, the `kvision` command and the settings folder are unchanged, so existing installs upgrade in place and keep their settings.
 * **Hikvision Stream Encryption (verification code) support**: Recorders with **Stream Encryption** enabled (Hik-Connect *Platform Access*) can now be viewed. Added an optional, case-sensitive **Stream key** field to the recorder settings, saved per recorder as `streamKey`.
   * **Live View**: Viewports of a recorder that has a stream key no longer use RTSP/FFmpeg, which cannot decrypt the stream. They play through the Hikvision SDK instead (`NET_DVR_RealPlay_V40`, real-data callback), reusing the archive player's PlayM4 decode, audio, and render pipeline via the new `HikvisionArchivePlayer::playLive()`. Main/Sub stream follows the viewport as before.

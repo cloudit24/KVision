@@ -40,6 +40,9 @@ extern "C" {
 #include "eventfilter.h"
 #include "clipboard.h"
 #include "systemintegration.h"
+#include "systeminstaller.h"
+#include "videodecoding.h"
+#include "remotecontrol.h"
 #include "appedition.h"
 #include "singleapplication.h"
 #include "viewportslayoutscollectionmodel.h"
@@ -191,14 +194,15 @@ void customMessageHandler(QtMsgType type, const QMessageLogContext &context, con
 
 void registerQmlTypes()
 {
-    // AppInfo.edition / AppInfo.nameSuffix: the edition name from CMake (APP_EDITION),
-    // appended to the app name in window titles and the About box.
+    // AppInfo: edition name (nameSuffix is appended to the app name in titles and the About box),
+    // edition release number and the repository used by the update check. All set in CMakeLists.txt.
     qmlRegisterSingletonType("CCTV_Viewer.Core", 1, 0, "AppInfo",
                              []([[maybe_unused]] QQmlEngine *engine, QJSEngine *scriptEngine) -> QJSValue {
         QJSValue info = scriptEngine->newObject();
-        const QString edition = appEdition();
-        info.setProperty(QStringLiteral("edition"), edition);
-        info.setProperty(QStringLiteral("nameSuffix"), edition.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(edition));
+        info.setProperty(QStringLiteral("edition"), appEdition());
+        info.setProperty(QStringLiteral("nameSuffix"), appEditionSuffix());
+        info.setProperty(QStringLiteral("release"), appEditionRelease());
+        info.setProperty(QStringLiteral("repository"), appRepository());
         return info;
     });
     qmlRegisterSingletonType<Context>("CCTV_Viewer.Core", 1, 0, "Context",
@@ -406,6 +410,10 @@ int main(int argc, char *argv[])
     // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
     auto *systemIntegration = new SystemIntegration(&app);
     qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
+
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemInstaller", new SystemInstaller(&app));
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "VideoDecoding", new VideoDecoding(&app));
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "RemoteControl", new RemoteControl(&app));
 
     auto *nvrStatusManager = new NvrStatusManager();
     qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);

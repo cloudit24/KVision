@@ -400,7 +400,7 @@ cd KVision
 **Install this fork on Debian / Ubuntu (amd64)** with one command. It picks the right package for Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 or a derivative such as Linux Mint, and installs it with its dependencies:
 
 ```bash
-curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.1/install.sh | sh
+curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.2/install.sh | sh
 ```
 
 After installing, it asks whether to set the PC up as a **camera station**. Answering yes installs the video-decoding (VA-API) driver for an Intel, AMD or NVIDIA graphics card (the NVIDIA driver itself through `ubuntu-drivers` on Ubuntu), turns on automatic login for your user (GDM, LightDM or SDDM, the old file is backed up first) and opens KVision full screen at login. Skip the question with `sh -s -- --station` or `sh -s -- --no-station`. Automatic login means anyone at the PC gets your desktop without a password.
@@ -414,6 +414,35 @@ If **Stream Encryption** is enabled on the recorder (*Configuration → Network 
 3. Save. Live View, quick playback, and archive playback for that recorder now go through the Hikvision SDK, which decrypts the stream.
 
 Note: encrypted channels are decoded by the SDK on the CPU, without GPU acceleration, so big grids of encrypted cameras use noticeably more CPU. Recorders with an empty **Stream key** keep the GPU-accelerated RTSP path. Clip downloads and thumbnails of encrypted recorders are not decrypted yet.
+
+### 🔄 Updates
+
+The button at the bottom of the settings sidebar checks this edition's releases (`cloudit24/KVision`), installs a new one and restarts KVision. Installing asks for the computer's password (through `pkexec`) and works for installs made from the `.deb` package; other installs open the release page instead.
+
+### 🎮 Graphics Card (GPU)
+
+*Settings → General → Graphics card (GPU)*:
+
+* **Automatic** (default) decodes live RTSP video on the GPU through VA-API (Intel, AMD, and NVIDIA with `nvidia-vaapi-driver`) or CUDA (NVIDIA), and falls back to the CPU when no working decoder is found.
+* **CPU only** switches GPU decoding off.
+* The page shows the graphics card, whether a GPU decoder works, and what live video is using right now.
+* **Install graphics driver** runs the installer's driver step on its own (`sh /usr/share/kvision/install_deb.sh --gpu-driver`).
+
+An `-hwaccel` option written in the FFmpeg options is still respected in *Automatic*. Cameras on a recorder with a stream key are always decoded on the CPU.
+
+### 📶 Main or Sub Stream
+
+*Settings → General → Camera stream* sets **Automatic**, **All main stream** or **All sub stream** for every camera at once and clears earlier choices per camera. To change one camera afterwards, right-click it in the live view.
+
+### 📱 Remote Control
+
+*Settings → General → Remote control* lets an administrator control KVision from a web browser on the same network: change the layout, camera stream and full screen, check for updates, or restart KVision.
+
+1. Choose a username, a password (at least 8 characters) and a port (8787 unless you change it), then **Turn on**.
+2. Enter the computer's password when asked: KVision opens the port in `ufw` or `firewalld` for private networks only. **Turn off** closes it again.
+3. Open the address shown in the settings on the other device and sign in.
+
+It is off by default. Sign-in uses HTTP Digest, so the password is not sent as plain text and only a hash is stored, and five wrong passwords block a device for a minute. The page itself is not encrypted (HTTP): use it on a trusted network or through a VPN, and never forward the port to the internet. Updates can be checked remotely but are installed on the computer itself.
 
 ### 🖼️ Video Fit (Fill / Fit / Stretch)
 

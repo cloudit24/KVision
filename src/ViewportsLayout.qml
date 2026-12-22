@@ -22,6 +22,14 @@ FocusScope {
                                               rootWindow.generalSettings.pauseLargeGridsOnArchive &&
                                               activeCameraCount >= rootWindow.generalSettings.pauseLargeGridsThreshold)
 
+    // 0 = automatic, 1 = main, 2 = sub. The camera's own choice wins over the setting for all cameras.
+    function effectiveStreamMode(item) {
+        if (item.streamMode !== 0 || typeof generalSettings === "undefined") {
+            return item.streamMode;
+        }
+        return generalSettings.liveStreamMode === "main" ? 1 : (generalSettings.liveStreamMode === "sub" ? 2 : 0);
+    }
+
     function updateActiveCameraCount() {
         if (!root.model) {
             activeCameraCount = 0;
@@ -134,9 +142,10 @@ FocusScope {
                 var vItem = root.model.get(index);
                 if (!vItem) return "";
                 var d2Failed = viewportItem.d2SecondaryUrlFailed;
-                if (vItem.streamMode === 1) {
+                var streamMode = root.effectiveStreamMode(vItem);
+                if (streamMode === 1) {
                     return vItem.url;
-                } else if (vItem.streamMode === 2) {
+                } else if (streamMode === 2) {
                     return (String(vItem.secondaryUrl) !== "" && !d2Failed) ? vItem.secondaryUrl : vItem.url;
                 } else { // Auto (0)
                     if (!player.isOneToOne && (root.size.width > 1 || root.size.height > 1) && !viewportItem.fullScreen && String(vItem.secondaryUrl) !== "" && !d2Failed) {
@@ -153,9 +162,10 @@ FocusScope {
                 var urlStr = String(vItem.url);
                 var isHik = urlStr.indexOf("hikvision://") === 0;
                 var canUseSub = (isHik && !d2Failed) || (String(vItem.secondaryUrl) !== "" && !d2Failed);
-                if (vItem.streamMode === 1) {
+                var streamMode = root.effectiveStreamMode(vItem);
+                if (streamMode === 1) {
                     return false;
-                } else if (vItem.streamMode === 2) {
+                } else if (streamMode === 2) {
                     return canUseSub;
                 }
                 if (player.isOneToOne) {
