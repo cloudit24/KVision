@@ -5,15 +5,16 @@
 #include <QString>
 
 // Desktop integration for an unattended camera station:
-//  - keepAwake: blocks screen blanking, the screensaver and idle suspend while KVision runs
-//    (D-Bus on Linux, SetThreadExecutionState on Windows). Released on exit or when switched off.
-//  - startAtLogin: an XDG autostart entry (~/.config/autostart/kvision.desktop) that opens
-//    KVision full screen when the user logs in (Linux only).
+//  - preventSleep: blocks idle/automatic system suspend while KVision runs.
+//  - preventScreenBlanking: blocks screen blanking and screensaver while KVision runs.
+//  - startAtLogin: autostart entry that launches KVision full screen on user login
+//    (Linux XDG autostart outside Flatpak; Windows HKCU Run registry key).
 class SystemIntegration : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(bool keepAwake READ keepAwake WRITE setKeepAwake NOTIFY keepAwakeChanged)
-    Q_PROPERTY(bool keepAwakeActive READ keepAwakeActive NOTIFY keepAwakeChanged)
+    Q_PROPERTY(bool preventSleep READ preventSleep WRITE setPreventSleep NOTIFY preventSleepChanged)
+    Q_PROPERTY(bool preventScreenBlanking READ preventScreenBlanking WRITE setPreventScreenBlanking NOTIFY preventScreenBlankingChanged)
+    Q_PROPERTY(bool keepAwakeActive READ keepAwakeActive NOTIFY keepAwakeActiveChanged)
     Q_PROPERTY(bool startAtLogin READ startAtLogin WRITE setStartAtLogin NOTIFY startAtLoginChanged)
     Q_PROPERTY(bool startAtLoginSupported READ startAtLoginSupported CONSTANT)
 
@@ -21,8 +22,12 @@ public:
     explicit SystemIntegration(QObject *parent = nullptr);
     ~SystemIntegration() override;
 
-    bool keepAwake() const { return m_keepAwake; }
-    void setKeepAwake(bool on);
+    bool preventSleep() const { return m_preventSleep; }
+    void setPreventSleep(bool on);
+
+    bool preventScreenBlanking() const { return m_preventScreenBlanking; }
+    void setPreventScreenBlanking(bool on);
+
     // True when at least one inhibitor was granted by the desktop / system.
     bool keepAwakeActive() const;
 
@@ -32,19 +37,27 @@ public:
     static QString autostartFilePath();
 
 signals:
-    void keepAwakeChanged();
+    void preventSleepChanged();
+    void preventScreenBlankingChanged();
+    void keepAwakeActiveChanged();
     void startAtLoginChanged();
 
 private:
+    void scheduleApplyInhibitors();
+    void applyInhibitors();
     void acquire();
     void release();
 
-    bool m_keepAwake = false;
-    // Linux: cookies from org.freedesktop.ScreenSaver / org.gnome.SessionManager and the
-    // logind inhibitor file descriptor (the lock is held while the fd stays open).
+    bool m_preventSleep = false;
+    bool m_preventScreenBlanking = false;
+    bool m_applyPending = false;
+    // Linux: cookies from org.freedesktop.ScreenSaver / org.gnome.SessionManager /
+    // org.freedesktop.PowerManagement.Inhibit and the logind inhibitor file descriptor
+    // (the lock is held while the fd stays open).
     quint32 m_screenSaverCookie = 0;
     QString m_screenSaverService;
     quint32 m_gnomeCookie = 0;
+    quint32 m_powerMgmtCookie = 0;
     int m_logindFd = -1;
     bool m_windowsActive = false;
 };

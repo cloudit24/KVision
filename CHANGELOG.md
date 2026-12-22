@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] - fork: cloudit24/KVision
+## [3.2.0-station.1] - fork: cloudit24/KVision
+
+### Merged from KVision 3.2.0
+* **All of 3.2.0** (see its entry below). Where both had the same feature, the 3.2.0 version is used: stream key (now also for clip downloads and thumbnails), video fit (now also per camera and per viewport), keep awake, start at login and the OpenSSL fix.
+* **Kept from this edition**: *Fill* stays the default video fit (3.2.0 uses *Stretch*). The earlier *Keep the screen on* choice carries over to the two new settings, *Prevent computer sleep* and *Prevent screen blanking*.
+
+## [3.1.1-station.2 and earlier] - fork: cloudit24/KVision
 
 ### New Features & Improvements
 * **Update button**: The settings sidebar has a button that checks for updates, installs them (`pkexec` asks for the password) and restarts KVision. The update check now follows this edition's releases instead of the original project's, whose packages do not include this edition's features.
@@ -25,6 +31,37 @@ All notable changes to this project will be documented in this file.
 
 ### Fixes
 * **HTTPS was broken on Linux ("TLS initialization failed")**: Qt looks for OpenSSL by scanning the folders of already-loaded libraries and could pick the Hikvision SDK's bundled OpenSSL 1.1 instead of the system OpenSSL 3, so the update check, demo-mode pictures and every other HTTPS request failed. The SDK's `libcrypto.so.1.1` / `libssl.so.1.1` now live in a private `hik-openssl/` subfolder that the SDK is pointed at with `NET_DVR_SetSDKInitCfg` (`src/hikvisionsdkopenssl.h`), and Qt chooses its OpenSSL at startup, before the SDK loads.
+
+## [3.2.0] - 2026-12-21
+
+### New Features & Improvements
+* **Flexible video fit & aspect ratio controls**: Choose how camera feeds fill their tiles — **Fill (crop)**, **Fit (bars)**, or **Stretch** (default, matching previous behavior) — at three levels:
+  * **Global default** in *Settings → User Interface Settings* and *Layout & Grid Tools*.
+  * **Per camera** in the recorder's camera list (single-tile toggle icon and bulk action for selected cameras).
+  * **Per viewport** via the new right-click **Aspect Ratio** submenu (with an option to hide/show this menu entry in Settings), *Viewport Settings*, and *Layout & Grid Tools*.
+  * Added confirmation-protected **Reset viewports** buttons in both Settings and *Layout & Grid Tools* to clear manual per-viewport overrides without affecting recorder-level camera settings.
+* **Camera station options**: Added dedicated settings in *Settings → General* to turn KVision into a smooth monitoring display:
+  * **Prevent sleep** (enabled by default).
+  * **Prevent screen blanking** (enabled by default).
+  * **Start KVision full screen at login** (Linux outside Flatpak and Windows; disabled by default).
+* **Hikvision Stream Encryption support (BETA)**: Added an optional **Stream key** field in recorder settings (with show/hide toggle, warning notice, and BETA badges) for recorders with *Stream Encryption* enabled. Supports live view, archive playback, thumbnails, and on-the-fly decrypted MP4 downloads. Because encrypted video is decoded on the CPU instead of the GPU, unencrypted recorders should leave this field empty for best performance.
+* **Custom temporary download folder**: Added a **Default / Custom** folder selector in *Settings* for temporary `.pspart` files created during video downloads, making exports to USB drives, network shares, and cloud-synced folders faster and cleaner.
+* **Refreshed Layout & Grid Tools window**: Larger, cleaner layout with active view header, integrated video fit controls, a synced grid-lock toggle, a **Split Selected Cell** button, and full-screen support for auxiliary windows.
+* **Recorder management & navigation improvements**:
+  * Added a **Restore NVR layout** button on recorder cards when a recorder's preset layout is missing (accurately disabled when a layout already exists, including hidden ones).
+  * Color-coded all recorder card action buttons for quicker visual scanning.
+  * Pressing **Esc** now closes the *Settings*, *Recorder Cameras*, and *Layout & Grid Tools* windows (while still dismissing open popups, dialogs, and inline edits first).
+
+### Fixes
+* **Fixed HTTPS / TLS connections on Linux**: Update checks and other HTTPS requests no longer fail when Hikvision SDK libraries are loaded, by isolating the SDK's bundled OpenSSL 1.1 libraries in a private folder.
+* **Improved RTSP thumbnail reliability**: Fixed cases where camera thumbnails failed to decode on streams with audio, metadata, or longer keyframe intervals, and added automatic fallback to the sub-stream.
+* **Fixed ungrouped layout visibility**: Visible layouts with no assigned group now reliably appear in the top bar.
+* **Fixed camera tile hover flicker**: Hovering over the video-fit icon in the recorder camera list no longer causes rapid toolbar flickering.
+* **Fixed right-click Aspect Ratio submenu**: Selecting any of the three aspect ratio options now properly updates the clicked viewport.
+* **Fixed missing translations**: Resolved untranslated string IDs in *Layout & Grid Tools*, the right-click menu, dialogs, and status messages across all supported languages.
+
+### Thanks
+* Thanks to **cloudit24/KVision** for the Linux OpenSSL 1.1 isolation approach, the initial keep-awake / autostart implementation, and the groundwork for Hikvision stream encryption.
 
 ## [3.1.1] - 2026-12-19
 

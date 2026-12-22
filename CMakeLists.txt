@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.14)
 
 set(VER_MAJ 3)
-set(VER_MIN 1)
-set(VER_PAT 1)
+set(VER_MIN 2)
+set(VER_PAT 0)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
@@ -14,7 +14,7 @@ set(ORG_NAME "KVision")
 # Display only: package, command and settings folder stay "kvision".
 set(APP_EDITION "Station")
 # Edition release number, the N in the release tag "v<version>-station.N". Raise it for every release.
-set(APP_EDITION_RELEASE 2)
+set(APP_EDITION_RELEASE 1)
 # GitHub repository whose releases the update check offers.
 set(APP_REPOSITORY "cloudit24/KVision")
 set(ORG_DOMAIN "kvision.org")
@@ -227,6 +227,7 @@ set(PROJ_FILES
     src/remotecontrol.cpp src/remotecontrol.h
     src/hikvisionsdkopenssl.h
     src/appedition.h
+    src/hikvisionsdkutils.h
     src/DownloadDialog.qml
     src/NvrStatusDialog.qml
     ${RESOURCES}

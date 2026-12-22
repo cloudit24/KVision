@@ -20,6 +20,7 @@
 #include <QSslError>
 #endif
 #include "hikvisionsdkopenssl.h"
+#include "hikvisionsdkutils.h"
 #include <algorithm>
 #include <cstring>
 #include <memory>
@@ -279,17 +280,7 @@ static QString decodeSdkChannelName(const BYTE *rawName, size_t maxLen)
 
 static int translateLogicalToSdkChannel(int logicalChannelId, const NET_DVR_DEVICEINFO_V40 &deviceInfo)
 {
-    const int startDChan = deviceInfo.struDeviceV30.byStartDChan;
-    const int chanNum = deviceInfo.struDeviceV30.byChanNum;
-    const int startChan = deviceInfo.struDeviceV30.byStartChan > 0 ? deviceInfo.struDeviceV30.byStartChan : 1;
-
-    if (startDChan > 0 && logicalChannelId < startDChan) {
-        if (logicalChannelId <= chanNum) {
-            return startChan + logicalChannelId - 1;
-        }
-        return startDChan + (logicalChannelId - chanNum) - 1;
-    }
-    return logicalChannelId;
+    return hikvisionComputeSdkChannel(logicalChannelId, deviceInfo);
 }
 
 QVariantList HikvisionManager::discoverCameras(const QString &ip,

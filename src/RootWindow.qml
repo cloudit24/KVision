@@ -456,11 +456,14 @@ ApplicationWindow {
         property bool enableChangeViewportSettings: true
         property bool enableRenameCamera: true
         property bool enableStreamSelection: true
+        property bool enableVideoFillMenu: true
         property bool enableMergeViewports: true
         property bool enableAddCamera: true
         property bool lockGridSize: true
         property string snapshotPath: ""
         property string videoPath: ""
+        property string downloadTempMode: "default" // "default" | "custom"
+        property string downloadTempPath: ""
         property bool disableAudio: false
         property int auxiliaryLimit: 1
         property int playbackOffsetSeconds: 120
@@ -471,18 +474,24 @@ ApplicationWindow {
         property bool checkForUpdatesEnabled: true
         property bool muteUpdateGlow: false
         property string videoFillMode: "fill"   // "fill" | "fit" | "stretch"
-        property bool keepAwake: true           // block screensaver / sleep while KVision runs
+        property bool preventSleep: true
+        property bool preventScreenBlanking: true
         property string videoDecoding: "auto"   // "auto" (GPU when available) | "cpu"
         property string liveStreamMode: "auto"  // "auto" | "main" | "sub", for cameras without their own choice
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
     }
 
-    // Only the main window holds the keep-awake lock; auxiliary windows are separate processes.
+    // Only the main window holds the keep-awake inhibitors; auxiliary windows are separate processes.
     Binding {
         target: SystemIntegration
-        property: "keepAwake"
-        value: generalSettings.keepAwake && !Context.isAuxiliary
+        property: "preventSleep"
+        value: generalSettings.preventSleep && !Context.isAuxiliary
+    }
+    Binding {
+        target: SystemIntegration
+        property: "preventScreenBlanking"
+        value: generalSettings.preventScreenBlanking && !Context.isAuxiliary
     }
 
     function loadGeneralSettings() {
@@ -506,6 +515,10 @@ ApplicationWindow {
         if (generalSettings.enableStreamSelection !== diskEnableStreamSel) {
             generalSettings.enableStreamSelection = diskEnableStreamSel;
         }
+        var diskEnableVideoFillMenu = Context.readSetting("", "enableVideoFillMenu", true);
+        if (generalSettings.enableVideoFillMenu !== diskEnableVideoFillMenu) {
+            generalSettings.enableVideoFillMenu = diskEnableVideoFillMenu;
+        }
         var diskEnableMergeViewports = Context.readSetting("", "enableMergeViewports", true);
         if (generalSettings.enableMergeViewports !== diskEnableMergeViewports) {
             generalSettings.enableMergeViewports = diskEnableMergeViewports;
@@ -523,6 +536,20 @@ ApplicationWindow {
         var diskVideoPath = Context.sanitizePlatformPath(rawVideoPath, Context.defaultMoviesPath());
         if (generalSettings.videoPath !== diskVideoPath) {
             generalSettings.videoPath = diskVideoPath;
+        }
+        var diskDownloadTempMode = String(Context.readSetting("", "downloadTempMode", "default"));
+        if (diskDownloadTempMode !== "custom") {
+            diskDownloadTempMode = "default";
+        }
+        if (generalSettings.downloadTempMode !== diskDownloadTempMode) {
+            generalSettings.downloadTempMode = diskDownloadTempMode;
+        }
+        var rawDownloadTempPath = String(Context.readSetting("", "downloadTempPath", ""));
+        var diskDownloadTempPath = rawDownloadTempPath.trim() !== ""
+            ? Context.sanitizePlatformPath(rawDownloadTempPath, "")
+            : "";
+        if (generalSettings.downloadTempPath !== diskDownloadTempPath) {
+            generalSettings.downloadTempPath = diskDownloadTempPath;
         }
         var diskEnableContextMenu = Context.readSetting("", "enableContextMenu", true);
         if (generalSettings.enableContextMenu !== diskEnableContextMenu) {
@@ -585,9 +612,15 @@ ApplicationWindow {
         if (generalSettings.videoFillMode !== diskVideoFillMode) {
             generalSettings.videoFillMode = diskVideoFillMode;
         }
-        var diskKeepAwake = Context.readSetting("", "keepAwake", true);
-        if (generalSettings.keepAwake !== diskKeepAwake) {
-            generalSettings.keepAwake = diskKeepAwake;
+        // Up to 3.1.1-station.2 one "keepAwake" setting covered both options below.
+        var oldKeepAwake = Context.readSetting("", "keepAwake", true);
+        var diskPreventSleep = Context.readSetting("", "preventSleep", oldKeepAwake);
+        if (generalSettings.preventSleep !== diskPreventSleep) {
+            generalSettings.preventSleep = diskPreventSleep;
+        }
+        var diskPreventScreenBlanking = Context.readSetting("", "preventScreenBlanking", oldKeepAwake);
+        if (generalSettings.preventScreenBlanking !== diskPreventScreenBlanking) {
+            generalSettings.preventScreenBlanking = diskPreventScreenBlanking;
         }
         var diskVideoDecoding = String(Context.readSetting("", "videoDecoding", "auto")) === "cpu" ? "cpu" : "auto";
         if (generalSettings.videoDecoding !== diskVideoDecoding) {
@@ -760,13 +793,27 @@ ApplicationWindow {
         }
     }
 
+    function extractHostFromUrl(urlStr) {
+        var s = String(urlStr || "").trim();
+        var schemeIdx = s.indexOf("://");
+        if (schemeIdx === -1) return "";
+        var rest = s.substring(schemeIdx + 3);
+        var slashIdx = rest.indexOf("/");
+        var addrPart = slashIdx !== -1 ? rest.substring(0, slashIdx) : rest;
+        var atIdx = addrPart.lastIndexOf("@");
+        var hostPort = atIdx !== -1 ? addrPart.substring(atIdx + 1) : addrPart;
+        return (hostPort.split(":")[0] || "").trim();
+    }
+
     function findRecorderByIp(ip) {
         var needle = String(ip || "").trim();
-        if (needle === "") return null;
+        var hostNeedle = needle.split(":")[0].trim();
+        if (hostNeedle === "") return null;
         try {
-            var list = JSON.parse(rootWindow.hikvisionRecordersJson);
+            var list = JSON.parse(rootWindow.hikvisionRecordersJson || "[]");
             for (var i = 0; i < list.length; ++i) {
-                if (String(list[i].ip || "").trim() === needle) {
+                var recIp = String(list[i].ip || "").trim();
+                if (recIp === needle || recIp.split(":")[0].trim() === hostNeedle) {
                     return list[i];
                 }
             }
@@ -776,20 +823,32 @@ ApplicationWindow {
         return null;
     }
 
+    function findRecorderByUrl(urlStr) {
+        return findRecorderByIp(extractHostFromUrl(urlStr));
+    }
+
     function resolveLayoutNvrIp(layout) {
         if (!layout) return "";
         if (layout.nvrIp && String(layout.nvrIp).trim() !== "") {
             return String(layout.nvrIp).trim();
         }
         if (layout.isNvr) {
-            for (var i = 0; i < layout.count(); ++i) {
-                var vp = layout.get(i);
-                if (vp && vp.url && String(vp.url).indexOf("hikvision://") === 0) {
-                    var rest = String(vp.url).substring(12);
-                    var slash = rest.indexOf("/");
-                    var ipPart = slash !== -1 ? rest.substring(0, slash) : rest;
-                    if (ipPart.trim() !== "") {
-                        return ipPart.trim();
+            var vpCount = typeof layout.count === "function" ? layout.count() : (layout.count || 0);
+            var urlProps = ["url", "secondaryUrl"];
+            var schemes = ["hikvision://", "rtsp://"];
+            for (var si = 0; si < schemes.length; ++si) {
+                var scheme = schemes[si];
+                for (var i = 0; i < vpCount; ++i) {
+                    var vp = layout.get(i);
+                    if (!vp) continue;
+                    for (var pi = 0; pi < urlProps.length; ++pi) {
+                        var u = vp[urlProps[pi]] ? String(vp[urlProps[pi]]).trim() : "";
+                        if (u.indexOf(scheme) === 0) {
+                            var host = extractHostFromUrl(u);
+                            if (host !== "") {
+                                return host;
+                            }
+                        }
                     }
                 }
             }
@@ -800,18 +859,66 @@ ApplicationWindow {
     // Hikvision "Stream Encryption" verification code for a recorder ("" when not set).
     // Accepts "ip" or "ip:port". Reads hikvisionRecordersJson, so bindings re-evaluate on edits.
     function getRecorderStreamKey(ip) {
-        var needle = String(ip || "").trim().split(":")[0];
-        if (needle === "") return "";
-        try {
-            var list = JSON.parse(rootWindow.hikvisionRecordersJson);
-            for (var i = 0; i < list.length; ++i) {
-                var recIp = String(list[i].ip || "").trim();
-                if (recIp === needle || recIp.split(":")[0] === needle) {
-                    return list[i].streamKey || "";
+        var _dep = rootWindow.hikvisionRecordersJson;
+        var rec = findRecorderByIp(ip);
+        return rec ? (rec.streamKey || "") : "";
+    }
+
+    // Count manual per-viewport videoFillMode overrides (single layoutModel, or all layouts when null).
+    function countViewportFillOverrides(layoutModel) {
+        var cnt = 0;
+        if (layoutModel) {
+            for (var i = 0; i < layoutModel.count; ++i) {
+                var it = layoutModel.get(i);
+                if (it && String(it.videoFillMode || "") !== "") {
+                    cnt++;
                 }
             }
-        } catch(e) {
-            console.log("[RootWindow Error] Failed to parse recorders JSON:", e);
+            return cnt;
+        }
+        if (typeof layoutsCollectionModel !== "undefined" && layoutsCollectionModel) {
+            for (var l = 0; l < layoutsCollectionModel.count; ++l) {
+                var m = layoutsCollectionModel.get(l);
+                if (m) {
+                    cnt += countViewportFillOverrides(m);
+                }
+            }
+        }
+        return cnt;
+    }
+
+    // Reset manual per-viewport videoFillMode overrides (single layoutModel, or all layouts when null).
+    function resetViewportFillOverrides(layoutModel) {
+        if (layoutModel) {
+            for (var i = 0; i < layoutModel.count; ++i) {
+                var it = layoutModel.get(i);
+                if (it && String(it.videoFillMode || "") !== "") {
+                    it.videoFillMode = "";
+                }
+            }
+            return;
+        }
+        if (typeof layoutsCollectionModel !== "undefined" && layoutsCollectionModel) {
+            for (var l = 0; l < layoutsCollectionModel.count; ++l) {
+                var m = layoutsCollectionModel.get(l);
+                if (m) {
+                    resetViewportFillOverrides(m);
+                }
+            }
+        }
+    }
+
+    // Per-camera video fit override ("fill" | "fit" | "stretch" | "" for global default).
+    function getRecorderCameraFillMode(ip, channelId) {
+        var _dep = rootWindow.hikvisionRecordersJson;
+        var rec = findRecorderByIp(ip);
+        if (!rec || !rec.cameras) return "";
+        var cid = parseInt(channelId);
+        for (var j = 0; j < rec.cameras.length; ++j) {
+            if (rec.cameras[j] && parseInt(rec.cameras[j].channelId) === cid) {
+                var m = String(rec.cameras[j].videoFillMode || "");
+                return (m === "fill" || m === "fit" || m === "stretch") ? m : "";
+            }
         }
         return "";
     }
@@ -972,9 +1079,11 @@ ApplicationWindow {
             var badgeColor = layout.badgeColor ? String(layout.badgeColor) : "";
             var label = formatLayoutViewLabel(i, layout);
             var rawGroups = layout.groups ? layout.groups : [];
+            var assignedGroupCount = 0;
             for (var gIdx = 0; gIdx < rawGroups.length; ++gIdx) {
                 var grp = String(rawGroups[gIdx] || "").trim();
                 if (grp === "") continue;
+                assignedGroupCount++;
                 if (!groupMap[grp]) {
                     groupMap[grp] = [];
                     discoveredGroups.push(grp);
@@ -986,7 +1095,7 @@ ApplicationWindow {
                     badgeColor: badgeColor
                 });
             }
-            if (layout.showUngrouped !== false) {
+            if (layout.showUngrouped !== false || assignedGroupCount === 0) {
                 var layoutTok = "layout:" + uid;
                 var lObj = {
                     token: layoutTok,
@@ -3128,6 +3237,9 @@ ApplicationWindow {
         onVisibleChanged: {
             if (optionsPanelLoader.item) {
                 try {
+                    if (!visible) {
+                        optionsPanelLoader.item.commitPendingTempPath();
+                    }
                     optionsPanelLoader.item.resetPathChangesCheckbox();
                 } catch(e) {}
             }
@@ -3145,6 +3257,7 @@ ApplicationWindow {
                 }
                 optionsWindow.x = Math.round(rootWindow.x + (rootWindow.width - optionsWindow.width) / 2);
                 optionsWindow.y = Math.round(rootWindow.y + (rootWindow.height - optionsWindow.height) / 2);
+                optionsKeyScope.forceActiveFocus();
             }
         }
 
@@ -3186,9 +3299,18 @@ ApplicationWindow {
             optionsWindowSettings.height = optionsWindow.height;
         }
 
-        Loader {
-            id: optionsPanelLoader
+        FocusScope {
+            id: optionsKeyScope
             anchors.fill: parent
+            focus: true
+            Keys.onEscapePressed: optionsWindow.close()
+
+            Loader {
+                id: optionsPanelLoader
+                anchors.fill: parent
+                focus: true
+                onLoaded: optionsKeyScope.forceActiveFocus()
+            }
         }
     }
 
@@ -3199,6 +3321,140 @@ ApplicationWindow {
                 rootWindow.openAuxiliaryWindow();
             }
         }
+    }
+
+    function findNvrLayoutIndex(ip) {
+        var needle = String(ip || "").trim();
+        if (needle === "") return -1;
+        for (var li = 0; li < layoutsCollectionModel.count; ++li) {
+            var l = layoutsCollectionModel.get(li);
+            if (l && l.isNvr && resolveLayoutNvrIp(l) === needle) {
+                return li;
+            }
+        }
+        // Legacy fallback for upgraded configs where isNvr layout has empty nvrIp and empty slots
+        var rec = findRecorderByIp(needle);
+        var recName = (rec && rec.name) ? String(rec.name).trim() : "";
+        for (var lj = 0; lj < layoutsCollectionModel.count; ++lj) {
+            var l2 = layoutsCollectionModel.get(lj);
+            if (l2 && l2.isNvr && resolveLayoutNvrIp(l2) === "") {
+                var lname = String(l2.name || "").trim();
+                if (lname === needle || (recName !== "" && lname === recName)) {
+                    return lj;
+                }
+            }
+        }
+        return -1;
+    }
+
+    function upsertRecorderLayout(recorder, options) {
+        var opts = options || ({});
+        var targetIp = String((recorder && recorder.ip) || "").trim();
+        if (!recorder || targetIp === "") return -1;
+
+        var lookupIp = String(opts.oldIp || targetIp).trim();
+        var createIfMissing = opts.createIfMissing !== false;
+        var overwriteExisting = !!opts.overwriteExisting;
+        var defaultVisible = opts.defaultVisible !== undefined ? !!opts.defaultVisible : false;
+        var activate = !!opts.activate;
+        var forceRefresh = !!opts.forceRefresh;
+        var flush = opts.flush !== false;
+
+        var cameras = recorder.cameras || [];
+        var enabledCams = [];
+        for (var ci = 0; ci < cameras.length; ++ci) {
+            if (cameras[ci] && cameras[ci].disabled !== true) {
+                enabledCams.push(cameras[ci]);
+            }
+        }
+        var displayName = (recorder.name && String(recorder.name).trim() !== "") ? String(recorder.name).trim() : targetIp;
+        var existingIdx = findNvrLayoutIndex(lookupIp);
+
+        function populateNvrLayoutSlots(layout) {
+            var numCams = enabledCams.length;
+            var gridSize = Math.max(1, Math.ceil(Math.sqrt(numCams)));
+            layout.size = Qt.size(gridSize, gridSize);
+            layout.name = displayName;
+            layout.isNvr = true;
+            layout.nvrIp = targetIp;
+            if (!layout.groups || layout.groups.length === 0) {
+                layout.showUngrouped = true;
+            }
+            for (var i = 0; i < numCams; ++i) {
+                var vp = layout.get(i);
+                if (vp) {
+                    var newUrl = "hikvision://" + targetIp + "/" + enabledCams[i].channelId;
+                    if (forceRefresh && vp.url === newUrl) {
+                        vp.url = ""; // force refresh in case only RTSP/HTTP ports changed
+                    }
+                    vp.url = newUrl;
+                    vp.secondaryUrl = newUrl;
+                    vp.volume = 0;
+                }
+            }
+            var vpCount = typeof layout.count === "function" ? layout.count() : (layout.count || 0);
+            for (var ke = numCams; ke < vpCount; ++ke) {
+                var vpExtra = layout.get(ke);
+                if (vpExtra) {
+                    vpExtra.url = "";
+                    vpExtra.secondaryUrl = "";
+                }
+            }
+        }
+
+        if (existingIdx >= 0) {
+            var existing = layoutsCollectionModel.get(existingIdx);
+            if (!overwriteExisting) {
+                if (existing && (!existing.nvrIp || String(existing.nvrIp).trim() === "")) {
+                    existing.nvrIp = targetIp;
+                    if (flush) {
+                        rootWindow.flushSettingsToDisk();
+                    }
+                }
+                if (activate && existing && existing.visible !== false) {
+                    stackLayout.currentIndex = existingIdx;
+                }
+                return existingIdx;
+            }
+            populateNvrLayoutSlots(existing);
+            if (activate && existing && existing.visible !== false) {
+                stackLayout.currentIndex = existingIdx;
+            }
+            if (flush) {
+                rootWindow.flushSettingsToDisk();
+            }
+            return existingIdx;
+        }
+
+        if (!createIfMissing || enabledCams.length === 0) return -1;
+
+        var newLayout = layoutsCollectionModel.append();
+        var newIndex = layoutsCollectionModel.count - 1;
+        newLayout.visible = defaultVisible;
+        newLayout.showUngrouped = true;
+        populateNvrLayoutSlots(newLayout);
+        if (activate && defaultVisible) {
+            stackLayout.currentIndex = newIndex;
+        }
+        if (flush) {
+            rootWindow.flushSettingsToDisk();
+        }
+        return newIndex;
+    }
+
+    function restoreRecorderLayout(ip) {
+        var needle = String(ip || "").trim();
+        if (needle === "") return -1;
+        var recorder = findRecorderByIp(needle);
+        if (!recorder) return findNvrLayoutIndex(needle);
+        return upsertRecorderLayout(recorder, {
+            createIfMissing: true,
+            overwriteExisting: false,
+            defaultVisible: false,
+            activate: false,
+            forceRefresh: false,
+            flush: true
+        });
     }
 
     function flushSettingsToDisk() {
@@ -3216,11 +3472,14 @@ ApplicationWindow {
         Context.writeSetting("", "enableChangeViewportSettings", generalSettings.enableChangeViewportSettings);
         Context.writeSetting("", "enableRenameCamera", generalSettings.enableRenameCamera);
         Context.writeSetting("", "enableStreamSelection", generalSettings.enableStreamSelection);
+        Context.writeSetting("", "enableVideoFillMenu", generalSettings.enableVideoFillMenu);
         Context.writeSetting("", "enableMergeViewports", generalSettings.enableMergeViewports);
         Context.writeSetting("", "enableAddCamera", generalSettings.enableAddCamera);
         Context.writeSetting("", "lockGridSize", generalSettings.lockGridSize);
         Context.writeSetting("", "snapshotPath", generalSettings.snapshotPath);
         Context.writeSetting("", "videoPath", generalSettings.videoPath);
+        Context.writeSetting("", "downloadTempMode", generalSettings.downloadTempMode);
+        Context.writeSetting("", "downloadTempPath", generalSettings.downloadTempPath);
         Context.writeSetting("", "disableAudio", generalSettings.disableAudio);
         Context.writeSetting("", "auxiliaryLimit", generalSettings.auxiliaryLimit);
         Context.writeSetting("", "playbackOffsetSeconds", generalSettings.playbackOffsetSeconds);
@@ -3231,7 +3490,8 @@ ApplicationWindow {
         Context.writeSetting("", "checkForUpdatesEnabled", generalSettings.checkForUpdatesEnabled);
         Context.writeSetting("", "muteUpdateGlow", generalSettings.muteUpdateGlow);
         Context.writeSetting("", "videoFillMode", generalSettings.videoFillMode);
-        Context.writeSetting("", "keepAwake", generalSettings.keepAwake);
+        Context.writeSetting("", "preventSleep", generalSettings.preventSleep);
+        Context.writeSetting("", "preventScreenBlanking", generalSettings.preventScreenBlanking);
         Context.writeSetting("", "videoDecoding", generalSettings.videoDecoding);
         Context.writeSetting("", "liveStreamMode", generalSettings.liveStreamMode);
         Context.writeSetting("", "language", Context.getLanguage());

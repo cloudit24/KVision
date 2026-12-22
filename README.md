@@ -2,10 +2,11 @@
 
 **KVision (Station)** is an upgraded edition of [KVision VMS](https://github.com/Arkanista/KVision) by Arkanista, maintained at [cloudit24/KVision](https://github.com/cloudit24/KVision). It keeps everything in KVision and adds:
 
-* **Encrypted Hikvision streams:** live view and playback of recorders with *Stream Encryption* (verification code) turned on.
-* **Video fit:** Fill, Fit or Stretch, so every camera tile is the same size.
-* **Camera station:** keeps the screen awake, starts full screen at login, and the installer can set up the GPU driver and automatic login.
-* **One-line installer** for Debian and Ubuntu, and a fix for secure (HTTPS) connections on Linux.
+* **Update button** in the settings, which installs new releases of this edition.
+* **GPU decoding by default** with a CPU fallback, and settings to check it and install the driver.
+* **Main or sub stream** for all cameras at once.
+* **Remote control** from a browser on the local network.
+* **One-line installer** for Debian and Ubuntu that can set up a camera station: GPU driver, automatic login and KVision full screen at login.
 
 It installs as the `kvision` package and command, so it upgrades an existing KVision install and keeps its settings.
 
@@ -225,66 +226,66 @@ To clone this repository, make sure you include the submodules:
 git clone --recurse-submodules https://github.com/arkanista/kvision.git
 ```
 
-### Pre-compiled Packages (`v3.1.1` & Automated Rolling Builds)
+### Pre-compiled Packages (`v3.2.0` & Automated Rolling Builds)
 
-Pre-built binary packages for **Windows x64**, **Arch Linux / CachyOS**, **Debian / Ubuntu / Linux Mint (`.deb`)**, and **Universal Linux (`AppImage`)** are attached directly to the [v3.1.1 Release](https://github.com/Arkanista/KVision/releases/tag/v3.1.1) (latest automated builds from `master` are also published under [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest) and [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
+Pre-built binary packages for **Windows x64**, **Arch Linux / CachyOS**, **Debian / Ubuntu / Linux Mint (`.deb`)**, and **Universal Linux (`AppImage`)** are attached directly to the [v3.2.0 Release](https://github.com/Arkanista/KVision/releases/tag/v3.2.0) (latest automated builds from `master` are also published under [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest) and [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
 
 #### 1. Universal Linux (`AppImage`) — Works on Any Modern Distribution
 Best if you want a zero-dependency single-file executable that works across Debian, Ubuntu, Linux Mint, Fedora, Arch, etc. (`glibc >= 2.35`, i.e., Ubuntu 22.04+, Debian 12+, Linux Mint 21+):
-* **[Download KVision-3.1.1-x86_64.AppImage](https://github.com/Arkanista/KVision/releases/download/v3.1.1/KVision-3.1.1-x86_64.AppImage)**
+* **[Download KVision-3.2.0-x86_64.AppImage](https://github.com/Arkanista/KVision/releases/download/v3.2.0/KVision-3.2.0-x86_64.AppImage)**
 ```bash
-chmod +x KVision-3.1.1-x86_64.AppImage
-./KVision-3.1.1-x86_64.AppImage
+chmod +x KVision-3.2.0-x86_64.AppImage
+./KVision-3.2.0-x86_64.AppImage
 ```
 
 > [!NOTE]
 > **AppImage runtime notes:**
-> * **Ubuntu 22.04 / 24.04+ (missing FUSE 2):** Fresh Ubuntu installations do not ship `libfuse2` by default. If launching the AppImage fails with a FUSE error, either install FUSE 2 (`sudo apt install libfuse2` on Ubuntu 22.04 or `sudo apt install libfuse2t64` on Ubuntu 24.04+) or run it directly without FUSE via `./KVision-3.1.1-x86_64.AppImage --appimage-extract-and-run`.
+> * **Ubuntu 22.04 / 24.04+ (missing FUSE 2):** Fresh Ubuntu installations do not ship `libfuse2` by default. If launching the AppImage fails with a FUSE error, either install FUSE 2 (`sudo apt install libfuse2` on Ubuntu 22.04 or `sudo apt install libfuse2t64` on Ubuntu 24.04+) or run it directly without FUSE via `./KVision-3.2.0-x86_64.AppImage --appimage-extract-and-run`.
 > * **Display server:** The AppImage bundles Qt platform plugins for both **X11 / XWayland (`xcb`)** and **native Wayland (`wayland`)**.
 
 #### 2. Flatpak (`x86_64`)
-* **[Download KVision-3.1.1-x86_64.flatpak](https://github.com/Arkanista/KVision/releases/download/v3.1.1/KVision-3.1.1-x86_64.flatpak)**
+* **[Download KVision-3.2.0-x86_64.flatpak](https://github.com/Arkanista/KVision/releases/download/v3.2.0/KVision-3.2.0-x86_64.flatpak)**
 ```bash
-flatpak install --user KVision-3.1.1-x86_64.flatpak
+flatpak install --user KVision-3.2.0-x86_64.flatpak
 flatpak run io.github.arkanista.KVision
 ```
 
 #### 3. Fedora, RHEL & Rocky Linux (`.rpm`)
-| Package File (`v3.1.1`) | Compatible Distributions |
+| Package File (`v3.2.0`) | Compatible Distributions |
 | :--- | :--- |
-| [`kvision-3.1.1-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision-3.1.1-1.fc44.x86_64.rpm) | **Fedora 44** |
-| [`kvision-3.1.1-1.fc45.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision-3.1.1-1.fc45.x86_64.rpm) | **Fedora 45** |
-| [`kvision-3.1.1-1.el9.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision-3.1.1-1.el9.x86_64.rpm) | **RHEL 9 / Rocky Linux 9 / AlmaLinux 9** |
+| [`kvision-3.2.0-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision-3.2.0-1.fc44.x86_64.rpm) | **Fedora 44** |
+| [`kvision-3.2.0-1.fc45.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision-3.2.0-1.fc45.x86_64.rpm) | **Fedora 45** |
+| [`kvision-3.2.0-1.el9.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision-3.2.0-1.el9.x86_64.rpm) | **RHEL 9 / Rocky Linux 9 / AlmaLinux 9** |
 
 ```bash
-sudo dnf install ./kvision-3.1.1-1.<distro>.x86_64.rpm
+sudo dnf install ./kvision-3.2.0-1.<distro>.x86_64.rpm
 ```
 
 #### 4. Debian, Ubuntu & Linux Mint (`.deb` Compatibility Table)
 Native `.deb` packages link dynamically against your distribution's system FFmpeg ABI, so **choose the `.deb` file matching your base distribution**:
 
-| Package File (`v3.1.1`) | Compatible Distributions |
+| Package File (`v3.2.0`) | Compatible Distributions |
 | :--- | :--- |
-| [`kvision_3.1.1-1_debian12_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision_3.1.1-1_debian12_amd64.deb) | **Debian 12 (`bookworm`)**, **LMDE 6 (`Faye`)** |
-| [`kvision_3.1.1-1_debian13_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision_3.1.1-1_debian13_amd64.deb) | **Debian 13 (`trixie`)**, **LMDE 7 (`Gigi`)** |
-| [`kvision_3.1.1-1_ubuntu22.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision_3.1.1-1_ubuntu22.04_amd64.deb) | **Ubuntu 22.04 LTS (`jammy`)**, **Linux Mint 21.x** (`Vanessa` / `Vera` / `Victoria` / `Virginia`) |
-| [`kvision_3.1.1-1_ubuntu24.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision_3.1.1-1_ubuntu24.04_amd64.deb) | **Ubuntu 24.04 LTS (`noble`)**, **Linux Mint 22.x** (`Wilma` / `Xia` / `Zena`) |
-| [`kvision_3.1.1-1_ubuntu26.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision_3.1.1-1_ubuntu26.04_amd64.deb) | **Ubuntu 26.04 LTS (`resolute`)**, **Linux Mint 23.x** |
-| [`kvision_3.1.1-1_ubuntu26.10_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision_3.1.1-1_ubuntu26.10_amd64.deb) | **Ubuntu 26.10** |
+| [`kvision_3.2.0-1_debian12_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision_3.2.0-1_debian12_amd64.deb) | **Debian 12 (`bookworm`)**, **LMDE 6 (`Faye`)** |
+| [`kvision_3.2.0-1_debian13_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision_3.2.0-1_debian13_amd64.deb) | **Debian 13 (`trixie`)**, **LMDE 7 (`Gigi`)** |
+| [`kvision_3.2.0-1_ubuntu22.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision_3.2.0-1_ubuntu22.04_amd64.deb) | **Ubuntu 22.04 LTS (`jammy`)**, **Linux Mint 21.x** (`Vanessa` / `Vera` / `Victoria` / `Virginia`) |
+| [`kvision_3.2.0-1_ubuntu24.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision_3.2.0-1_ubuntu24.04_amd64.deb) | **Ubuntu 24.04 LTS (`noble`)**, **Linux Mint 22.x** (`Wilma` / `Xia` / `Zena`) |
+| [`kvision_3.2.0-1_ubuntu26.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision_3.2.0-1_ubuntu26.04_amd64.deb) | **Ubuntu 26.04 LTS (`resolute`)**, **Linux Mint 23.x** |
+| [`kvision_3.2.0-1_ubuntu26.10_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision_3.2.0-1_ubuntu26.10_amd64.deb) | **Ubuntu 26.10** |
 
 To install the matching `.deb` package (use `apt install ./file.deb` rather than `dpkg -i` so all Qt5/QML and FFmpeg runtime dependencies are pulled automatically; on Ubuntu make sure the `universe` repository is enabled):
 ```bash
 sudo apt update
-sudo apt install ./kvision_3.1.1-1_<distro>_amd64.deb
+sudo apt install ./kvision_3.2.0-1_<distro>_amd64.deb
 ```
 *(You can also build `.deb` or `AppImage` packages locally with `./tools/build_deb.sh` and `./tools/build_appimage.sh`.)*
 
 #### 3. Arch Linux / CachyOS / Manjaro (`Pacman`)
-* **[Download kvision-3.1.1-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v3.1.1/kvision-3.1.1-1-x86_64.pkg.tar.zst)**
+* **[Download kvision-3.2.0-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v3.2.0/kvision-3.2.0-1-x86_64.pkg.tar.zst)**
 
 To install the downloaded package:
 ```bash
-sudo pacman -U kvision-3.1.1-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-3.2.0-1-x86_64.pkg.tar.zst
 ```
 
 > [!NOTE]
@@ -318,8 +319,8 @@ Or add to your NixOS configuration `flake.nix`:
 ```
 
 #### 6. Windows 10 / 11 (x64 Installer & Portable ZIP)
-* **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v3.1.1)](https://github.com/Arkanista/KVision/releases/download/v3.1.1/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
-* **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v3.1.1)](https://github.com/Arkanista/KVision/releases/download/v3.1.1/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1 shared, and Hikvision SDK. Extract anywhere and run `kvision.exe`.
+* **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v3.2.0)](https://github.com/Arkanista/KVision/releases/download/v3.2.0/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
+* **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v3.2.0)](https://github.com/Arkanista/KVision/releases/download/v3.2.0/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1 shared, and Hikvision SDK. Extract anywhere and run `kvision.exe`.
 
 > [!NOTE]
 > The Windows builds are currently unsigned; on first launch Windows SmartScreen may show an *"Unknown publisher"* warning (*More info → Run anyway*).
@@ -400,7 +401,7 @@ cd KVision
 **Install this fork on Debian / Ubuntu (amd64)** with one command. It picks the right package for Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 or a derivative such as Linux Mint, and installs it with its dependencies:
 
 ```bash
-curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.1.1-station.2/install.sh | sh
+curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.2.0-station.1/install.sh | sh
 ```
 
 After installing, it asks whether to set the PC up as a **camera station**. Answering yes installs the video-decoding (VA-API) driver for an Intel, AMD or NVIDIA graphics card (the NVIDIA driver itself through `ubuntu-drivers` on Ubuntu), turns on automatic login for your user (GDM, LightDM or SDDM, the old file is backed up first) and opens KVision full screen at login. Skip the question with `sh -s -- --station` or `sh -s -- --no-station`. Automatic login means anyone at the PC gets your desktop without a password.
@@ -413,7 +414,7 @@ If **Stream Encryption** is enabled on the recorder (*Configuration → Network 
 2. Enter the recorder's **Verification Code / Encryption Key** in **Stream key**, exactly as set on the recorder (it is case-sensitive).
 3. Save. Live View, quick playback, and archive playback for that recorder now go through the Hikvision SDK, which decrypts the stream.
 
-Note: encrypted channels are decoded by the SDK on the CPU, without GPU acceleration, so big grids of encrypted cameras use noticeably more CPU. Recorders with an empty **Stream key** keep the GPU-accelerated RTSP path. Clip downloads and thumbnails of encrypted recorders are not decrypted yet.
+Note: encrypted channels are decoded by the SDK on the CPU, without GPU acceleration, so big grids of encrypted cameras use noticeably more CPU. Recorders with an empty **Stream key** keep the GPU-accelerated RTSP path. Clip downloads and thumbnails are decrypted too; downloads are re-encoded to MP4 on the CPU.
 
 ### 🔄 Updates
 
@@ -446,7 +447,7 @@ It is off by default. Sign-in uses HTTP Digest, so the password is not sent as p
 
 ### 🖼️ Video Fit (Fill / Fit / Stretch)
 
-Cameras rarely share one shape (16:9, 4:3, panoramic). *Settings → Video fit* decides how each tile shows them:
+Cameras rarely share one shape (16:9, 4:3, panoramic). *Settings → User Interface → Video fit* sets the default, and a camera (recorder camera list) or a single viewport (right-click → Aspect Ratio) can have its own:
 
 * **Fill** (default): every tile is filled, with no black bars and no distortion; the edges of differently shaped cameras are cropped.
 * **Fit**: the whole picture is visible, with black bars.
@@ -456,7 +457,7 @@ Cameras rarely share one shape (16:9, 4:3, panoramic). *Settings → Video fit* 
 
 *Settings → Camera station*:
 
-* **Keep the screen on and stop the computer from sleeping while KVision is open** (on by default). Works on KDE, GNOME, XFCE, Cinnamon, MATE and LXQt, and through systemd-logind on any desktop. Closing KVision gives the normal power settings back.
+* **Prevent computer sleep** and **Prevent screen blanking and screensaver** while KVision is open (both on by default). They work on KDE, GNOME, XFCE, Cinnamon, MATE and LXQt, and through systemd-logind on any desktop. Closing KVision gives the normal power settings back.
 * **Start KVision full screen when I log in** (Linux) adds an autostart entry, `~/.config/autostart/kvision.desktop`.
 
 ### 🌐 Remote Recorders (WAN / NAT / Internet) & Port Forwarding Guide

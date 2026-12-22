@@ -39,7 +39,6 @@ extern "C" {
 #include "demomode.h"
 #include "eventfilter.h"
 #include "clipboard.h"
-#include "systemintegration.h"
 #include "systeminstaller.h"
 #include "videodecoding.h"
 #include "remotecontrol.h"
@@ -53,6 +52,7 @@ extern "C" {
 #include "hikvisionisapi.h"
 #include "hikvisiondownloader.h"
 #include "systemstats.h"
+#include "systemintegration.h"
 
 QFile *g_logFile = nullptr;
 QMutex g_logMutex;
@@ -407,6 +407,9 @@ int main(int argc, char *argv[])
     auto *hikvisionManager = new HikvisionManager(&app);
     qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
 
+    auto *nvrStatusManager = new NvrStatusManager();
+    qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);
+
     // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
     auto *systemIntegration = new SystemIntegration(&app);
     qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
@@ -414,9 +417,6 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemInstaller", new SystemInstaller(&app));
     qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "VideoDecoding", new VideoDecoding(&app));
     qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "RemoteControl", new RemoteControl(&app));
-
-    auto *nvrStatusManager = new NvrStatusManager();
-    qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);
 
     // Thumbnail provider for camera previews
     auto *thumbnailProvider = new ThumbnailProvider();
