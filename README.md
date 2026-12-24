@@ -398,13 +398,13 @@ cd KVision
 
 ### 🔐 Hikvision Stream Encryption (Verification Code)
 
-**Install this fork on Debian / Ubuntu (amd64)** with one command. It picks the right package for Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 or a derivative such as Linux Mint, and installs it with its dependencies:
+**Install this fork on Debian / Ubuntu (amd64)** with one command. It picks the right package for Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 or a derivative such as Linux Mint or NoCapOS (amd64), and installs it with its dependencies:
 
 ```bash
 curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.2.0-station.1/install.sh | sh
 ```
 
-After installing, it asks whether to set the PC up as a **camera station**. Answering yes installs the video-decoding (VA-API) driver for an Intel, AMD or NVIDIA graphics card (the NVIDIA driver itself through `ubuntu-drivers` on Ubuntu), turns on automatic login for your user (GDM, LightDM or SDDM, the old file is backed up first) and opens KVision full screen at login. Skip the question with `sh -s -- --station` or `sh -s -- --no-station`. Automatic login means anyone at the PC gets your desktop without a password.
+After installing, it asks whether to set the PC up as a **camera station**. Answering yes installs the video-decoding (VA-API) driver for an Intel, AMD or NVIDIA graphics card (the NVIDIA driver itself through `ubuntu-drivers` on Ubuntu), turns on automatic login for your user (GDM, LightDM, SDDM, or greetd on NoCapOS; the old file is backed up first) and opens KVision full screen at login. Skip the question with `sh -s -- --station` or `sh -s -- --no-station`. Automatic login means anyone at the PC gets your desktop without a password.
 
 The script is [`tools/install_deb.sh`](tools/install_deb.sh); set `KVISION_RELEASE_URL` to install from a different release.
 

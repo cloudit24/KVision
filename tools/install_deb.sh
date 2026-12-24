@@ -299,6 +299,21 @@ else
             printf '[Autologin]\nUser=%s\nSession=%s\nRelogin=false\n' "$TARGET_USER" "$SESSION" | $SUDO tee "$CONF" >/dev/null
             ok "Automatic login for $TARGET_USER ($SESSION) set in $CONF (SDDM)."
             ;;
+        greetd)
+            # greetd starts a session by command, not by name. NoCapOS's is known; it keeps an
+            # [initial_session] section (automatic sign-in, once per boot) when it updates this file.
+            CONF=/etc/greetd/config.toml
+            SESSION=/usr/libexec/nocapos/nocap-session
+            if [ -x "$SESSION" ] && [ -f "$CONF" ]; then
+                backup "$CONF"
+                NEW_CONF="$(awk '/^[[:space:]]*\[/ { skip = ($0 ~ /^[[:space:]]*\[initial_session\]/) } !skip' "$CONF")"
+                printf '%s\n\n[initial_session]\ncommand = "%s"\nuser = "%s"\n' "$NEW_CONF" "$SESSION" "$TARGET_USER" \
+                    | $SUDO tee "$CONF" >/dev/null
+                ok "Automatic login for $TARGET_USER set in $CONF (greetd, NoCapOS)."
+            else
+                warn "greetd: automatic login is only set up on NoCapOS; add an [initial_session] to $CONF yourself."
+            fi
+            ;;
         *)
             warn "Display manager '${DM:-unknown}' is not supported for automatic login; turn it on in your system's user settings."
             ;;
