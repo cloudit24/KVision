@@ -14,7 +14,7 @@ set(ORG_NAME "KVision")
 # Display only: package, command and settings folder stay "kvision".
 set(APP_EDITION "Station")
 # Edition release number, the N in the release tag "v<version>-station.N". Raise it for every release.
-set(APP_EDITION_RELEASE 1)
+set(APP_EDITION_RELEASE 2)
 # GitHub repository whose releases the update check offers.
 set(APP_REPOSITORY "cloudit24/KVision")
 set(ORG_DOMAIN "kvision.org")

@@ -1,3 +1,9 @@
+kvision (3.2.0-2) unstable; urgency=medium
+
+  * KVision (Station) 3.2.0-station.2: NoCapOS support (start at login, automatic login), keep the screen on when the screensaver service starts late, free Intel video driver on Debian, and pkexec as a dependency
+
+ -- cloudit24 <cloudit24@users.noreply.github.com>  Thu, 24 Dec 2026 10:00:00 +0100
+
 kvision (3.2.0-1) unstable; urgency=medium
 
   * Add video fit / aspect ratio controls (Keep aspect ratio, Fill / Crop, Stretch) globally, per camera (with bulk toggle), and per viewport (right-click submenu and Layout & Grid Tools), plus a Reset viewports action
