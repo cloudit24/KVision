@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 ### NoCapOS
 * **Screen lock while watching cameras**: opened at login, KVision could start before the desktop's screensaver service and its *Prevent screen blanking* request was lost, so the screen locked after 10 minutes. It now asks again whenever that service appears or restarts (all Linux desktops).
 * **Camera-station setup** now turns on automatic login on NoCapOS, which signs in through `greetd`.
+* **Start at login**: NoCapOS 0.15.0 starts no login apps at all, because its session target and the login apps wait for each other. The package adds a systemd drop-in for that target (`nocap-session.target.d/kvision.conf`); it has no effect on other systems.
+
+### Installer
+* **Intel video driver on Debian**: without the `non-free` repository the installer chose a driver that could not be installed and stopped there. It now falls back to `intel-media-va-driver`.
 
 ## [3.2.0-station.1] - fork: cloudit24/KVision
 
