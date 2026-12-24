@@ -169,10 +169,14 @@ fi
 fi # GPU_ONLY = no
 
 REBOOT_NEEDED=no
+apt_has() {
+    # Installable now. "apt-cache show" also succeeds for names that are only mentioned by other packages.
+    apt-cache policy "$1" 2>/dev/null | grep -q 'Candidate: [^(]'
+}
 apt_try() {
     # Install packages that exist in the configured repositories; skip the rest quietly.
     for pkg in "$@"; do
-        if apt-cache show "$pkg" >/dev/null 2>&1; then
+        if apt_has "$pkg"; then
             $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$pkg" >/dev/null 2>&1 \
                 && ok "Installed $pkg" || warn "Could not install $pkg"
         fi
@@ -182,7 +186,7 @@ apt_try() {
 apt_first() {
     # Install the first of these packages that the repositories offer (alternatives that conflict).
     for pkg in "$@"; do
-        if apt-cache show "$pkg" >/dev/null 2>&1; then
+        if apt_has "$pkg"; then
             apt_try "$pkg"
             return 0
         fi
