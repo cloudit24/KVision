@@ -13,8 +13,10 @@
 
 #ifdef KVISION_HAS_DBUS
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusInterface>
 #include <QDBusReply>
+#include <QDBusServiceWatcher>
 #include <QDBusUnixFileDescriptor>
 #include <unistd.h>
 #endif
@@ -29,6 +31,18 @@ const char kReason[] = "Live camera view";
 // org.gnome.SessionManager.Inhibit flags: 4 = suspend, 8 = idle (screen blanking / screensaver).
 const quint32 kGnomeInhibitSuspend = 4u;
 const quint32 kGnomeInhibitIdle = 8u;
+#ifdef KVISION_HAS_DBUS
+const char kScreenSaverService[] = "org.freedesktop.ScreenSaver";
+
+// Unique bus name of the process that answers for the screensaver now (empty when none).
+QString screenSaverOwner()
+{
+    const QDBusConnection session = QDBusConnection::sessionBus();
+    return session.isConnected()
+        ? session.interface()->serviceOwner(QString::fromLatin1(kScreenSaverService)).value()
+        : QString();
+}
+#endif
 #ifdef Q_OS_WIN
 const char kWindowsRunKey[] = "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 const char kWindowsRunValue[] = "KVision";
@@ -38,6 +52,19 @@ const char kWindowsRunValue[] = "KVision";
 SystemIntegration::SystemIntegration(QObject *parent)
     : QObject(parent)
 {
+#ifdef KVISION_HAS_DBUS
+    // Started at login, KVision can be up before the desktop's screensaver service, and a desktop
+    // shell that restarts forgets its inhibitors: ask again whenever a new owner appears.
+    auto *watcher = new QDBusServiceWatcher(QString::fromLatin1(kScreenSaverService), QDBusConnection::sessionBus(),
+                                            QDBusServiceWatcher::WatchForRegistration, this);
+    connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, [this]() {
+        if (!m_preventScreenBlanking || (m_screenSaverCookie != 0 && screenSaverOwner() == m_screenSaverOwner)) {
+            return; // not wanted, or already granted by this owner (our own call may have started it)
+        }
+        m_screenSaverCookie = 0; // belonged to the previous owner
+        scheduleApplyInhibitors();
+    });
+#endif
 }
 
 SystemIntegration::~SystemIntegration()
@@ -112,6 +139,7 @@ void SystemIntegration::acquire()
                 if (reply.isValid()) {
                     m_screenSaverCookie = reply.value();
                     m_screenSaverService = path;
+                    m_screenSaverOwner = screenSaverOwner();
                     break;
                 }
             }
@@ -210,6 +238,7 @@ void SystemIntegration::release()
         iface.call(QStringLiteral("UnInhibit"), m_screenSaverCookie);
         m_screenSaverCookie = 0;
         m_screenSaverService.clear();
+        m_screenSaverOwner.clear();
     }
     if (m_gnomeCookie != 0) {
         QDBusInterface gnome(QStringLiteral("org.gnome.SessionManager"),

@@ -56,6 +56,7 @@ private:
     // (the lock is held while the fd stays open).
     quint32 m_screenSaverCookie = 0;
     QString m_screenSaverService;
+    QString m_screenSaverOwner; // unique bus name that granted the cookie
     quint32 m_gnomeCookie = 0;
     quint32 m_powerMgmtCookie = 0;
     int m_logindFd = -1;

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - fork: cloudit24/KVision
+
+### NoCapOS
+* **Screen lock while watching cameras**: opened at login, KVision could start before the desktop's screensaver service and its *Prevent screen blanking* request was lost, so the screen locked after 10 minutes. It now asks again whenever that service appears or restarts (all Linux desktops).
+* **Camera-station setup** now turns on automatic login on NoCapOS, which signs in through `greetd`.
+
 ## [3.2.0-station.1] - fork: cloudit24/KVision
 
 ### Merged from KVision 3.2.0
