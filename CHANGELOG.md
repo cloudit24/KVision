@@ -10,7 +10,8 @@ All notable changes to this project will be documented in this file.
 * **Start at login**: NoCapOS 0.15.0 starts no login apps at all, because its session target and the login apps wait for each other. The package adds a systemd drop-in for that target (`nocap-session.target.d/kvision.conf`); it has no effect on other systems.
 
 ### Installer
-* **NoCapOS installed from its ISO** is read-only and has no `apt`, so the `.deb` could not be installed there. The same install command now detects it and installs the release's Flatpak instead, with camera-station setup (automatic login, full screen at login).
+* **NoCapOS installed from its ISO** is read-only and has no `apt`, so the `.deb` could not be installed there. The same install command now detects it and installs the release's Flatpak instead, with camera-station setup (automatic login, full screen at login). Running it again updates KVision, also while it is open.
+* **`--open-port` run as a normal user on Debian** reported no firewall although `ufw` was active. It now finds it.
 * **`pkexec` is now a dependency**: the update button, the graphics driver button and opening the remote-control port all need it, and Debian-based systems such as NoCapOS do not always include it.
 * **Intel video driver on Debian**: without the `non-free` repository the installer chose a driver that could not be installed and stopped there. It now falls back to `intel-media-va-driver`.
 

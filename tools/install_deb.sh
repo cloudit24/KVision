@@ -19,6 +19,8 @@
 # KVISION_PKG_VERSION, KVISION_LSPCI_FILE (use saved `lspci -nn` output; for tests).
 # ==============================================================================
 set -eu
+# Debian leaves these out of a normal user's PATH, which would hide ufw and firewall-cmd.
+PATH="$PATH:/usr/local/sbin:/usr/sbin:/sbin"
 
 RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.2.0-station.2}"
 PKG_VERSION="${KVISION_PKG_VERSION:-3.2.0-2}"
@@ -158,7 +160,14 @@ if [ "$IMAGE_OS" = yes ]; then
     say "Installing KVision (Station) as a Flatpak (you may be asked for your password)."
     say "The first time this also downloads the KDE runtime, several hundred MB, so it can take a while..."
     $SUDO flatpak remote-add --if-not-exists --system flathub "$FLATHUB_URL" || die "Could not add Flathub."
-    $SUDO flatpak install -y --noninteractive --system --reinstall "$TMP/$FILE" || die "Flatpak could not install KVision."
+    # Also updates an older version, even while KVision is open. Not --reinstall: that removes the app first
+    # and can then fail. Flatpak calls "same version already there" an error; the second try repairs a
+    # half-removed app.
+    flatpak_install() {
+        $SUDO env LC_ALL=C flatpak install -y --noninteractive --system "$TMP/$FILE" 2>"$TMP/flatpak.log" && return 0
+        grep -q 'already installed' "$TMP/flatpak.log" && flatpak info --system "$FLATPAK_ID" >/dev/null 2>&1
+    }
+    flatpak_install || flatpak_install || { cat "$TMP/flatpak.log" >&2; die "Flatpak could not install KVision."; }
     START_COMMAND="flatpak run $FLATPAK_ID"
     ICON="$FLATPAK_ID"
 else
