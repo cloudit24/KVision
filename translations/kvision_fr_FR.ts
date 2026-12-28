@@ -5742,6 +5742,18 @@
             <translation>Nombre minimum de caméras actives dans la grille</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Afficher l'image pendant le déplacement sur la chronologie</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Largeur des images d'aperçu enregistrées (pixels)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Mémoire pour les aperçus, par caméra (Mo)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Glissement de la tête de lecture de la chronologie d'archive et saut temporel HH: mm : faites glisser la tête de lecture rouge directement sur la chronologie de l'archive (avec le curseur de redimensionnement horizontal et le croisement de minuit) ou entrez une heure HH: mm dans la barre d'outils pour sauter immédiatement.</translation>
         </message>

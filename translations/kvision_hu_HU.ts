@@ -5742,6 +5742,18 @@
             <translation>Az aktív kamerák minimális száma a rácsban</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Kép megjelenítése az idővonal húzása közben</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>A tárolt előnézeti képek szélessége (képpont)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Előnézeti képek memóriája kameránként (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Archív idővonal lejátszási fejének húzása és ÓÓ:mm Időugrás: Húzza a piros lejátszófejet közvetlenül az archívum idővonalára (vízszintes átméretező kurzorral és éjféli keresztezéssel), vagy írjon be egy Ó:mm időt az eszköztárba az azonnali ugráshoz.</translation>
         </message>

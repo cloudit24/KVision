@@ -5742,6 +5742,18 @@
             <translation>الحد الأدنى لعدد الكاميرات النشطة في الشبكة</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>إظهار الصورة أثناء سحب المخطط الزمني</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>عرض صور المعاينة المخزنة (بكسل)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>الذاكرة المخصصة لصور المعاينة لكل كاميرا (ميغابايت)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>سحب رأس التشغيل للمخطط الزمني للأرشيف والقفز الزمني بـ HH:mm: اسحب رأس التشغيل الأحمر مباشرةً على المخطط الزمني للأرشيف (باستخدام مؤشر تغيير الحجم الأفقي وعبور منتصف الليل) أو أدخل وقتًا بـ HH:mm في شريط الأدوات للانتقال فورًا.</translation>
         </message>

@@ -5742,6 +5742,18 @@
             <translation>Número mínimo de cámaras activas en la cuadrícula</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Mostrar la imagen al arrastrar la línea de tiempo</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Ancho de las imágenes de vista previa guardadas (píxeles)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Memoria para vistas previas por cámara (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arrastre del cabezal de reproducción de la línea de tiempo del archivo y salto de tiempo HH: mm: arrastre el cabezal de reproducción rojo directamente en la línea de tiempo del archivo (con el cursor de cambio de tamaño horizontal y el cruce de medianoche) o ingrese un tiempo HH: mm en la barra de herramientas para saltar inmediatamente.</translation>
         </message>

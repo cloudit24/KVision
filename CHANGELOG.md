@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - fork: cloudit24/KVision
+
+### Smooth scrolling in recordings
+* **The picture follows the playhead**: dragging the red line shows the picture at that time on every camera, instead of only after letting go. Parts without a recording say so while you drag over them.
+* **Stored previews**: pictures already seen are kept in memory (64 MB per camera by default), so going back over them is immediate.
+* **Faster jumps**: KVision now moves within the open recording if the recorder allows it, instead of opening the recording again each time. If the recorder refuses, does not react or sends no usable times, KVision goes back to the old way by itself.
+* **Gliding timeline**: it keeps moving after a drag and slows down, zooms smoothly, scrolls sideways with a touchpad or Shift + mouse wheel, and moves on while the playhead is held at an edge.
+* **Settings**: the picture while dragging can be turned off, and the size and memory of the previews changed, under *Settings → Playback*. The new texts are translated into all languages by AI and have not been checked by native speakers.
+* **For developers**: unit tests in `tests/` and a stand-in recorder for testing playback without hardware (see `docs/BUILDING.md`).
+
 ## [3.3.3-station.1] - 2026-12-28 - fork: cloudit24/KVision
 
 ### New design

@@ -5742,6 +5742,18 @@
             <translation>网格中活动摄像机的最小数量</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>拖动时间轴时显示画面</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>保存的预览图宽度（像素）</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>每个摄像机的预览图内存（MB）</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>存档时间线播放头拖动和 HH:mm 时间跳跃：直接在存档时间轴上拖动红色播放头（带有水平调整光标和午夜交叉点）或在工具栏中输入 HH:mm 时间以立即跳转。</translation>
         </message>

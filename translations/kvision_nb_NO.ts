@@ -5742,6 +5742,18 @@
             <translation>Minimum antall aktive kameraer i rutenettet</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Vis bildet mens tidslinjen dras</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Bredde på lagrede forhåndsvisninger (piksler)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Minne til forhåndsvisninger per kamera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arkiver tidslinjespillehode Dra og TT:mm tidshopp: Dra det røde spillehodet direkte på arkivtidslinjen (med horisontal endring av størrelsesmarkør og midnattskryss) eller skriv inn en TT:mm-tid i verktøylinjen for å hoppe umiddelbart.</translation>
         </message>

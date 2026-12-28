@@ -5742,6 +5742,18 @@
             <translation>Minsta antal aktiva kameror i rutnätet</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Visa bilden när tidslinjen dras</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Bredd på sparade förhandsbilder (pixlar)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Minne för förhandsbilder per kamera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arkivera tidslinje Playhead Drag &amp; HH:mm Time Jump: Dra det röda spelhuvudet direkt på arkivets tidslinje (med horisontell ändring av storleksmarkören och midnattskorsning) eller ange en HH:mm tid i verktygsfältet för att hoppa direkt.</translation>
         </message>

@@ -5742,6 +5742,18 @@
             <translation>Vähimmäismäärä aktiivisia kameroita ruudukossa</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Näytä kuva aikajanaa vedettäessä</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Tallennettujen esikatselukuvien leveys (pikseliä)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Esikatselukuvien muisti kameraa kohden (Mt)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arkiston aikajanan toistopään vetäminen ja HH:mm Aikahyppy: Vedä punaista toistopaikkaa suoraan arkiston aikajanalle (vaakasuuntaisella koonmuutoskohdistimella ja keskiyön ylityksellä) tai syötä HH:mm aika työkalupalkkiin hypätäksesi välittömästi.</translation>
         </message>

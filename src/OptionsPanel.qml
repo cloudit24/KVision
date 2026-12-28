@@ -2605,6 +2605,34 @@ FocusScope {
                             }
 
                             CheckBox {
+                                text: qsTr("LNG_01097")
+                                checked: generalSettings.playbackScrubPreview
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "playbackScrubPreview", checked);
+                                    checked = Qt.binding(function() { return generalSettings.playbackScrubPreview; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            NumberSetting {
+                                label: qsTr("LNG_01098")
+                                enabled: generalSettings.playbackScrubPreview
+                                value: generalSettings.playbackPreviewWidth
+                                minimum: 160
+                                maximum: 1920
+                                onCommitted: setPersistedSetting(generalSettings, "", "playbackPreviewWidth", number)
+                            }
+
+                            NumberSetting {
+                                label: qsTr("LNG_01099")
+                                enabled: generalSettings.playbackScrubPreview
+                                value: generalSettings.playbackPreviewMemoryMb
+                                minimum: 8
+                                maximum: 1024
+                                onCommitted: setPersistedSetting(generalSettings, "", "playbackPreviewMemoryMb", number)
+                            }
+
+                            CheckBox {
                                 id: pauseLargeGridsOnArchiveCheckbox
                                 text: qsTr("LNG_00752")
                                 checked: generalSettings.pauseLargeGridsOnArchive

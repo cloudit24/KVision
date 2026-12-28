@@ -5742,6 +5742,18 @@
             <translation>Минимален брой активни камери в мрежата</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Показване на картината при плъзгане на времевата линия</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Ширина на запазените изображения за преглед (пиксели)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Памет за изображения за преглед, на камера (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Плъзгане на главата за възпроизвеждане на архивна времева линия и прескачане във времето на HH:mm: Плъзнете червената точка за възпроизвеждане директно върху времевата линия на архива (с хоризонтален курсор за преоразмеряване и полунощно пресичане) или въведете време на HH:mm в лентата с инструменти, за да прескочите незабавно.</translation>
         </message>

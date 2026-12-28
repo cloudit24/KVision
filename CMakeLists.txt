@@ -220,6 +220,8 @@ set(PROJ_FILES
     src/thumbnailprovider.cpp src/thumbnailprovider.h
     src/hikvisionisapi.cpp src/hikvisionisapi.h
     src/hikvisionarchiveplayer.cpp src/hikvisionarchiveplayer.h
+    src/playbackscrubber.cpp src/playbackscrubber.h
+    src/previewframecache.cpp src/previewframecache.h
     src/hikvisiondownloader.cpp src/hikvisiondownloader.h
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
@@ -357,4 +359,13 @@ if (UNIX AND NOT ANDROID)
     install(FILES "tools/install_deb.sh" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/kvision")
     install(FILES "tools/nocap-session-autostart.conf" DESTINATION "lib/systemd/user/nocap-session.target.d" RENAME "kvision.conf")
     install(DIRECTORY "src/hikvision_sdk/lib/" DESTINATION "${CMAKE_INSTALL_LIBDIR}/kvision")
+endif()
+
+option(KVISION_BUILD_TESTS "Build the unit tests in tests/" OFF)
+if (KVISION_BUILD_TESTS)
+    enable_testing()
+    add_executable(test_scrubbing tests/test_scrubbing.cpp src/playbackscrubber.cpp src/previewframecache.cpp)
+    target_include_directories(test_scrubbing PRIVATE src)
+    target_link_libraries(test_scrubbing PRIVATE Qt5::Gui)
+    add_test(NAME scrubbing COMMAND test_scrubbing)
 endif()

@@ -5742,6 +5742,18 @@
             <translation>Număr minim de camere active în grilă</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Afișează imaginea la tragerea cronologiei</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Lățimea imaginilor de previzualizare stocate (pixeli)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Memorie pentru previzualizări, per cameră (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arhivare Timeline Playhead Dragging &amp; HH:mm Time Jump: Trageți capul de redare roșu direct pe cronologia Arhivei (cu cursorul de redimensionare orizontal și trecerea la miezul nopții) sau introduceți un timp HH:mm în bara de instrumente pentru a sări imediat.</translation>
         </message>

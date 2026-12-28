@@ -5742,6 +5742,18 @@
             <translation>Minimum antal aktive kameraer i gitteret</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Vis billedet, mens tidslinjen trækkes</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Bredde på gemte forhåndsvisninger (pixel)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Hukommelse til forhåndsvisninger pr. kamera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arkiver tidslinje afspilningshoved, træk og TT:mm tidsspring: Træk det røde afspilningshoved direkte på arkivets tidslinje (med vandret ændring af størrelsesmarkøren og midnatkrydsning), eller indtast en TT:mm-tid på værktøjslinjen for at hoppe med det samme.</translation>
         </message>

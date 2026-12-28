@@ -5742,6 +5742,18 @@
             <translation>Numero minimo di telecamere attive nella griglia</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Mostra l'immagine durante il trascinamento della linea temporale</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Larghezza delle anteprime salvate (pixel)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Memoria per le anteprime, per telecamera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Trascinamento della testina di riproduzione della timeline dell'archivio e salto temporale HH:mm: trascina la testina di riproduzione rossa direttamente sulla timeline dell'archivio (con cursore di ridimensionamento orizzontale e passaggio a mezzanotte) o inserisci un'ora HH:mm nella barra degli strumenti per saltare immediatamente.</translation>
         </message>

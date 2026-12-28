@@ -5742,6 +5742,18 @@
             <translation>Minimální počet aktivních kamer v mřížce</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Zobrazovat obraz při tažení časové osy</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Šířka uložených náhledů (pixely)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Paměť pro náhledy na jednu kameru (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Přetahování přehrávací hlavy archivu a skok času HH:mm: Přetáhněte červenou přehrávací hlavu přímo na časovou osu archivu (s horizontálním kurzorem pro změnu velikosti a půlnočním křížením) nebo zadejte do panelu nástrojů čas HH:mm pro okamžitý skok.</translation>
         </message>

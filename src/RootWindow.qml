@@ -592,6 +592,9 @@ ThemedWindow {
         property bool rememberAuxiliaryLayouts: true
         property int playbackOffsetSeconds: 120
         property int playbackTimelineHours: 2
+        property bool playbackScrubPreview: true    // picture follows the playhead while it is dragged
+        property int playbackPreviewWidth: 640      // px, stored preview pictures
+        property int playbackPreviewMemoryMb: 64    // per camera
         property bool pauseLargeGridsOnArchive: false
         property int pauseLargeGridsThreshold: 24
         property bool enableDiagnosticLogs: false
@@ -1729,6 +1732,9 @@ ThemedWindow {
         if (generalSettings.playbackTimelineHours !== diskPlaybackTimelineHours) {
             generalSettings.playbackTimelineHours = diskPlaybackTimelineHours;
         }
+        generalSettings.playbackScrubPreview = Context.readSetting("", "playbackScrubPreview", true);
+        generalSettings.playbackPreviewWidth = Math.max(160, Math.min(1920, Context.readSetting("", "playbackPreviewWidth", 640)));
+        generalSettings.playbackPreviewMemoryMb = Math.max(8, Math.min(1024, Context.readSetting("", "playbackPreviewMemoryMb", 64)));
         var diskPauseLargeGrids = Context.readSetting("", "pauseLargeGridsOnArchive", false);
         if (generalSettings.pauseLargeGridsOnArchive !== diskPauseLargeGrids) {
             generalSettings.pauseLargeGridsOnArchive = diskPauseLargeGrids;
@@ -4094,6 +4100,9 @@ ThemedWindow {
         Context.writeSetting("", "rememberAuxiliaryLayouts", generalSettings.rememberAuxiliaryLayouts);
         Context.writeSetting("", "playbackOffsetSeconds", generalSettings.playbackOffsetSeconds);
         Context.writeSetting("", "playbackTimelineHours", generalSettings.playbackTimelineHours);
+        Context.writeSetting("", "playbackScrubPreview", generalSettings.playbackScrubPreview);
+        Context.writeSetting("", "playbackPreviewWidth", generalSettings.playbackPreviewWidth);
+        Context.writeSetting("", "playbackPreviewMemoryMb", generalSettings.playbackPreviewMemoryMb);
         Context.writeSetting("", "pauseLargeGridsOnArchive", generalSettings.pauseLargeGridsOnArchive);
         Context.writeSetting("", "pauseLargeGridsThreshold", generalSettings.pauseLargeGridsThreshold);
         Context.writeSetting("", "enableDiagnosticLogs", generalSettings.enableDiagnosticLogs);

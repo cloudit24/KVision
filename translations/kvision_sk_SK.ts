@@ -5742,6 +5742,18 @@
             <translation>Minimálny počet aktívnych kamier v mriežke</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Zobrazovať obraz pri ťahaní časovej osi</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Šírka uložených náhľadov (pixely)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Pamäť na náhľady na jednu kameru (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Ťahanie prehrávacej hlavy archívu na časovej osi a skok času HH:mm: Presuňte červenú hlavu prehrávania priamo na časovú os archívu (s vodorovným kurzorom na zmenu veľkosti a prekrížením o polnoci) alebo zadajte čas HH:mm na paneli nástrojov, aby ste okamžite preskočili.</translation>
         </message>

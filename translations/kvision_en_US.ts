@@ -5746,6 +5746,18 @@
             <translation>Minimum number of active cameras in grid</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Show the picture while dragging the timeline</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Width of the stored preview pictures (pixels)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Memory for preview pictures, per camera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Archive Timeline Playhead Dragging &amp; HH:mm Time Jump: Drag the red playhead directly on the Archive timeline (with horizontal resize cursor and midnight crossing) or enter an HH:mm time in the toolbar to jump immediately.</translation>
         </message>

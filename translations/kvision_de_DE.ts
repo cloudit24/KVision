@@ -5742,6 +5742,18 @@
             <translation>Mindestanzahl aktiver Kameras im Raster</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Bild beim Ziehen der Zeitleiste anzeigen</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Breite der gespeicherten Vorschaubilder (Pixel)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Speicher für Vorschaubilder pro Kamera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Abspielkopf der Archiv-Timeline ziehen und HH:mm-Zeitsprung: Ziehen Sie den roten Abspielkopf direkt auf der Archiv-Timeline (mit horizontalem Größenänderungscursor und Mitternachtskreuzung) oder geben Sie eine HH:mm-Zeit in die Symbolleiste ein, um sofort zu springen.</translation>
         </message>

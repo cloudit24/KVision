@@ -5931,6 +5931,18 @@
             <translation>Minimalna liczba aktywnych kamer w siatce</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Pokazuj obraz podczas przeciągania osi czasu</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Szerokość zapamiętanych podglądów (piksele)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Pamięć na podglądy, na kamerę (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Przeciąganie playheada i skok do godziny HH:mm w Archiwum: Przeciągaj czerwony wskaźnik bezpośrednio na osi czasu (z kursorem zmiany rozmiaru i przejściem przez północ) lub wpisz godzinę HH:mm w pasku narzędzi, aby od razu przeskoczyć.</translation>
         </message>

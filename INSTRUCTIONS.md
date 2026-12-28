@@ -379,7 +379,8 @@ Available by clicking the clock/play icon next to a specific camera or recorder.
 
 ### Timeline & Controls:
 * **Quick Start (15 minutes back)**: When opening the archive from the live view, the player automatically starts from a moment falling **exactly 15 minutes before the current system time** (instead of starting at midnight). This allows for immediate viewing of an event that just occurred.
-* **Navigation**: The timeline can be scrolled left and right by dragging it with the left mouse button.
+* **Navigation**: Drag the timeline left or right with the left mouse button. Let go while moving and it keeps gliding, then slows down; click to stop it. A touchpad scrolls it sideways, and so does the mouse wheel with **Shift**.
+* **Picture while dragging**: Drag the red line and every camera shows the picture at that time. Hold it at the left or right edge to move the timeline on. Pictures already seen are kept in memory, so going back over them is immediate. Playback continues where you let go. You can turn this off, or change the size and memory of the preview pictures, under **Settings → Playback**.
 * **Zoom (Scaling)**: You can smoothly change the timeline scale with the mouse scroll wheel (or Zoom buttons) – from viewing the entire day down to a precise 10-minute precision view.
 * **Quick Zoom Shortcuts**: The bottom control bar features dedicated circular icon buttons to instantly scale the timeline view:
   * **„1h” icon**: Zooms the timeline in for detailed inspection over a 1-hour span.

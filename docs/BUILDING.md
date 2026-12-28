@@ -122,6 +122,16 @@ If you are not using Arch Linux or Ubuntu, you can build the application manuall
    sudo cmake --install build
    ```
 
+## Tests
+
+```bash
+cmake -B build -DKVISION_BUILD_TESTS=ON && cmake --build build && ctest --test-dir build
+```
+
+To try playback on Linux without a recorder, `tests/fake_recorder.sh build/kvision /tmp/kv-fake` puts a copy of KVision next to a stand-in for the Hikvision SDK. Its picture shows the recording time. Add any recorder address and sign-in in the app. `FAKE_SETTIME=refuse` or `ignore` and `FAKE_NO_TIME=1` imitate recorders that cannot move within an open recording or send no times.
+
+---
+
 ## Building on Windows (x64)
 
 KVision supports native 64-bit Windows builds using **MSVC 2022**, **Qt 5.15.2**, **FFmpeg**, and the **Hikvision Windows SDK (`EN-HCNetSDK`)**:

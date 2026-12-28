@@ -5742,6 +5742,18 @@
             <translation>Número mínimo de câmeras ativas na grade</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Mostrar a imagem ao arrastar a linha do tempo</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Largura das imagens de pré-visualização guardadas (píxeis)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Memória para pré-visualizações por câmara (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arrastar o playhead da linha do tempo do arquivo e salto de tempo HH:mm: Arraste o playhead vermelho diretamente na linha do tempo do arquivo (com cursor de redimensionamento horizontal e cruzamento à meia-noite) ou insira um tempo HH:mm na barra de ferramentas para pular imediatamente.</translation>
         </message>

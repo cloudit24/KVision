@@ -379,7 +379,8 @@ Dostępny po kliknięciu ikony zegara/odtwarzania przy danej kamerze lub rejestr
 
 ### Oś Czasu (Timeline) i sterowanie:
 * **Szybki start (15 minut wstecz)**: Przy otwarciu archiwum z widoku live, odtwarzacz automatycznie startuje od momentu wypadającego **dokładnie 15 minut przed aktualnym czasem systemowym** (zamiast od północy). Pozwala to na natychmiastowy podgląd zdarzenia, które przed chwilą miało miejsce.
-* **Nawigacja**: Oś czasu można przesuwać w lewo i w prawo poprzez przeciąganie jej lewym klawiszem myszy.
+* **Nawigacja**: Przeciągnij oś czasu w lewo lub w prawo lewym klawiszem myszy. Puszczona w ruchu sunie dalej i stopniowo zwalnia; kliknięcie ją zatrzymuje. Touchpad przewija ją na boki, podobnie jak kółko myszy z klawiszem **Shift**.
+* **Obraz podczas przeciągania**: Przeciągnij czerwoną linię, a każda kamera pokaże obraz z tego momentu. Przytrzymaj ją przy lewej lub prawej krawędzi, aby przesuwać oś dalej. Obejrzane obrazy są przechowywane w pamięci, więc powrót do nich jest natychmiastowy. Odtwarzanie rusza od miejsca puszczenia. Funkcję można wyłączyć, a także zmienić rozmiar podglądów i pamięć na nie, w **Ustawienia → Odtwarzanie**.
 * **Zoom (Skalowanie)**: Kółkiem myszy (lub przyciskami Zoom) można płynnie zmieniać skalę osi czasu – od widoku całego dnia do precyzyjnego podglądu z dokładnością do 10 minut.
 * **Skróty szybkiego zoomu**: Na dolnym pasku kontrolnym znajdują się dedykowane okrągłe przyciski ikonowe pozwalające na błyskawiczne przeskalowanie widoku:
   * **Ikona „1h”**: Skaluje widok osi czasu do szczegółowego podglądu z rozdzielczością 1 godziny.

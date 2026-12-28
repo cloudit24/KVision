@@ -5742,6 +5742,18 @@
             <translation>Ελάχιστος αριθμός ενεργών καμερών στο πλέγμα</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Εμφάνιση εικόνας κατά το σύρσιμο της γραμμής χρόνου</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Πλάτος αποθηκευμένων εικόνων προεπισκόπησης (pixel)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Μνήμη για εικόνες προεπισκόπησης ανά κάμερα (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Αρχειοθέτηση κεφαλίδας χρόνου Σύρετε και ΩΩ:Χλστ. Χρονικό άλμα: Σύρετε την κόκκινη κεφαλή αναπαραγωγής απευθείας στη λωρίδα χρόνου Αρχειοθέτησης (με οριζόντια αλλαγή μεγέθους δρομέα και μεταμεσονύκτια διασταύρωση) ή εισαγάγετε ώρα ΩΩ: χιλιοστά στη γραμμή εργαλείων για να μεταβείτε αμέσως.</translation>
         </message>

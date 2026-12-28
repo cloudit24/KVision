@@ -5742,6 +5742,18 @@
             <translation>Minimumaantal actieve camera's in het raster</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Beeld tonen tijdens het slepen van de tijdlijn</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Breedte van opgeslagen voorbeeldbeelden (pixels)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Geheugen voor voorbeeldbeelden per camera (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Afspeelkop van archieftijdlijn slepen &amp; HH:mm-tijdsprong: Sleep de rode afspeelkop rechtstreeks op de archieftijdlijn (met horizontale cursor voor formaatwijziging en middernachtkruising) of voer een HH:mm-tijd in de werkbalk in om onmiddellijk te springen.</translation>
         </message>

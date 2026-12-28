@@ -5742,6 +5742,18 @@
             <translation>Izgaradaki minimum aktif kamera sayısı</translation>
         </message>
         <message>
+            <source>LNG_01097</source>
+            <translation>Zaman çizelgesi sürüklenirken görüntüyü göster</translation>
+        </message>
+        <message>
+            <source>LNG_01098</source>
+            <translation>Saklanan önizleme resimlerinin genişliği (piksel)</translation>
+        </message>
+        <message>
+            <source>LNG_01099</source>
+            <translation>Kamera başına önizleme resmi belleği (MB)</translation>
+        </message>
+        <message>
             <source>LNG_00755</source>
             <translation>Arşiv Zaman Çizelgesi Oynatma Kafasını Sürükleme ve SS:dd Zaman Atlaması: Kırmızı oynatma kafasını doğrudan Arşiv zaman çizelgesine sürükleyin (yatay yeniden boyutlandırma imleci ve gece yarısı geçişiyle) veya hemen atlamak için araç çubuğuna bir SS:dd süresi girin.</translation>
         </message>
