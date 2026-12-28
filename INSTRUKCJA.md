@@ -31,17 +31,17 @@ Program został zoptymalizowany pod kątem stabilności, płynności działania 
 W tej sekcji opisano znaczenie wszystkich ikon i przycisków używanych w aplikacji.
 
 ### Pasek Górny (Top Tool Bar)
-* {ICON:quit} **Zamknięcie Okna**: Wyświetla prośbę o potwierdzenie wyjścia i zamyka program.
-* {ICON:pin} **Przypięcie Paska**: Blokuje pasek w pozycji rozwiniętej lub pozwala na jego automatyczne zwijanie.
-* {ICON:fullscreen} **Pełny Ekran**: Przełącza całe okno programu w tryb pełnoekranowy.
-* {ICON:minimize} **Minimalizuj**: Zwija okno programu na systemowy pasek zadań.
-* {ICON:options} **Opcje**: Otwiera lub zamyka wysuwany panel boczny ustawień i rejestratorów.
-* {ICON:new_window} **Nowe Okno**: Otwiera niezależne, dodatkowe okno pomocnicze na podgląd kamer.
-* {ICON:archive} **Archiwum**: Otwiera odtwarzacz archiwum nagrań (Playback Window).
-* {ICON:instructions} **Instrukcja**: Wyświetla to okno z dokumentacją i pomocą techniczną.
-* {ICON:stats} **Statystyki**: Włącza/wyłącza lewy panel monitorujący zasoby systemowe (CPU, RAM, GPU, Sieć).
-* {ICON:lock} **Blokada Siatki**: Blokuje edycję i przypadkową zmianę układu siatki kamer.
-* {ICON:hamburger} **Więcej Opcji**: Otwiera zaawansowane narzędzia asymetrycznego scalania i geometrii siatki.
+* {ICON:archive} **Nagrania**: Otwiera okno nagrań (oś czasu i kalendarz) z wybraną kamerą, a bez wybranej kamery puste.
+* {ICON:find_camera} **Znajdź kamerę**: Wyszukuje kamerę po jej nazwie lub nazwie rejestratora (`Ctrl+F`).
+* {ICON:bar_download} **Pobierz**: Zapisuje nagrania z kamer widocznych na ekranie jako pliki MP4.
+* {ICON:stats} **Statystyki**: Pokazuje lub ukrywa użycie procesora, pamięci, karty graficznej i sieci.
+* {ICON:recorder_status} **Stan rejestratorów**: Pokazuje, czy rejestratory zgłaszają problem. Widoczny, gdy w Ustawieniach włączono sprawdzanie rejestratorów.
+* {ICON:options} **Ustawienia**: Otwiera lub zamyka okno ustawień (rejestratory, presety, interfejs i inne).
+* {ICON:hamburger} **Więcej**: Nowe okno (`Ctrl+N`), narzędzia układu, ta instrukcja oraz rozmiar siatki z jej blokadą.
+* {ICON:pin} **Pinezka**: Utrzymuje górny pasek na ekranie. Odpięty chowa się, gdy kursor go opuści.
+* {ICON:fullscreen} **Pełny ekran**: Włącza i wyłącza pełny ekran (`F11`).
+* {ICON:minimize} **Minimalizuj**: Zwija okno na pasek zadań.
+* {ICON:quit} **Zamknij**: Najpierw pyta, potem zamyka okno lub program.
 
 ### Nakładki Viewportów (Kamery)
 * {ICON:snapshot} **Stopklatka**: Wykonuje bezstratny zrzut obrazu w pełnej rozdzielczości do pliku JPEG.
@@ -307,19 +307,17 @@ Układy pozwalają organizować rozmieszczenie kamer na ekranie. Z poziomu zakł
 
 ### Przyciski Paska Górnego (Top Tool Bar)
 Pasek górny zawiera kompletny zestaw kontrolek nawigacyjnych i funkcyjnych aplikacji:
-1. **Zamknięcie Okna (Czerwony przycisk ✕)**: Zamyka aktywne okno. W celu zapobieżenia przypadkowym kliknięciom przechwytuje zdarzenie zamknięcia i wyświetla okno dialogowe z prośbą o potwierdzenie wyjścia z programu.
-2. **Pinezka (Pin Bar)**: Kontroluje mechanizm automatycznego zwijania paska górnego. Gdy pinezka jest ustawiona pionowo (stan przypięty), pasek górny jest stale zablokowany w pozycji wysuniętej. Gdy pinezka jest obrócona o -45 stopni (stan odpięty), pasek automatycznie wsuwa się pod górną krawędź ekranu po opuszczeniu go przez kursor myszy.
-3. **Pełen Ekran (Zielona ikona strzałek)**: Służy do błyskawicznego przełączania aktywnego okna w tryb pełnoekranowy i z powrotem. W trybie pełnoekranowym strzałki są skierowane do wewnątrz (zwężenie), a w okienkowym na zewnątrz (rozszerzenie).
-4. **Minimalizuj (Błękitna ikona minimalizacji)**: Minimalizuje okno programu na pasek zadań systemu operacyjnego. Po przywróceniu okno powraca dokładnie do swojego poprzedniego stanu (np. zmaksymalizowanego lub pełnoekranowego).
-5. **⚙️ OPCJE**: Otwiera wysuwane z lewej krawędzi okno ustawień, rejestratorów, presetów i dziennika zmian. Jeżeli panel boczny jest już otwarty, przycisk zamyka go.
-6. **📺 NOWE OKNO**: Otwiera nowe, niezależne i w pełni konfigurowalne okno pomocnicze (`Auxiliary Window`), idealne do rozciągnięcia podglądu kamer na konfiguracjach wielomonitorowych.
-7. **ARCHIVE**: Otwiera pusty odtwarzacz archiwum nagrań (`PlaybackWindow`) z aktywną osią czasu i kalendarzem, umożliwiając ręczny wybór kanałów i kamer z poziomu listy bocznej.
-8. **INSTRUKCJA**: Uruchamia to okno pomocy technicznej zawierające pełną dokumentację użytkownika w języku polskim lub angielskim (zależnie od wybranej lokalizacji).
-9. **Przełącznik 📊 STATYSTYKI**: Suwak włączający/wyłączający wysuwany z lewej krawędzi ekranu panel monitoringu zużycia zasobów komputera.
-10. **Przełącznik Blokady Siatki (Kłódeczka)**: Przełącznik, który po włączeniu (podświetlenie suwaka na jaskrawy pomarańczowy kolor) blokuje możliwość klikania i zmieniania rozmiaru siatki podglądu za pomocą sąsiednich przycisków siatki, zabezpieczając aktywny układ przed przypadkowym zniekształceniem.
-11. **Przycisk Rozmiarów Siatki (od 1x1 do 9x9)**: Zestaw dziewięciu przycisków umożliwiających błyskawiczne zdefiniowanie liczby kolumn i wierszy siatki (od pojedynczej kamery 1x1, aż do jednoczesnego wyświetlania 81 kamer w układzie 9x9). Aktywny rozmiar podświetla się na pomarańczowo.
-12. **Więcej Opcji (Hamburger Menu z trzema kreskami)**: Przycisk otwierający wyskakujące okienko `Layout & Grid Tools` (Narzędzia Układu i Siatki), umożliwiające zaawansowaną parametryzację siatki (szczegółowy opis poniżej).
-13. **Przyciski Presetów/Widoków**: Dynamicznie renderowane przyciski na prawym skraju paska górnego, odzwierciedlające zdefiniowane i włączone w opcjach presety układów kamer (np. *📹 Rejestrator*, *Widok 1*, itp.). Kliknięcie przycisku natychmiast przełącza siatkę na przypisany preset. Aktywny widok podświetla się na jaskrawy turkusowy kolor.
+* {ICON:archive} **Nagrania**: Otwiera okno nagrań (oś czasu i kalendarz) z wybraną kamerą, a bez wybranej kamery puste.
+* {ICON:find_camera} **Znajdź kamerę**: Wyszukuje kamerę po jej nazwie lub nazwie rejestratora (`Ctrl+F`).
+* {ICON:bar_download} **Pobierz**: Zapisuje nagrania z kamer widocznych na ekranie jako pliki MP4.
+* {ICON:stats} **Statystyki**: Pokazuje lub ukrywa użycie procesora, pamięci, karty graficznej i sieci.
+* {ICON:recorder_status} **Stan rejestratorów**: Pokazuje, czy rejestratory zgłaszają problem. Widoczny, gdy w Ustawieniach włączono sprawdzanie rejestratorów.
+* {ICON:options} **Ustawienia**: Otwiera lub zamyka okno ustawień (rejestratory, presety, interfejs i inne).
+* {ICON:hamburger} **Więcej**: Nowe okno (`Ctrl+N`), narzędzia układu, ta instrukcja oraz rozmiar siatki z jej blokadą.
+* {ICON:pin} **Pinezka**: Utrzymuje górny pasek na ekranie. Odpięty chowa się, gdy kursor go opuści.
+* {ICON:fullscreen} **Pełny ekran**: Włącza i wyłącza pełny ekran (`F11`).
+* {ICON:minimize} **Minimalizuj**: Zwija okno na pasek zadań.
+* {ICON:quit} **Zamknij**: Najpierw pyta, potem zamyka okno lub program.
 
 ### Zaawansowana parametryzacja siatki i proporcji (Layout & Grid Tools)
 Po otwarciu panelu hamburgera (Więcej opcji) pojawia się dedykowany przybornik narzędziowy. Aby aktywować jego funkcje:

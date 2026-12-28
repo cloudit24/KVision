@@ -306,19 +306,17 @@ Rozloženia vám umožňujú organizovať usporiadanie kamier na obrazovke. Na k
 
 ### Tlačidlá hornej lišty (horná lišta nástrojov)
 Horný posuvný panel nástrojov poskytuje komplexnú sadu navigačných tlačidiel a tlačidiel na ovládanie aplikácií:
-1. **Zavrieť okno (červené ✕ tlačidlo)**: Zatvorí aktívne okno. Aby sa predišlo náhodným kliknutiam, zachytí udalosť zatvorenia a zobrazí dialógové okno s výzvou na potvrdenie ukončenia aplikácie.
-2. **Tlačidlo Pripnúť**: Ovláda automatické skrytie horného panela s nástrojmi. Keď kolík smeruje vertikálne (pripnutý stav), lišta je zaistená na mieste a zostáva trvalo viditeľná. Keď sa špendlík otočí o -45 stupňov (nepripnutý stav), lišta sa automaticky vysunie nahor mimo dohľadu, keď myš opustí jej oblasť.
-3. **Celá obrazovka (ikona so zelenými šípkami)**: Okamžite prepne aktívne okno do režimu celej obrazovky a späť. V režime celej obrazovky smerujú šípky dovnútra (zbalia sa) a v režime okna smerujú von (rozbalia).
-4. **Minimalizovať (azúrová ikona minimalizácie)**: Minimalizuje okno aplikácie na panel úloh. Jeho obnovením sa okno vráti do presne predchádzajúceho stavu (napr. maximalizované alebo na celú obrazovku).
-5. **⚙️ MOŽNOSTI (OPCJE)**: Prepína okno s možnosťami konfigurácie. Ak je už okno otvorené, kliknutím na toto tlačidlo ho zatvoríte.
-6. **📺 NOVÉ OKNO (TERAZ OKNO)**: Otvára nové, nezávislé a plne konfigurovateľné `Auxiliary Window`, ideálne na rozšírenie rozloženia kamier na viacero nastavení monitorov.
-7. **ARCHÍV**: Otvorí prázdny `PlaybackWindow` (prehrávač nahrávok) s aktívnou časovou osou a kalendárom, čo umožňuje manuálny výber kanálov streamu a kamery z ľubovoľného nakonfigurovaného NVR prostredníctvom zoznamu na bočnom paneli.
-8. **POKYNY (INSTRUKCJA)**: Otvorí okno tejto príručky a načíta kompletnú používateľskú dokumentáciu v angličtine alebo poľštine v závislosti od vášho aktívneho miestneho nastavenia.
-9. **📊 Prepínač ŠTATISTIKY (STATYSTYKI)**: Prepínačom vysuniete monitorovací panel systémových štatistík z ľavého okraja obrazovky.
-10. **Prepínač uzamknutia mriežky (visiaci zámok)**: Prepínač, ktorý po zapnutí (zvýraznený jasnou oranžovou farbou) deaktivuje akcie zmeny veľkosti mriežky na susedných tlačidlách mriežky, čím chráni rozloženie aktívnej kamery pred náhodnými zmenami.
-11. **Výbery veľkosti mriežky (od 1x1 do 9x9)**: Rad deviatich tlačidiel, ktoré vám umožňujú okamžite definovať štruktúru riadkov a stĺpcov vášho výrezu (od zobrazenia jednej kamery 1x1 až po 81 simultánnych vstupov z kamery v rozložení 9x9). Aktuálne aktívna veľkosť sa zvýrazní jasnou oranžovou farbou.
-12. **Viac možností (Hamburger Menu s tromi riadkami)**: Tlačidlo otvárajúce posuvný panel nástrojov `Layout & Grid Tools` pre pokročilé ladenie mriežky, úpravy geometrie a možnosti ladenia (podrobnosti nižšie).
-13. **Tlačidlá predvoľby/zobrazenia**: Dynamicky vykreslené tlačidlá na pravej strane panela s nástrojmi predstavujúce vaše nakonfigurované a viditeľné prednastavené rozloženia (napr. *📹 NVR*, *Zobraziť 1* atď.). Kliknutím na tlačidlo sa mriežka okamžite prepne. Aktívny pohľad sa zvýrazňuje jasnou svetlo-tyrkysovou farbou.
+* {ICON:quit} **Zatvoriť okno**: Vyzve na potvrdenie a zatvorí aktívne okno alebo aplikáciu.
+* {ICON:pin} **Pripnúť panel**: Uzamyká horný panel v rozbalenom stave alebo umožňuje automatické zbalenie.
+* {ICON:fullscreen} **Celá obrazovka**: Prepne aktívne okno do režimu celej obrazovky.
+* {ICON:minimize} **Minimalizovať**: Minimalizuje okno aplikácie na systémový panel úloh.
+* {ICON:options} **Možnosti**: Otvára alebo zatvára okno možností konfigurácie (nastavenia a záznamníky).
+* {ICON:new_window} **Nové okno**: Otvorí nové, nezávislé pomocné okno pre streamy kamier.
+* {ICON:archive} **Archivovať**: Otvorí okno archívu prehrávaných nahrávok (časová os a kalendár).
+* {ICON:instructions} **Pokyny**: Otvorí túto používateľskú príručku a okno technickej pomoci.
+* {ICON:stats} **Štatistiky**: Prepína posuvný panel systémových štatistík (CPU, RAM, GPU, Net).
+* {ICON:lock} **Zámok mriežky**: Zakáže úpravy rozdelenia mriežky na ochranu vášho aktívneho rozloženia.
+* {ICON:hamburger} **Viac možností**: Otvorí posuvný panel nástrojov pre pokročilé veľkosti delenia, pomery a zlučovanie buniek.
 
 ### Pokročilé prispôsobenie a pomery mriežky (nástroje rozloženia a mriežky)
 Otvorením ponuky Hamburger (Viac možností) sa zobrazí špecializovaný panel nástrojov na rozloženie. Ak chcete aktivovať jeho ovládacie prvky:

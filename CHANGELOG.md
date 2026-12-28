@@ -4,10 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [3.3.3-station.1] - 2026-12-28 - fork: cloudit24/KVision
 
+### New design
+* **Dark and light theme**, chosen at the bottom of the settings sidebar. Every window follows it; controls drawn over video stay dark.
+* **Live view bar**: one full-width bar with the views on the left and labelled buttons for recordings, finding a camera and downloading on the right. A new window, layout tools, the grid size and the manual are under *More*. While pinned, the bar sits above the cameras instead of covering the top row.
+* **Recorders page**: each recorder shows its status, camera count and camera pictures. The form for adding or editing one opens beside the list, with ports and remote access folded away. Recorders are reordered with *Move up* / *Move down* in their menu instead of dragging.
+* **Settings sidebar** uses one style for all pages and scrolls in low windows. Small text is larger throughout.
+* **About page** credits this edition, KVision and CCTV Viewer; the donation button is gone.
+* New texts are translated into all 23 languages by AI and have not been checked by native speakers.
+
 ### KVision 3.3.3
-* **Merged KVision 3.3.0 to 3.3.3** by Arkanista (see the entries below). Graphics card decoding, the main/sub stream switch and remote control now use his versions, which do more than the ones this edition had.
+* **Merged KVision 3.3.0 to 3.3.3** by Arkanista (see the entries below). Graphics card decoding, the main/sub stream switch and remote control now use their versions, which do more than the ones this edition had.
 * **Kept from this edition**: the update button and its release check, the Linux installer and NoCapOS support, the graphics driver installer, opening the firewall for remote control, and Fill as the default picture fit. Choosing one stream for all cameras still clears the choice made per camera.
-* **Settings carried over once**: graphics card decoding if it was on, and the remote control sign-in and port. Remote control now uses HTTPS, so its address starts with `https://`.
+* **Settings carried over once**: the graphics card stays in use for decoding unless the CPU was chosen, and the remote control sign-in and port. Remote control now uses HTTPS, so its address starts with `https://`.
 
 ### Windows
 * **Smaller download**: the Windows packages now use an FFmpeg built with only the parts KVision needs (`tools/build_ffmpeg_windows.sh`). All of FFmpeg's own video formats, AV1, GPU decoding and clip downloads are kept. The FFmpeg, x264 and dav1d licences are now included.

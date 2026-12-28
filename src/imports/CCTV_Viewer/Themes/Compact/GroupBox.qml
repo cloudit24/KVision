@@ -61,7 +61,7 @@ T.GroupBox {
 
         text: control.title
         font.pointSize: control.font.pointSize * 1.05
-        color: control.palette.windowText
+        color: Theme.ink
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
@@ -73,6 +73,6 @@ T.GroupBox {
         height: parent.height - control.topPadding + control.bottomPadding
 
         color: "transparent"
-        border.color: control.palette.mid
+        border.color: Theme.line
     }
 }

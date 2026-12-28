@@ -52,9 +52,9 @@ T.TextField {
     padding: 6
     leftPadding: padding + 4
 
-    color: control.palette.text
-    selectionColor: control.palette.highlight
-    selectedTextColor: control.palette.highlightedText
+    color: Theme.ink
+    selectionColor: Theme.accent
+    selectedTextColor: Theme.accentInk
     placeholderTextColor: Color.transparent(control.color, 0.5)
     verticalAlignment: TextInput.AlignVCenter
     selectByMouse: true
@@ -80,7 +80,7 @@ T.TextField {
         implicitWidth: 200
         implicitHeight: 40
         border.width: control.activeFocus ? 2 : 1
-        color: control.palette.base
-        border.color: control.activeFocus ? control.palette.highlight : control.palette.mid
+        color: Theme.field
+        border.color: control.activeFocus ? Theme.accent : Theme.line
     }
 }

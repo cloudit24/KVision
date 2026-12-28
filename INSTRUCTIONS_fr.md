@@ -306,19 +306,17 @@ Les mises en page vous permettent d'organiser la disposition des caméras sur l'
 
 ### Boutons de la barre supérieure (barre d'outils supérieure)
 La barre d'outils coulissante supérieure fournit un ensemble complet de boutons de navigation et de contrôle des applications :
-1. **Fermer la fenêtre (bouton ✕ rouge)** : ferme la fenêtre active. Pour éviter les clics accidentels, il intercepte l'événement de fermeture et vous invite avec une boîte de dialogue pour confirmer la sortie de l'application.
-2. **Bouton Épingler** : contrôle le comportement de masquage automatique de la barre d'outils supérieure. Lorsque la goupille pointe verticalement (état épinglé), la barre est verrouillée et reste visible en permanence. Lorsque l'épingle pivote de -45 degrés (état non épinglé), la barre glisse automatiquement vers le haut hors de vue lorsque la souris quitte sa zone.
-3. **Plein écran (icône de flèches vertes)** : bascule instantanément la fenêtre active en mode plein écran et inversement. En mode plein écran, les flèches pointent vers l'intérieur (réduire) et en mode fenêtré, elles pointent vers l'extérieur (développer).
-4. **Réduire (icône de réduction cyan)** : réduit la fenêtre de l'application dans la barre des tâches. La restaurer ramène la fenêtre à son état précédent exact (par exemple agrandie ou plein écran).
-5. **⚙️ OPTIONS (OPCJE)** : bascule la fenêtre des options de configuration. Si la fenêtre est déjà ouverte, cliquer sur ce bouton la ferme.
-6. **📺 NOUVELLE FENÊTRE (NOWE OKNO)** : ouvre un nouveau `Auxiliary Window` indépendant et entièrement configurable, parfait pour étendre la disposition de vos caméras sur plusieurs configurations de moniteur.
-7. **ARCHIVE** : ouvre un `PlaybackWindow` vide (lecteur d'enregistrements) avec une chronologie et un calendrier actifs, permettant des sélections manuelles de flux et de canaux de caméra à partir de n'importe quel NVR configuré via la liste de la barre latérale.
-8. **INSTRUCTIONS (INSTRUKCJA)** : ouvre cette fenêtre de manuel, chargeant la documentation utilisateur complète en anglais ou en polonais en fonction de vos paramètres régionaux actifs.
-9. **📊Commutateur STATS (STATYSTYKI)** : commutateur à bascule pour faire glisser le panneau de surveillance des statistiques du système depuis le bord gauche de l'écran.
-10. **Commutateur de verrouillage de grille (cadenas)** : commutateur qui, lorsqu'il est activé (surligné en orange vif), désactive les actions de redimensionnement de la grille sur les boutons de grille adjacents, protégeant ainsi la disposition de votre caméra active contre les modifications accidentelles.
-11. **Sélecteurs de taille de grille (de 1 x 1 à 9 x 9)** : une rangée de neuf boutons qui vous permet de définir instantanément la structure des lignes et des colonnes de votre fenêtre d'affichage (d'une seule vue de caméra 1 x 1 jusqu'à 81 flux de caméra simultanés dans une disposition 9 x 9). La taille actuellement active est surlignée en orange vif.
-12. **Plus d'options (menu Hamburger avec trois lignes)** : bouton ouvrant la boîte à outils coulissante `Layout & Grid Tools` pour un réglage avancé de la grille, des ajustements de géométrie et des options de débogage (détaillées ci-dessous).
-13. **Boutons prédéfinis/Affichage** : boutons rendus dynamiquement sur le côté droit de la barre d'outils représentant vos dispositions prédéfinies configurées et visibles (par exemple *📹 NVR*, *View 1*, etc.). Cliquer sur un bouton change immédiatement la grille. La vue active se met en valeur dans une lumière turquoise vive.
+* {ICON:quit} **Fermer la fenêtre** : demande une confirmation et ferme la fenêtre ou l'application active.
+* {ICON:pin} **Pin Bar** : verrouille la barre supérieure dans un état développé ou active la réduction automatique.
+* {ICON:fullscreen} **Plein écran** : bascule la fenêtre active en mode plein écran.
+* {ICON:minimize} **Réduire** : réduit la fenêtre de l'application dans la barre des tâches du système.
+* {ICON:options} **Options** : Ouvre ou ferme la fenêtre des options de configuration (paramètres et enregistreurs).
+* {ICON:new_window} **Nouvelle fenêtre** : ouvre une nouvelle fenêtre auxiliaire indépendante pour les flux de caméra.
+* {ICON:archive} **Archive** : ouvre la fenêtre d'archives des enregistrements de lecture (chronologie et calendrier).
+* {ICON:instructions} **Instructions** : Ouvre ce manuel d'utilisation et la fenêtre d'assistance technique.
+* {ICON:stats} **Statistiques** : bascule le panneau coulissant des statistiques du système (CPU, RAM, GPU, Net).
+* {ICON:lock} **Grid Lock** : désactive les ajustements de division de grille pour protéger votre mise en page active.
+* {ICON:hamburger} **Plus d'options** : ouvre la boîte à outils coulissante pour les tailles de division avancées, les ratios et la fusion de cellules.
 
 ### Personnalisation avancée de la grille et ratios (outils de mise en page et de grille)
 L'ouverture du menu Hamburger (Plus d'options) fait apparaître une boîte à outils de mise en page spécialisée. Pour activer ses commandes :

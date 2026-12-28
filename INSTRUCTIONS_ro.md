@@ -306,19 +306,17 @@ Aspectele vă permit să organizați aranjarea camerelor pe ecran. Din fila **Pr
 
 ### Butoane din bara de sus (Bara de instrumente de sus)
 Bara de instrumente glisantă de sus oferă un set cuprinzător de butoane de navigare și control al aplicației:
-1. **Închide fereastra (buton roșu ✕)**: închide fereastra activă. Pentru a preveni clicurile accidentale, acesta interceptează evenimentul de închidere și vă solicită printr-o casetă de dialog pentru a confirma părăsirea aplicației.
-2. **Butonul de fixare**: controlează comportamentul de ascundere automată a barei de instrumente de sus. Când știftul este îndreptat vertical (starea fixată), bara este blocată pe loc și rămâne permanent vizibilă. Când știftul este rotit cu -45 de grade (stare fără fixare), bara alunecă automat în sus din vedere când mouse-ul părăsește zona sa.
-3. **Ecran complet (pictogramă săgeți verzi)**: comută instantaneu fereastra activă în modul ecran complet și înapoi. În modul ecran complet, săgețile indică spre interior (restrânge), iar în modul fereastră, ele indică spre exterior (se extind).
-4. **Minimizare (pictogramă de minimizare cyan)**: minimizează fereastra aplicației în bara de activități. Restabilirea acesteia readuce fereastra la starea anterioară exactă (de exemplu, maximizată sau ecran complet).
-5. **⚙️ OPȚIUNI (OPCJE)**: Comută fereastra cu opțiuni de configurare. Dacă fereastra este deja deschisă, făcând clic pe acest buton se închide.
-6. **📺 FEREASTRĂ NOUĂ (NOWE OKNO)**: deschide un `Auxiliary Window` nou, independent și complet configurabil, perfect pentru extinderea aspectului camerei dvs. pe mai multe configurații de monitor.
-7. **ARHIVĂ**: Deschide un `PlaybackWindow` (player de înregistrări) gol cu ​​cronologie și calendar activ, permițând selectarea manuală a fluxului și a canalelor camerei din orice NVR configurat prin lista din bara laterală.
-8. **INSTRUKȚIUNI (INSTRUKCJA)**: deschide această fereastră de manual, încărcând documentația completă a utilizatorului în engleză sau poloneză, în funcție de localitatea dvs. activă.
-9. **Comutator 📊 STATS (STATYSTYKI)**: comutați comutator pentru a glisa în afara panoului de monitorizare Statistici sistem din marginea din stânga a ecranului.
-10. **Comutator de blocare a rețelei (lacăt)**: comutator care, atunci când este pornit (evidențiat cu portocaliu strălucitor), dezactivează acțiunile de redimensionare a rețelei pe butoanele rețelei adiacente, protejând aspectul camerei dvs. active de modificări accidentale.
-11. **Selectoare pentru dimensiunea grilei (de la 1x1 la 9x9)**: un rând de nouă butoane care vă permite să definiți instantaneu structura rândurilor și coloanei ferestrei dvs. de vizualizare (de la o singură cameră 1x1 vizualizare până la 81 de fluxuri simultane ale camerei într-un aspect 9x9). Dimensiunea activă în prezent este evidențiată în portocaliu strălucitor.
-12. **Mai multe opțiuni (Meniu Hamburger cu trei linii)**: buton care deschide caseta de instrumente glisantă `Layout & Grid Tools` pentru reglarea avansată a grilei, ajustări ale geometriei și opțiuni de depanare (detaliate mai jos).
-13. **Butoane presetate/Vizualizare**: butoane redate dinamic din partea dreaptă a barei de instrumente reprezentând aspectele dvs. prestabilite configurate și vizibile (de exemplu, *📹 NVR*, *Vizualizare 1* etc.). Făcând clic pe un buton, se schimbă imediat grila. Vederea activă este evidențiată în turcoaz deschis.
+* {ICON:quit} **Închide fereastra**: solicită confirmare și închide fereastra sau aplicația activă.
+* {ICON:pin} **Bară de fixare**: blochează bara de sus într-o stare extinsă sau activează restrângerea automată.
+* {ICON:fullscreen} **Ecran complet**: comută fereastra activă în modul ecran complet.
+* {ICON:minimize} **Minimizează**: Minimizează fereastra aplicației în bara de activități a sistemului.
+* {ICON:options} **Opțiuni**: deschide sau închide fereastra cu opțiuni de configurare (setări și recordere).
+* {ICON:new_window} **Fereastră nouă**: deschide o fereastră auxiliară nouă, independentă pentru fluxurile camerei.
+* {ICON:archive} **Arhivă**: Deschide fereastra de arhivă a înregistrărilor de redare (cronologie și calendar).
+* {ICON:instructions} **Instrucțiuni**: deschide acest manual de utilizare și fereastra de asistență tehnică.
+* {ICON:stats} **Statistici**: Comută panoul glisant cu statistici ale sistemului (CPU, RAM, GPU, Net).
+* {ICON:lock} **Blocarea rețelei**: dezactivează ajustările diviziunii rețelei pentru a vă proteja aspectul activ.
+* {ICON:hamburger} **Mai multe opțiuni**: deschide caseta de instrumente glisantă pentru dimensiuni avansate de diviziune, rapoarte și îmbinarea celulelor.
 
 ### Personalizare și raporturi avansate ale grilei (instrumente de aspect și grilă)
 Deschiderea meniului Hamburger (Mai multe opțiuni) afișează o casetă de instrumente de aspect specializat. Pentru a-i activa comenzile:

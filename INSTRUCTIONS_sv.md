@@ -306,19 +306,17 @@ Layouter låter dig organisera arrangemanget av kameror på skärmen. Från flik
 
 ### Knappar översta fältet (Övre verktygsfältet)
 Det övre skjutbara verktygsfältet tillhandahåller en omfattande uppsättning navigerings- och programkontrollknappar:
-1. **Stäng fönster (röd ✕ knapp)**: Stänger det aktiva fönstret. För att förhindra oavsiktliga klick, fångar den upp stängningshändelsen och uppmanar dig med en dialogruta för att bekräfta att programmet avslutas.
-2. **Fästknapp**: Styr det automatiska döljningsbeteendet för det övre verktygsfältet. När stiftet pekar vertikalt (nålt tillstånd), låses stången på plats och förblir permanent synlig. När stiftet vrids med -45 grader (oplåst läge), glider stången automatiskt uppåt och utom synhåll när musen lämnar sitt område.
-3. **Helskärm (ikon med gröna pilar)**: Växlar omedelbart det aktiva fönstret till helskärmsläge och tillbaka. I helskärmsläge pekar pilarna inåt (komprimera), och i fönsterläge pekar de utåt (expandera).
-4. **Minimera (cyan minimeringsikon)**: Minimerar programfönstret till aktivitetsfältet. Om du återställer det återställs fönstret till dess exakta tidigare läge (t.ex. maximerat eller helskärm).
-5. **⚙️ ALTERNATIV (OPCJE)**: Växlar fönstret för konfigurationsalternativ. Om fönstret redan är öppet stänger du det genom att klicka på den här knappen.
-6. **📺 NYTT FÖNSTER (NOWE OKNO)**: Öppnar en ny, oberoende och fullt konfigurerbar `Auxiliary Window`, perfekt för att utöka dina kameralayouter över flera bildskärmsinställningar.
-7. **ARKIV**: Öppnar en tom `PlaybackWindow` (inspelningsspelare) med aktiv tidslinje och kalender, vilket tillåter manuella strömnings- och kameraval från valfri konfigurerad NVR via sidofältslistan.
-8. **INSTRUKTIONER (INSTRUKCJA)**: Öppnar det här manualfönstret och laddar hela användardokumentationen på engelska eller polska beroende på din aktiva plats.
-9. **📊 STATS (STATYSTYKI)-omkopplare**: Växlingsknapp för att dra ut övervakningspanelen för systemstatistik från den vänstra skärmkanten.
-10. **Grid Lock Switch (Hänglås)**: Växla som, när den är PÅ (markerad i ljust orange), inaktiverar rutnätsändringsåtgärder på de intilliggande rutnätsknapparna, vilket skyddar din aktiva kameralayout från oavsiktliga ändringar.
-11. **Väljare av rutnätsstorlek (från 1x1 till 9x9)**: En rad med nio knappar som låter dig omedelbart definiera rad- och kolumnstrukturen för din visningsport (från en enda kamera 1x1-vy upp till 81 samtidiga kameraflöden i en 9x9-layout). Den för närvarande aktiva storleken markeras i ljust orange.
-12. **Fler alternativ (Hamburgermeny med tre rader)**: Knapp som öppnar den skjutbara verktygslådan `Layout & Grid Tools` för avancerad rutnätsinställning, geometrijusteringar och felsökningsalternativ (detaljerad nedan).
-13. **Förinställda/Visa-knappar**: Dynamiskt återgivna knappar på höger sida av verktygsfältet som representerar dina konfigurerade och synliga förinställda layouter (t.ex. *📹 NVR*, *Visa 1*, etc.). Genom att klicka på en knapp växlar rutnätet omedelbart. Den aktiva vyn framhäver i starkt ljus-turkos.
+* {ICON:quit} **Stäng fönster**: Ber om bekräftelse och stänger det aktiva fönstret eller programmet.
+* {ICON:pin} **Fastfält**: Låser det övre fältet i utökat läge eller aktiverar automatisk komprimering.
+* {ICON:fullscreen} **Helskärm**: Växlar det aktiva fönstret till helskärmsläge.
+* {ICON:minimize} **Minimera**: Minimerar programfönstret till systemets aktivitetsfält.
+* {ICON:options} **Alternativ**: Öppnar eller stänger fönstret för konfigurationsalternativ (inställningar och brännare).
+* {ICON:new_window} **Nytt fönster**: Öppnar ett nytt, oberoende extra fönster för kameraströmmar.
+* {ICON:archive} **Arkiv**: Öppnar arkivfönstret för uppspelningsinspelningar (tidslinje och kalender).
+* {ICON:instructions} **Instruktioner**: Öppnar den här användarhandboken och fönstret för teknisk assistans.
+* {ICON:stats} **Stats**: Växlar den glidande systemstatistikpanelen (CPU, RAM, GPU, Net).
+* {ICON:lock} **Grid-lås**: Inaktiverar rutnätsdelningsjusteringar för att skydda din aktiva layout.
+* {ICON:hamburger} **Fler alternativ**: Öppnar den glidande verktygslådan för avancerade divisionsstorlekar, förhållanden och cellsammanfogning.
 
 ### Avancerad rutnätsanpassning och kvoter (layout och rutnätsverktyg)
 Genom att öppna menyn Hamburger (fler alternativ) visas en specialiserad layoutverktygslåda. För att aktivera dess kontroller:

@@ -1,6 +1,7 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
+import CCTV_Viewer.Themes 1.0
 
 Dialog {
     id: rootDialog
@@ -21,14 +22,14 @@ Dialog {
     property bool isDanger: true
 
     background: Rectangle {
-        color: "#1c242c"
-        border.color: "#2a3540"
+        color: Theme.panel
+        border.color: Theme.line
         border.width: 1
         radius: 8
     }
 
     header: Rectangle {
-        color: "#0f151b"
+        color: Theme.field
         height: 42
         implicitHeight: 42
         radius: 8
@@ -38,21 +39,21 @@ Dialog {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 4
-            color: "#0f151b"
+            color: Theme.field
         }
 
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
         }
 
         Text {
             anchors.fill: parent
             anchors.leftMargin: 16
             text: rootDialog.title
-            color: "#00f5d4"
+            color: Theme.ink
             font.bold: true
             font.pixelSize: 13
             verticalAlignment: Text.AlignVCenter
@@ -72,8 +73,8 @@ Dialog {
 
         Text {
             text: rootDialog.message
-            color: "white"
-            font.pixelSize: 12
+            color: Theme.ink
+            font.pixelSize: 13
             wrapMode: Text.Wrap
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
@@ -82,8 +83,8 @@ Dialog {
 
     footer: Rectangle {
         implicitHeight: 48
-        color: "#0f151b"
-        border.color: "#2a3540"
+        color: Theme.field
+        border.color: Theme.line
         border.width: 1
 
         // Round only bottom corners
@@ -94,7 +95,7 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 4
-            color: "#0f151b"
+            color: Theme.field
         }
 
         RowLayout {
@@ -113,14 +114,14 @@ Dialog {
                 contentItem: Text {
                     text: cancelBtn.text
                     font.bold: true
-                    color: cancelBtn.pressed ? "#8898a6" : "white"
+                    color: cancelBtn.pressed ? Theme.muted : Theme.ink
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: cancelBtn.pressed ? "#2a3540" : (cancelBtn.hovered ? "#3a4550" : "#222c36")
+                    color: cancelBtn.pressed ? Theme.hover : (cancelBtn.hovered ? Theme.hover : Theme.panel)
                     radius: 6
-                    border.color: "#2a3540"
+                    border.color: Theme.line
                 }
                 onClicked: rootDialog.reject()
             }
@@ -134,12 +135,12 @@ Dialog {
                 contentItem: Text {
                     text: confirmBtn.text
                     font.bold: true
-                    color: "white"
+                    color: Theme.accentInk
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: confirmBtn.pressed ? (rootDialog.isDanger ? "#cc2929" : "#00ccb0") : (confirmBtn.hovered ? (rootDialog.isDanger ? "#ff4d4d" : "#00ffd8") : (rootDialog.isDanger ? "#d63333" : "#00f5d4"))
+                    color: confirmBtn.pressed ? (rootDialog.isDanger ? Theme.bad : Theme.accent) : (confirmBtn.hovered ? (rootDialog.isDanger ? Theme.bad : Theme.accent) : (rootDialog.isDanger ? Theme.bad : Theme.accent))
                     radius: 6
                 }
                 onClicked: rootDialog.accept()

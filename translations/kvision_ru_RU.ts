@@ -101,7 +101,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Оставьте пустым по умолчанию (Arkanista/KVision).</translation>
+            <translation>Оставьте пустым по умолчанию (cloudit24/KVision).</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -910,6 +910,34 @@
         <message>
             <source>LNG_00826</source>
             <translation>БЕТА-функция — может работать не так, как ожидалось, или вообще не работать.</translation>
+        </message>
+        <message>
+            <source>LNG_00313</source>
+            <translation>Регистраторы</translation>
+        </message>
+        <message>
+            <source>LNG_S0122</source>
+            <translation>Добавить регистратор</translation>
+        </message>
+        <message>
+            <source>LNG_S0123</source>
+            <translation>Изменить регистратор</translation>
+        </message>
+        <message>
+            <source>LNG_S0124</source>
+            <translation>Порты и удалённый доступ</translation>
+        </message>
+        <message>
+            <source>LNG_S0125</source>
+            <translation>Нужен, только если включено шифрование потока. Это код проверки со страницы Platform Access регистратора.</translation>
+        </message>
+        <message>
+            <source>LNG_S0126</source>
+            <translation>Показать</translation>
+        </message>
+        <message>
+            <source>LNG_S0127</source>
+            <translation>Скрыть</translation>
         </message>
     </context>
     <context>
@@ -1929,6 +1957,46 @@
         <message>
             <source>LNG_00944</source>
             <translation>Декодирование видео по макету</translation>
+        </message>
+        <message>
+            <source>LNG_00021</source>
+            <translation>Скачать</translation>
+        </message>
+        <message>
+            <source>LNG_S0100</source>
+            <translation>Записи</translation>
+        </message>
+        <message>
+            <source>LNG_S0101</source>
+            <translation>Найти камеру</translation>
+        </message>
+        <message>
+            <source>LNG_S0102</source>
+            <translation>Скачать записи с камер этого вида</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Ещё</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Инструменты раскладки</translation>
+        </message>
+        <message>
+            <source>LNG_S0105</source>
+            <translation>Размер сетки</translation>
+        </message>
+        <message>
+            <source>LNG_S0137</source>
+            <translation>Вид %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0138</source>
+            <translation>Новое окно</translation>
+        </message>
+        <message>
+            <source>LNG_S0142</source>
+            <translation>Закрыть KVision</translation>
         </message>
     <message><source>LNG_00954</source><translation>Применить ко всем макетам</translation></message><message><source>LNG_01016</source><translation>Окна и размещение</translation></message><message><source>LNG_01017</source><translation>Открыть вспомогательное окно</translation></message><message><source>LNG_01018</source><translation>Закрыть окно</translation></message><message><source>LNG_01019</source><translation>Закрыть вспомогательное окно #%1?</translation></message><message><source>LNG_01020</source><translation>Определить мониторы</translation></message><message><source>LNG_01021</source><translation>Сбросить положение окон по умолчанию?</translation></message><message><source>LNG_01022</source><translation>Диагностика и журналы</translation></message><message><source>LNG_01023</source><translation>Скачать журнал диагностики</translation></message><message><source>LNG_01024</source><translation>Файла журнала пока нет</translation></message><message><source>LNG_01025</source><translation>Журнал аудита</translation></message><message><source>LNG_01026</source><translation>Все</translation></message><message><source>LNG_01027</source><translation>Логины</translation></message><message><source>LNG_01028</source><translation>Действия</translation></message><message><source>LNG_01029</source><translation>Заблокировано</translation></message><message><source>LNG_01030</source><translation>Система</translation></message><message><source>LNG_01031</source><translation>Поиск...</translation></message><message><source>LNG_01032</source><translation>Обновить</translation></message><message><source>LNG_01033</source><translation>Резервные копии</translation></message><message><source>LNG_01034</source><translation>Управление резервными копиями</translation></message><message><source>LNG_01035</source><translation>Создать резервную копию сейчас</translation></message><message><source>LNG_01036</source><translation>Восстановить</translation></message><message><source>LNG_01037</source><translation>Скачать (без паролей)</translation></message><message><source>LNG_01038</source><translation>Скачать полную версию (с паролями)</translation></message><message><source>LNG_01039</source><translation>Примечание о безопасности. Резервные копии конфигурации содержат сохраненные пароли NVR, камеры и веб-интерфейса.</translation></message><message><source>LNG_01040</source><translation>Загрузки отключены в режиме обычного HTTP. Включите HTTPS для загрузки файлов резервных копий.</translation></message><message><source>LNG_01041</source><translation>Восстановить резервную копию конфигурации</translation></message><message><source>LNG_01042</source><translation>Активные настройки будут автоматически скопированы перед восстановлением этого файла. Все текущие настройки будут заменены.</translation></message><message><source>LNG_01043</source><translation>Перейти к окончательному подтверждению</translation></message><message><source>LNG_01044</source><translation>Вы уверены, что знаете, что делаете? Это перезапишет вашу активную конфигурацию KVision с помощью:</translation></message><message><source>LNG_01045</source><translation>Да, восстановить резервную копию сейчас</translation></message><message><source>LNG_01046</source><translation>Отмена</translation></message><message><source>LNG_01047</source><translation>Предупреждение. Этот файл содержит пароли в виде открытого текста, ключи потока и учетные данные WebUI. Загружайте только на доверенное устройство и удаляйте его по завершении. Продолжать?</translation></message><message><source>LNG_01048</source><translation>Резервные копии пока не найдены.</translation></message><message><source>LNG_01049</source><translation>Скрыть значки</translation></message><message><source>LNG_01050</source><translation>Показать значки</translation></message><message><source>LNG_01051</source><translation>Свернуть все</translation></message><message><source>LNG_01052</source><translation>Развернуть все</translation></message><message><source>LNG_01053</source><translation>Служба резервного копирования</translation></message><message><source>LNG_01054</source><translation>Авто (.bak)</translation></message><message><source>LNG_01055</source><translation>Записи аудита не найдены.</translation></message><message><source>LNG_01056</source><translation>Регистраторы пока не проверены.</translation></message><message><source>LNG_01057</source><translation>Резервная копия создана: %1</translation></message><message><source>LNG_01058</source><translation>Резервная копия восстановлена: %1 (безопасная резервная копия: %2)</translation></message><message><source>LNG_01059</source><translation>Срок хранения: %1 дней</translation></message><message><source>LNG_01060</source><translation>Операция не удалась</translation></message><message><source>LNG_01061</source><translation>Автоматический перезапуск KVision после восстановления</translation></message><message><source>LNG_01062</source><translation>сетевой видеорегистратор</translation></message><message><source>LNG_01063</source><translation>Статистика</translation></message><message><source>LNG_01067</source><translation>Время работы приложения</translation></message><message><source>LNG_01068</source><translation>Время работы системы</translation></message><message><source>LNG_01069</source><translation>Время</translation></message><message><source>LNG_01070</source><translation>Тип</translation></message><message><source>LNG_01071</source><translation>ИП</translation></message><message><source>LNG_01072</source><translation>Пользователь</translation></message><message><source>LNG_01073</source><translation>Действие</translation></message><message><source>LNG_01074</source><translation>Деталь</translation></message></context>
     <context>
@@ -3627,7 +3695,7 @@
         </message>
         <message>
             <source>LNG_00838</source>
-            <translation>Только ЦП (по умолчанию)</translation>
+            <translation>Только ЦП</translation>
         </message>
         <message>
             <source>LNG_00839</source>
@@ -3896,7 +3964,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Оставьте пустым по умолчанию (Arkanista/KVision).</translation>
+            <translation>Оставьте пустым по умолчанию (cloudit24/KVision).</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -3921,6 +3989,42 @@
         <message>
             <source>LNG_00949</source>
             <translation>Исправлены зависания/сбои пользовательского интерфейса рабочего стола при смене языка, конфликт удаленного перезапуска в одном экземпляре, встроенное чтение статистики графического процессора /proc/&lt;pid&gt;/fdinfo, именование макета NVR по умолчанию на веб-панели и в инструментах макета и сетки, перенос версий боковой панели настроек и сохранение размера окна при переходах в полноэкранный режим/максимум.</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Инструменты раскладки</translation>
+        </message>
+        <message>
+            <source>LNG_S0110</source>
+            <translation>Тема</translation>
+        </message>
+        <message>
+            <source>LNG_S0111</source>
+            <translation>Тёмная</translation>
+        </message>
+        <message>
+            <source>LNG_S0112</source>
+            <translation>Светлая</translation>
+        </message>
+        <message>
+            <source>LNG_S0116</source>
+            <translation>Назад к просмотру</translation>
+        </message>
+        <message>
+            <source>LNG_S0128</source>
+            <translation>Авторы</translation>
+        </message>
+        <message>
+            <source>LNG_S0129</source>
+            <translation>KVision (Station): %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0130</source>
+            <translation>На основе KVision, автор: %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0131</source>
+            <translation>Который основан на CCTV Viewer, автор: %1</translation>
         </message>
     <message><source>LNG_00950</source><translation>Автоматическая защита VRAM/RAM перед выделением слотов графического процессора (NVML, Linux sysfs, Windows DXGI и iGPU RAM) — остающиеся камеры остаются в безопасности на ЦП, когда памяти не хватает, не замедляя загрузку сетки.</translation></message><message><source>LNG_00951</source><translation>Переключение раскладки ЦП/ГП в реальном времени без зависаний и автоматическая перебалансировка слотов: плитки без свободного слота или запаса видеопамяти остаются на ЦП без повторного подключения, а изменение лимита слотов ГП немедленно обновляет ожидающие камеры ЦП или освобождает лишние потоки ГП.</translation></message><message><source>LNG_00952</source><translation>Меньшее использование VRAM на поток графического процессора (более плотная аппаратная очередь кадров), автоматический 30-секундный выключатель при сбое выделения и индикатор ограничения VRAM в настройках и на панели веб-удаленного управления.</translation></message><message><source>LNG_00953</source><translation>Автоматически повторно приобретать ингибиторы D-Bus Linux Keep Awake/Prevent Screen Blanking, если заставка рабочего стола или служба управления питанием запускаются поздно при входе в систему или перезагружаются.</translation></message><message><source>LNG_00955</source><translation>Прозрачность фона панели действий видового экрана</translation></message><message><source>LNG_00956</source><translation>Управляет непрозрачностью единой панели действий и громкости в окнах просмотра в реальном времени и архиве (0 % = сплошная, 100 % = прозрачная).</translation></message><message><source>LNG_00957</source><translation>Профиль производительности (слабое оборудование)</translation></message><message><source>LNG_00958</source><translation>Нормальный (Полный)</translation></message><message><source>LNG_00959</source><translation>Эко (гладкий)</translation></message><message><source>LNG_00960</source><translation>Ультра-Эко (ключевые кадры)</translation></message><message><source>LNG_00961</source><translation>Работает независимо от декодирования CPU/GPU и применяется только к плиткам сетки. Открытие камеры в полноэкранном режиме, 1:1 или быстрое воспроизведение автоматически восстанавливает полное качество и частоту кадров. Eco использует настраиваемое ограничение FPS, отключает сглаживание, уменьшает масштаб потоков шириной более 960 пикселей и пропускает B-кадры (в основном экономится нагрузка на графический процессор/композитор; подпотоки CCTV без B-кадров по-прежнему декодируют каждый P-кадр). Ultra-Eco декодирует ключевые кадры только на сетках с более чем 4 камерами (до 80-90% меньше процессора и меньше видеопамяти).</translation></message><message><source>LNG_00962</source><translation>Приостановить декодирование и рендеринг видео, когда окно свернуто.</translation></message><message><source>LNG_00963</source><translation>Применяется независимо для каждого окна (главного или каждого вспомогательного окна). Сохраняет подключение потоков RTSP при приостановке декодирования и рендеринга видео до восстановления окна.</translation></message><message><source>LNG_00964</source><translation>Имя рабочей станции</translation></message><message><source>LNG_00965</source><translation>Отображается в заголовке веб-пульта дистанционного управления. Оставьте пустым, чтобы использовать имя хоста этого компьютера (%1).</translation></message><message><source>LNG_00966</source><translation>Контроль доступа по IP (белый список/черный список)</translation></message><message><source>LNG_00967</source><translation>Соединения, не соответствующие ни одному разрешающему правилу, по умолчанию запрещаются перед подтверждением TLS. Черный список всегда имеет приоритет над разрешающими правилами. Редактируется только из настольного приложения.</translation></message><message><source>LNG_00968</source><translation>Разрешить частные/локальные сети (LAN, RFC 1918, локальный канал, ULA)</translation></message><message><source>LNG_00969</source><translation>Всегда разрешать локальный хост (127.0.0.1/::1)</translation></message><message><source>LNG_00970</source><translation>Разрешенные IP-адреса/CIDR/диапазоны (по одному в строке, # комментарий)</translation></message><message><source>LNG_00971</source><translation>Заблокированные IP-адреса/CIDR/диапазоны (наивысший приоритет)</translation></message><message><source>LNG_00972</source><translation>Применить правила IP</translation></message><message><source>LNG_00973</source><translation>Применены правила IP-доступа.</translation></message><message><source>LNG_00974</source><translation>Неверные записи IP/CIDR: %1</translation></message><message><source>LNG_00975</source><translation>Внимание: белый список содержит общедоступные или подстановочные диапазоны (например, 0.0.0.0/0). Убедитесь, что HTTPS и надежный пароль включены.</translation></message><message><source>LNG_00976</source><translation>Тестовый IP-адрес</translation></message><message><source>LNG_00977</source><translation>Разрешено (%1)</translation></message><message><source>LNG_00978</source><translation>Заблокировано (%1)</translation></message><message><source>LNG_00979</source><translation>Недавно заблокированные соединения</translation></message><message><source>LNG_00980</source><translation>+ Разрешить</translation></message><message><source>LNG_00981</source><translation>Прозрачный</translation></message><message><source>LNG_00989</source><translation>Ограничение FPS по сетке (Эко)</translation></message><message><source>LNG_00990</source><translation>Журнал аудита удаленного доступа</translation></message><message><source>LNG_00991</source><translation>Постоянная история удаленных входов в систему, заблокированных подключений и действий удаленного меню (сохранение: %1 дней). Просмотр только для чтения.</translation></message><message><source>LNG_00996</source><translation>Поиск IP, пользователя, действия...</translation></message><message><source>LNG_00997</source><translation>Обновить</translation></message><message><source>LNG_00998</source><translation>Ни одна запись журнала аудита не соответствует текущему фильтру.</translation></message><message><source>LNG_00999</source><translation>Показаны %1 из %2 записей</translation></message><message><source>LNG_00992</source><translation>Все</translation></message><message><source>LNG_00993</source><translation>Логины</translation></message><message><source>LNG_00994</source><translation>Действия</translation></message><message><source>LNG_00995</source><translation>Заблокировано</translation></message><message><source>LNG_01000</source><translation>Дополнительное аппаратное декодирование видео (GPU) (отключено по умолчанию) с глобальными настройками, настройками для каждого макета и вспомогательными окнами, автоматической защитой VRAM/RAM, плавным переключением CPU/GPU в реальном времени, динамической ребалансировкой слотов и подробными значками декодирования (лучше всего на более слабых процессорах с выделенным графическим процессором).</translation></message><message><source>LNG_01001</source><translation>Встроенная веб-панель удаленного управления по локальной сети HTTPS (отключена по умолчанию) с разделами для каждого окна для основного и вспомогательных мониторов, предварительный просмотр сетки в реальном времени с захватом кадров по требованию, диаграммы статистики в реальном времени, переключение отображения и контекстного меню, экспорт/импорт конфигурации, имя рабочей станции, запоминаемые настройки формы и защищенный настраиваемый канал обновления.</translation></message><message><source>LNG_01002</source><translation>Безопасность удаленного доступа: список разрешенных и заблокированных IP/CIDR по умолчанию — только для настольных компьютеров (LAN и локальный хост разрешены по умолчанию) с живым IP-тестером и списком недавно заблокированных, а также постоянный 30-дневный журнал аудита удаленных входов в систему, заблокированных попыток и действий, доступных для просмотра только для чтения в настройках (сохранение можно редактировать только в KVision.conf).</translation></message><message><source>LNG_01003</source><translation>Профили производительности для более слабого оборудования (Нормальный, Эко с настраиваемым ограничением сетки 5/8/10/12/15 кадров в секунду, интеллектуальное уменьшение масштаба выше 960 пикселей и отключенное сглаживание, а также ключевые кадры Ультра-Эко - только для сеток более 4 камер) плюс настоящая пауза декодирования и рендеринга видео для каждого окна при сворачивании (Windows, X11 и Wayland).</translation></message><message><source>LNG_01004</source><translation>Унифицированные сегментированные панели действий в окнах просмотра в реальном времени, воспроизведение архива и список рекордеров с настраиваемой прозрачностью, обновленный редактор групп макетов с предварительным просмотром верхней панели в реальном времени и возможностью перетаскивания, специальные вкладки «Декодирование и качество» и «Удаленное управление», глобальный переключатель автоматического/основного/дополнительного потока и двухстрочные диаграммы ЦП/ГП/ВОЗУ, включая встроенные графические процессоры.</translation></message><message><source>LNG_01005</source><translation>Автоматическое восстановление служб Linux Keep Awake / Prevent Screen Blanking при позднем запуске или перезапуске, а также исправления зависаний/сбоев при переключении языка, сохранение правил IP-доступа, возобновление воспроизведения после разворачивания, конфликты удаленного перезапуска, именование макета NVR по умолчанию, перенос версий и сохранение размера окна.</translation></message><message><source>LNG_01010</source><translation>Добавлено управление через SSH/консоль для панели удаленного веб-управления (удаленный статус kvision, настройка, включение, отключение, настройка) с живой синхронизацией с настройками и автономным резервным вариантом KVision.conf.</translation></message><message><source>LNG_01011</source><translation>Добавлены команды версии kvision и статуса kvision (с --running и --json) для проверки текущей версии KVision, PID, времени безотказной работы и URL-адресов веб-интерфейса без отображения на рабочем столе.</translation></message><message><source>LNG_01012</source><translation>Hikvision libPlayCtrl.so загружается в Linux с отложенной загрузкой, поэтому вывод CLI без управления и каналы JSON остаются чистыми без шума XOpenDisplay от libSuperRender.so (при запуске графического интерфейса все еще предварительно разогревается PlayM4 в фоновом режиме).</translation></message><message><source>LNG_01006</source><translation>Запоминайте положения окон, мониторы и открытые окна после перезапуска.</translation></message><message><source>LNG_01007</source><translation>Восстанавливает основные и вспомогательные окна на своих мониторах (полноэкранные, развернутые или оконные). Примечание. В Linux Wayland целевой монитор и размер окна восстанавливаются, тогда как точные координаты субмонитора неполноэкранных окон зависят от композитора.</translation></message><message><source>LNG_01008</source><translation>Сбросить положение окон по умолчанию</translation></message><message><source>LNG_01009</source><translation>Положения окон сброшены на значения по умолчанию</translation></message><message><source>LNG_01013</source><translation>Запоминать загруженное представление во вспомогательных окнах после перезапуска</translation></message><message><source>LNG_01014</source><translation>Автоматически восстанавливает последнюю выбранную раскладку камеры в каждом вспомогательном окне при повторном открытии или после перезапуска.</translation></message><message><source>LNG_01015</source><translation>Кросс-платформенное размещение окон с несколькими мониторами и вспомогательное восстановление: запоминает мониторы главного и вспомогательного окна, размеры, состояния (полноэкранный, развернутый или оконный — включая поддержку нескольких мониторов Linux Wayland), открытые вспомогательные окна и загруженные виды во вспомогательных окнах после перезапуска, а также переключатели настроек и кнопку «Сбросить положения окна до значений по умолчанию».</translation></message><message><source>LNG_01064</source><translation>Добавлен менеджер резервного копирования WebUI (обнаружение файлов службы резервного копирования systemd и .bak) с локальным созданием/восстановлением, автоматическим безопасным резервным копированием перед восстановлением, двойным подтверждением и очисткой только по HTTPS (без паролей) или полной загрузкой.</translation></message><message><source>LNG_01065</source><translation>Добавлен монитор состояния сетевого видеорегистратора WebUI с отключением предупреждений, динамическим переключением и загрузкой журнала диагностики, а также средство просмотра журнала аудита, доступное только для чтения.</translation></message><message><source>LNG_01066</source><translation>Добавлено открытие/закрытие вспомогательного окна WebUI, наложение идентификации монитора, настройки размещения окон, управление размером шрифта значка области просмотра, скрытие значка предварительного просмотра сетки, свертываемые разделы и согласованная защита экспорта/импорта только для HTTPS.</translation></message><message><source>LNG_01075</source><translation>Исправлены тихие сбои Unix SIGPIPE при открытии вспомогательных окон из веб-интерфейса, усиленный наблюдатель конфигурации, запуск/отключение вспомогательного процесса и обработка мьютекса журнала диагностики.</translation></message><message><source>LNG_01076</source><translation>Улучшено кросс-платформенное обнаружение основного монитора (Windows, X11, macOS, KDE Plasma и GNOME Wayland), а при сбросе положения окна все открытые окна перемещаются обратно на основной экран.</translation></message><message><source>LNG_01077</source><translation>Исправлено восстановление/импорт резервной копии веб-интерфейса, сохранение NVR, импорт конфигурации только через HTTPS, генерация TLS PowerShell 5.1 в Windows, крайние случаи редактирования паролей и анализ IP ACL.</translation></message><message><source>LNG_01078</source><translation>Расширена и локализована таблица журнала аудита WebUI без переноса столбцов времени/IP, исправлены пороговые значения Eco/Auto-GPU и синхронизация возобновления QmlAVDecoder, а также исправлена ​​метка групп макетов «Свернуто по умолчанию».</translation></message><message><source>LNG_01079</source><translation>О</translation></message><message><source>LNG_01080</source><translation>Кроссплатформенный сетевой видеорегистратор и IP-камера. Система управления видео.</translation></message><message><source>LNG_01081</source><translation>Автор и авторы</translation></message><message><source>LNG_01082</source><translation>Автор KVision: Arkanista</translation></message><message><source>LNG_01083</source><translation>Все в KVision, за исключением оригинальной программы CCTV Viewer, было создано Arkanista с использованием искусственного интеллекта.</translation></message><message><source>LNG_01084</source><translation>По материалам CCTV Viewer — автор оригинала: Максимов Евгений С.</translation></message><message><source>LNG_01085</source><translation>Проект и поддержка</translation></message><message><source>LNG_01086</source><translation>Если вы найдете KVision полезным, вы можете посетить репозиторий GitHub или поддержать текущую разработку через Buy Me a Coffee.</translation></message><message><source>LNG_01087</source><translation>Репозиторий GitHub</translation></message><message><source>LNG_01088</source><translation>Купи мне кофе</translation></message><message><source>LNG_01089</source><translation>Полезные скрипты репозитория</translation></message><message><source>LNG_01090</source><translation>Вспомогательные инструменты и скрипты доступны в репозитории KVision GitHub (tools/):</translation></message><message><source>LNG_01091</source><translation>Самостоятельная установка SSH-контроллера Linux (запуск, остановка, перезапуск, состояние, обновление) для управления KVision в сеансе Wayland/X11 выбранного пользователя.</translation></message><message><source>LNG_01092</source><translation>Локальный имитируемый сетевой видеорегистратор Hikvision (HTTP ISAPI + RTSP) для автономной потоковой передачи, архивирования и диагностики портов.</translation></message><message><source>LNG_01093</source><translation>Сценарий автоматической сборки и установки для дистрибутивов Linux на базе Ubuntu и Debian.</translation></message><message><source>LNG_01094</source><translation>Сценарии автоматической сборки пакетов для Arch (.pkg.tar.zst), Debian/Ubuntu (.deb), Fedora/EL9 (.rpm), AppImage и Flatpak.</translation></message><message><source>LNG_01095</source><translation>Копировать</translation></message><message><source>LNG_01096</source><translation>Скопировано</translation></message></context>
     <context>
@@ -4587,6 +4691,162 @@
         <message>
             <source>LNG_00505</source>
             <translation>Диск заполнен (перезапись отключена)</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuDriverInstaller</name>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0032</source>
+            <translation>Install graphics driver</translation>
+        </message>
+        <message>
+            <source>LNG_S0033</source>
+            <translation>Installing driver…</translation>
+        </message>
+        <message>
+            <source>LNG_S0034</source>
+            <translation>Driver setup finished. Restart the computer to use it.</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderCard</name>
+        <message>
+            <source>LNG_00081</source>
+            <translation>Показать список камер NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00082</source>
+            <translation>Открыть страницу входа в NVR в браузере</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Миниатюры: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Восстановить макет NVR</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Ещё</translation>
+        </message>
+        <message>
+            <source>LNG_S0113</source>
+            <translation>Подключено</translation>
+        </message>
+        <message>
+            <source>LNG_S0114</source>
+            <translation>Нет подключения</translation>
+        </message>
+        <message>
+            <source>LNG_S0115</source>
+            <translation>Требует внимания</translation>
+        </message>
+        <message>
+            <source>LNG_S0117</source>
+            <translation>Расшифровано вашим ключом потока</translation>
+        </message>
+        <message>
+            <source>LNG_S0118</source>
+            <translation>Камеры: %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0119</source>
+            <translation>Открыть камеры</translation>
+        </message>
+        <message>
+            <source>LNG_S0120</source>
+            <translation>Изменить</translation>
+        </message>
+        <message>
+            <source>LNG_S0121</source>
+            <translation>Показать все (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_S0134</source>
+            <translation>Выше</translation>
+        </message>
+        <message>
+            <source>LNG_S0135</source>
+            <translation>Ниже</translation>
+        </message>
+        <message>
+            <source>LNG_S0136</source>
+            <translation>Удалить регистратор</translation>
+        </message>
+        <message>
+            <source>LNG_S0140</source>
+            <translation>Включить управление камерами (PTZ)</translation>
+        </message>
+        <message>
+            <source>LNG_S0141</source>
+            <translation>Выключить управление камерами (PTZ)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RemotePortStatus</name>
+        <message>
+            <source>LNG_S0061</source>
+            <translation>If this computer has a firewall, open the port in it yourself.</translation>
+        </message>
+        <message>
+            <source>LNG_S0062</source>
+            <translation>Changing the firewall. Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0063</source>
+            <translation>Firewall updated.</translation>
+        </message>
+        <message>
+            <source>LNG_S0064</source>
+            <translation>The firewall was not changed. Run this command in a terminal:</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdateButton</name>
+        <message>
+            <source>LNG_S0001</source>
+            <translation>Check for updates</translation>
+        </message>
+        <message>
+            <source>LNG_S0002</source>
+            <translation>Install update</translation>
+        </message>
+        <message>
+            <source>LNG_S0003</source>
+            <translation>Downloading…</translation>
+        </message>
+        <message>
+            <source>LNG_S0004</source>
+            <translation>Installing…</translation>
+        </message>
+        <message>
+            <source>LNG_S0005</source>
+            <translation>Restart KVision</translation>
+        </message>
+        <message>
+            <source>LNG_S0006</source>
+            <translation>Checking…</translation>
+        </message>
+        <message>
+            <source>LNG_S0007</source>
+            <translation>Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0009</source>
+            <translation>You have the newest version.</translation>
+        </message>
+        <message>
+            <source>LNG_S0010</source>
+            <translation>Could not check for updates.</translation>
         </message>
     </context>
 </TS>

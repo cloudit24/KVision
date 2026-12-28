@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cloudit24/KVision/releases/tag/v3.3.3-station.1"><img src="https://img.shields.io/badge/release-3.3.3--station.1-00c8b4.svg" alt="Release 3.2.0-station.2"></a>
+  <a href="https://github.com/cloudit24/KVision/releases/tag/v3.3.3-station.1"><img src="https://img.shields.io/badge/release-3.3.3--station.1-00c8b4.svg" alt="Release 3.3.3-station.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64-555.svg" alt="Platform: Linux x86_64">
 </p>
@@ -33,13 +33,14 @@
 
 KVision (Station) is a maintained edition of [KVision VMS](https://github.com/Arkanista/KVision) by Arkanista. It began with one gap: when **Stream Encryption** is on, a Hikvision recorder sends scrambled video to ordinary RTSP players. This edition accepts the recorder's stream key and shows the picture. It also turns a Linux PC into a dedicated camera screen with one command.
 
-It includes everything in KVision 3.2.0 and installs over an existing KVision, keeping its settings. KVision 3.3 and later are not merged yet.
+It includes everything in KVision 3.3.3 and installs over an existing KVision, keeping its settings.
 
 ## What this edition adds
 
 | | |
 |---|---|
-| **Encrypted recorders** | Decrypts live view, playback, clip downloads and thumbnails with the recorder's stream key. The key support is now shared with KVision 3.2.0; this edition maintains and packages it. |
+| **Encrypted recorders** | Decrypts live view, playback, clip downloads and thumbnails with the recorder's stream key. The key support is now shared with KVision; this edition maintains and packages it. |
+| **Dark and light theme** | A redesigned live view bar, settings window and Recorders page, with a theme switch in the settings. |
 | **One-command install** | Finds the right package for the system. Works on Debian, Ubuntu, their derivatives and NoCapOS. |
 | **Camera station setup** | Optional: graphics driver, automatic login and KVision full screen at login. |
 | **NoCapOS support** | Runs on NoCapOS, both installed from its ISO and on top of Debian or Ubuntu. |
@@ -154,17 +155,19 @@ Releases are currently marked as pre-releases.
 <summary><b>More screenshots</b></summary>
 <br>
 
-| Synchronized playback | Recorder cameras |
+| Light theme: live view | Light theme: recorders |
 |:---:|:---:|
+| <a href="images/screenshot_main_grid_light.png"><img src="images/screenshot_main_grid_light.png" width="400" alt="Live view in the light theme"></a> | <a href="images/screenshot_recorders_light.png"><img src="images/screenshot_recorders_light.png" width="400" alt="Recorders page in the light theme"></a> |
+| **Synchronized playback** | **Recorder cameras** |
 | <a href="images/screenshot_archive_playback.png"><img src="images/screenshot_archive_playback.png" width="400" alt="Synchronized archive playback and timeline"></a> | <a href="images/screenshot_nvr_cameras.png"><img src="images/screenshot_nvr_cameras.png" width="400" alt="Recorder camera list with thumbnails"></a> |
 | **Recorder settings** | **Layout groups** |
-| <a href="images/screenshot_nvr_settings.png"><img src="images/screenshot_nvr_settings.png" width="400" alt="Hikvision recorder settings"></a> | <a href="images/screenshot_layout_groups.png"><img src="images/screenshot_layout_groups.png" width="400" alt="Layout groups and top bar order"></a> |
+| <a href="images/screenshot_nvr_settings.png"><img src="images/screenshot_nvr_settings.png" width="400" alt="Editing a recorder, with the stream key field"></a> | <a href="images/screenshot_layout_groups.png"><img src="images/screenshot_layout_groups.png" width="400" alt="Layout groups and top bar order"></a> |
 | **Presets** | **Downloading recordings** |
 | <a href="images/screenshot_presets.png"><img src="images/screenshot_presets.png" width="400" alt="Layout presets"></a> | <a href="images/screenshot_download_recordings.png"><img src="images/screenshot_download_recordings.png" width="400" alt="Downloading recordings as MP4"></a> |
 | **Application settings** | **Interface settings** |
 | <a href="images/screenshot_app_settings.png"><img src="images/screenshot_app_settings.png" width="400" alt="Application settings"></a> | <a href="images/screenshot_ui_settings.png"><img src="images/screenshot_ui_settings.png" width="400" alt="User interface settings"></a> |
 
-Screenshots are from the original KVision project.
+Screenshots show the built-in demo mode (`kvision --demo`) of this edition.
 
 </details>
 

@@ -1,33 +1,68 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
+import CCTV_Viewer.Themes 1.0
 
-// Action button for the settings window. "selected" marks the active choice in a row of options.
+// Standard button. "accent" is the one main action of a screen, "selected" the active choice in a row.
 Button {
     id: root
 
     property bool selected: false
     property bool accent: false
+    property bool quiet: false
+    property bool danger: false
+    property string iconName: ""
+    property string toolTip: ""
 
-    implicitHeight: 32
-    leftPadding: 14
-    rightPadding: 14
+    readonly property color inkColor: accent ? Theme.accentInk : (danger ? Theme.bad : Theme.ink)
 
-    contentItem: Text {
-        text: root.text
-        color: !root.enabled ? "#8898a6" : (root.accent ? "#0f151b" : (root.selected ? "#00f5d4" : "white"))
-        font.pixelSize: 12
-        font.bold: true
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
+    readonly property int iconSpace: iconName !== "" ? 28 : 0
+
+    implicitHeight: Theme.controlHeight
+    implicitWidth: text === "" ? implicitHeight : iconSpace + label.implicitWidth + leftPadding + rightPadding
+    padding: 0
+    leftPadding: text === "" ? 0 : 12
+    rightPadding: leftPadding
+    opacity: enabled ? 1.0 : 0.55
+    hoverEnabled: true
+
+    contentItem: Item {
+        Row {
+            anchors.centerIn: parent
+            spacing: 8
+
+            Icon {
+                visible: root.iconName !== ""
+                name: root.iconName
+                color: root.inkColor
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Text {
+                id: label
+                visible: root.text !== ""
+                text: root.text
+                color: root.inkColor
+                font.pixelSize: Theme.textSize
+                font.weight: root.accent ? Font.DemiBold : Font.Normal
+                elide: Text.ElideRight
+                width: Math.min(implicitWidth, Math.max(0, root.width - root.leftPadding * 2 - root.iconSpace))
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
     }
 
     background: Rectangle {
-        color: !root.enabled ? "#141a21"
-             : root.accent ? (root.hovered ? "#55efc4" : "#2ecc71")
-             : (root.pressed ? "#121214" : (root.hovered ? "#3a4550" : "#1c242c"))
-        radius: 6
-        border.color: root.selected || root.visualFocus || (root.hovered && root.enabled) ? "#00f5d4" : "#2a3540"
-        border.width: root.selected ? 2 : 1
+        radius: Theme.radius
+        color: root.accent ? (root.hovered || root.down ? Theme.accentHover : Theme.accent)
+             : root.down ? Theme.line
+             : root.selected ? Theme.select
+             : root.hovered ? Theme.hover : "transparent"
+        border.width: root.visualFocus ? 2 : (root.accent || (root.quiet && !root.selected) ? 0 : 1)
+        border.color: root.visualFocus || root.selected ? Theme.accent : Theme.edge
     }
+
+    ToolTip.delay: Compact.toolTipDelay
+    ToolTip.timeout: Compact.toolTipTimeout
+    ToolTip.visible: toolTip !== "" && hovered
+    ToolTip.text: toolTip
 }

@@ -306,19 +306,17 @@ Düzenler, ekrandaki kameraların düzenini düzenlemenize olanak tanır. **Ön 
 
 ### Üst Çubuk Düğmeleri (Üst Araç Çubuğu)
 Üstteki kayan araç çubuğu kapsamlı bir gezinme ve uygulama kontrol düğmeleri seti sağlar:
-1. **Pencereyi Kapat (Kırmızı ✕ Düğmesi)**: Etkin pencereyi kapatır. Yanlışlıkla yapılan tıklamaları önlemek için kapanış olayını durdurur ve uygulamadan çıkmayı onaylamanız için bir iletişim kutusu görüntüler.
-2. **Sabitleme Düğmesi**: Üst araç çubuğunun otomatik gizleme davranışını kontrol eder. Pim dikey olarak işaretlendiğinde (sabitlenmiş durum), çubuk yerine kilitlenir ve kalıcı olarak görünür kalır. Pim -45 derece döndürüldüğünde (sabitlenmemiş durum), fare alanı terk ettiğinde çubuk otomatik olarak yukarı doğru kayar ve görüş alanının dışına çıkar.
-3. **Tam Ekran (Yeşil Ok Simgesi)**: Etkin pencereyi anında tam ekran moduna geçirir ve geri döndürür. Tam ekran modunda oklar içe doğru işaret eder (daralır), pencereli modda ise dışarı doğru işaret eder (genişler).
-4. **Küçült (Cyan Minimizasyon Simgesi)**: Uygulama penceresini görev çubuğuna küçültür. Geri yüklemek, pencereyi tam olarak önceki durumuna döndürür (ör. büyütülmüş veya tam ekran).
-5. **⚙️ SEÇENEKLER (OPCJE)**: Yapılandırma seçenekleri penceresini açar/kapatır. Pencere zaten açıksa bu düğmeye basıldığında pencere kapanır.
-6. **📺 YENİ PENCERE (ŞİMDİ OKNO)**: Kamera düzenlerinizi birden fazla monitör kurulumuna genişletmek için mükemmel olan yeni, bağımsız ve tamamen yapılandırılabilir bir `Auxiliary Window` açar.
-7. **ARŞİV**: Etkin zaman çizelgesi ve takvime sahip boş bir `PlaybackWindow` (kayıt oynatıcısı) açar ve kenar çubuğu listesi aracılığıyla herhangi bir yapılandırılmış NVR'den manuel akış ve kamera kanalı seçimlerine olanak tanır.
-8. **TALİMATLAR (INSTRUKCJA)**: Etkin yerel ayarınıza bağlı olarak tüm kullanıcı dokümantasyonunu İngilizce veya Lehçe olarak yükleyen bu kılavuz penceresini açar.
-9. **📊 STATS (STATYSTYKI) Anahtarı**: Sistem İstatistikleri izleme panelini ekranın sol kenarından dışarı kaydırmak için geçiş anahtarı.
-10. **Izgara Kilit Anahtarı (Asma Kilit)**: AÇIK konuma getirildiğinde (parlak turuncu renkle vurgulanır), bitişik ızgara düğmelerinde ızgarayı yeniden boyutlandırma işlemlerini devre dışı bırakarak aktif kamera düzeninizi kazara yapılan değişikliklerden korur.
-11. **Izgara Boyutu Seçicileri (1x1'den 9x9'a kadar)**: Görüntü alanınızın satır ve sütun yapısını anında tanımlamanıza olanak tanıyan dokuz düğmeden oluşan bir satır (tek bir kamera 1x1 görünümünden 9x9 düzeninde 81 eşzamanlı kamera beslemesine kadar). Şu anda aktif olan boyut parlak turuncu renkte vurgulanır.
-12. **Daha Fazla Seçenek (Üç satırlı Hamburger Menüsü)**: Gelişmiş ızgara ayarı, geometri ayarları ve hata ayıklama seçenekleri için kayan `Layout & Grid Tools` araç kutusunu açan düğme (aşağıda ayrıntılı olarak açıklanmıştır).
-13. **Ön Ayar/Görüntüleme Düğmeleri**: Araç çubuğunun sağ tarafında, yapılandırılmış ve görünür ön ayar düzenlerinizi temsil eden dinamik olarak oluşturulmuş düğmeler (ör. *📹 NVR*, *Görüntüleme 1*, vb.). Bir düğmeye tıklamak hemen ızgarayı değiştirir. Aktif görünüm parlak ışık-turkuaz renkte vurgulanır.
+* {ICON:quit} **Pencereyi Kapat**: Onay ister ve etkin pencereyi veya uygulamayı kapatır.
+* {ICON:pin} **Sabitleme Çubuğu**: Üst çubuğu genişletilmiş durumda kilitler veya otomatik daraltmayı etkinleştirir.
+* {ICON:fullscreen} **Tam Ekran**: Etkin pencereyi tam ekran moduna geçirir.
+* {ICON:minimize} **Küçült**: Uygulama penceresini sistem görev çubuğuna küçültür.
+* {ICON:options} **Seçenekler**: Yapılandırma seçenekleri penceresini (ayarlar ve kaydediciler) açar veya kapatır.
+* {ICON:new_window} **Yeni Pencere**: Kamera akışları için yeni, bağımsız bir yardımcı pencere açar.
+* {ICON:archive} **Arşiv**: Oynatma kayıtları arşiv penceresini (zaman çizelgesi ve takvim) açar.
+* {ICON:instructions} **Talimatlar**: Bu kullanım kılavuzunu ve teknik yardım penceresini açar.
+* {ICON:stats} **İstatistikler**: Kayan sistem istatistik panelini (CPU, RAM, GPU, Net) değiştirir.
+* {ICON:lock} **Izgara Kilidi**: Etkin düzeninizi korumak için ızgara bölümü ayarlarını devre dışı bırakır.
+* {ICON:hamburger} **Diğer Seçenekler**: Gelişmiş bölme boyutları, oranları ve hücre birleştirme için kayan araç kutusunu açar.
 
 ### Gelişmiş Izgara Özelleştirmesi ve Oranları (Yerleşim ve Izgara Araçları)
 Hamburger (Daha Fazla Seçenek) menüsünü açmak, özel bir düzen araç kutusunu getirir. Kontrollerini etkinleştirmek için:

@@ -8,13 +8,13 @@ import CCTV_Viewer.Utils 1.0
 import CCTV_Viewer.Models 1.0
 import CCTV_Viewer.Themes 1.0
 
-Window {
+ThemedWindow {
     id: auxWindow
 
     title: qsTr("LNG_00018") + AppInfo.nameSuffix + " " + Qt.application.version
     width: 800
     height: 600
-    color: "#0f151b"
+    color: Theme.field
 
     property bool closeAccepted: false
 
@@ -125,7 +125,7 @@ Window {
         // Placeholder when no view is selected
         Rectangle {
             anchors.fill: parent
-            color: "#0f151b"
+            color: Theme.field
             visible: auxWindow.layoutIndex === -1
 
             // Seledynowa ramka wewnątrz pustego pola (matching the archive viewport placeholder style)
@@ -133,7 +133,7 @@ Window {
                 anchors.fill: parent
                 anchors.margins: 16
                 color: "transparent"
-                border.color: "#00f5d4"
+                border.color: Theme.accent
                 border.width: 1.5
                 radius: 8
             }
@@ -148,12 +148,12 @@ Window {
                     Layout.alignment: Qt.AlignHCenter
                     sourceSize: Qt.size(64, 64)
                     fillMode: Image.PreserveAspectFit
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>"
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>"
                 }
 
                 Text {
                     text: qsTr("LNG_00017")
-                    color: "#00f5d4"
+                    color: Theme.ink
                     font.bold: true
                     font.pixelSize: 18
                     Layout.alignment: Qt.AlignHCenter
@@ -161,8 +161,8 @@ Window {
 
                 Text {
                     text: qsTr("LNG_00016")
-                    color: "#8898a6"
-                    font.pixelSize: 12
+                    color: Theme.muted
+                    font.pixelSize: 13
                     Layout.alignment: Qt.AlignHCenter
                 }
             }
@@ -276,8 +276,8 @@ Window {
         anchors.left: parent.left
         anchors.right: parent.right
         color: rootWindow
-               ? Qt.rgba(0x12 / 255.0, 0x12 / 255.0, 0x14 / 255.0, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
-               : "#cc121214"
+               ? Qt.rgba(Theme.side.r, Theme.side.g, Theme.side.b, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
+               : Theme.side
         z: 9999
 
         // Slide animation based on hover states of the top edge or the bar itself
@@ -295,7 +295,7 @@ Window {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
             z: 10
         }
 
@@ -321,13 +321,13 @@ Window {
                         text: "✕"
                         font.bold: true
                         font.pixelSize: 14
-                        color: "white"
+                        color: Theme.ink
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     background: Rectangle {
-                        color: quitButton.pressed ? "#cc2929" : (quitButton.hovered ? "#ff4d4d" : "#d63333")
+                        color: quitButton.pressed ? Theme.bad : (quitButton.hovered ? Theme.bad : Theme.bad)
                         radius: 15
                     }
 
@@ -350,15 +350,15 @@ Window {
                         sourceSize.height: 16
                         fillMode: Image.PreserveAspectFit
                         source: {
-                            var colorStr = optionsButton.hovered ? "%23ff9e00" : "%23ff7a00";
+                            var colorStr = optionsButton.hovered ? Theme.svg(Theme.warn) : Theme.svg(Theme.accent);
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>";
                         }
                     }
 
                     background: Rectangle {
-                        color: optionsButton.pressed ? "#cc121214" : (optionsButton.hovered ? "#3a4550" : "#1c242c")
+                        color: optionsButton.pressed ? Theme.line : (optionsButton.hovered ? Theme.hover : Theme.panel)
                         radius: 15
-                        border.color: optionsButton.hovered ? "#ff9e00" : "#2a3540"
+                        border.color: optionsButton.hovered ? Theme.warn : Theme.line
                         border.width: 1
                     }
 
@@ -392,15 +392,15 @@ Window {
                         sourceSize.height: 16
                         fillMode: Image.PreserveAspectFit
                         source: {
-                            var colorStr = newWindowButton.hovered ? "%23c084fc" : "%23a855f7";
+                            var colorStr = newWindowButton.hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.accent);
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='14' height='12' rx='2' ry='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path><path d='M22 8v10a2 2 0 0 1-2 2H10'></path></svg>";
                         }
                     }
 
                     background: Rectangle {
-                        color: newWindowButton.pressed ? "#cc121214" : (newWindowButton.hovered ? "#3a4550" : "#1c242c")
+                        color: newWindowButton.pressed ? Theme.line : (newWindowButton.hovered ? Theme.hover : Theme.panel)
                         radius: 15
-                        border.color: newWindowButton.hovered ? "#c084fc" : "#2a3540"
+                        border.color: newWindowButton.hovered ? Theme.accent : Theme.line
                         border.width: 1
                     }
 
@@ -428,15 +428,15 @@ Window {
                         sourceSize.height: 16
                         fillMode: Image.PreserveAspectFit
                         source: {
-                            var colorStr = instructionsButton.hovered ? "%23facc15" : "%23eab308";
+                            var colorStr = instructionsButton.hovered ? Theme.svg(Theme.warn) : Theme.svg(Theme.warn);
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'></path><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'></path></svg>";
                         }
                     }
 
                     background: Rectangle {
-                        color: instructionsButton.pressed ? "#cc121214" : (instructionsButton.hovered ? "#3a4550" : "#1c242c")
+                        color: instructionsButton.pressed ? Theme.line : (instructionsButton.hovered ? Theme.hover : Theme.panel)
                         radius: 15
-                        border.color: instructionsButton.hovered ? "#facc15" : "#2a3540"
+                        border.color: instructionsButton.hovered ? Theme.warn : Theme.line
                         border.width: 1
                     }
 
@@ -453,15 +453,15 @@ Window {
                 Rectangle {
                     width: 1
                     height: 20
-                    color: "#2a3540"
+                    color: Theme.hover
                     Layout.alignment: Qt.AlignVCenter
                 }
 
                 Text {
                     text: qsTr("LNG_00012")
-                    color: "#8898a6"
+                    color: Theme.muted
                     font.bold: true
-                    font.pixelSize: 11
+                    font.pixelSize: 13
                     Layout.alignment: Qt.AlignVCenter
                 }
 
@@ -480,7 +480,7 @@ Window {
                             width: 14
                             height: 14
                             source: {
-                                var colorStr = fullScreenBtn.isActive ? "white" : (fullScreenBtn.hovered ? "white" : "%238898a6");
+                                var colorStr = fullScreenBtn.isActive ? Theme.svg(Theme.ink) : (fullScreenBtn.hovered ? Theme.svg(Theme.ink) : Theme.svg(Theme.muted));
                                 if (fullScreenBtn.isActive) {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 10h6V4m10 6h-6V4M4 14h6v6m10-6h-6v6'></path></svg>";
                                 } else {
@@ -490,9 +490,9 @@ Window {
                         }
 
                         background: Rectangle {
-                            color: fullScreenBtn.isActive ? "#ff7a00" : (fullScreenBtn.pressed ? "#cc121214" : (fullScreenBtn.hovered ? "#3a4550" : "#1c242c"))
+                            color: fullScreenBtn.isActive ? Theme.accent : (fullScreenBtn.pressed ? Theme.line : (fullScreenBtn.hovered ? Theme.hover : Theme.panel))
                             radius: 4
-                            border.color: fullScreenBtn.isActive ? "#ff9e00" : (fullScreenBtn.hovered ? "#8898a6" : "#2a3540")
+                            border.color: fullScreenBtn.isActive ? Theme.warn : (fullScreenBtn.hovered ? Theme.edge : Theme.line)
                             border.width: 1
                         }
 
@@ -531,7 +531,7 @@ Window {
                                 sourceSize.height: 16
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var colorStr = lockGridSwitch.expanded ? "white" : (lockGridSwitch.hovered ? "white" : "%238898a6");
+                                    var colorStr = lockGridSwitch.expanded ? Theme.svg(Theme.ink) : (lockGridSwitch.hovered ? Theme.svg(Theme.ink) : Theme.svg(Theme.muted));
                                     if (lockGridSwitch.expanded) {
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'></polyline></svg>";
                                     }
@@ -540,9 +540,9 @@ Window {
                             }
 
                             background: Rectangle {
-                                color: lockGridSwitch.expanded ? "#ff7a00" : (lockGridSwitch.pressed ? "#cc121214" : (lockGridSwitch.hovered ? "#3a4550" : "#1c242c"))
+                                color: lockGridSwitch.expanded ? Theme.accent : (lockGridSwitch.pressed ? Theme.line : (lockGridSwitch.hovered ? Theme.hover : Theme.panel))
                                 radius: 15
-                                border.color: lockGridSwitch.expanded ? "#ff9e00" : (lockGridSwitch.hovered ? "#8898a6" : "#2a3540")
+                                border.color: lockGridSwitch.expanded ? Theme.warn : (lockGridSwitch.hovered ? Theme.edge : Theme.line)
                                 border.width: 1
                             }
 
@@ -574,15 +574,15 @@ Window {
                                 sourceSize.height: 16
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var colorStr = moreOptionsButton.hovered ? "white" : "%238898a6";
+                                    var colorStr = moreOptionsButton.hovered ? Theme.svg(Theme.ink) : Theme.svg(Theme.muted);
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>";
                                 }
                             }
 
                             background: Rectangle {
-                                color: moreOptionsButton.pressed ? "#cc121214" : (moreOptionsButton.hovered ? "#3a4550" : "#1c242c")
+                                color: moreOptionsButton.pressed ? Theme.line : (moreOptionsButton.hovered ? Theme.hover : Theme.panel)
                                 radius: 15
-                                border.color: moreOptionsButton.hovered ? "#ff9e00" : "#2a3540"
+                                border.color: moreOptionsButton.hovered ? Theme.warn : Theme.line
                                 border.width: 1
                             }
 
@@ -630,16 +630,16 @@ Window {
                                     contentItem: Text {
                                         text: gridBtn.text
                                         font.bold: true
-                                        font.pixelSize: 10
-                                        color: gridBtn.enabled ? (gridBtn.isActive ? "white" : (gridBtn.hovered ? "#ffffff" : "#8898a6")) : "#555555"
+                                        font.pixelSize: 13
+                                        color: gridBtn.enabled ? (gridBtn.isActive ? Theme.ink : (gridBtn.hovered ? Theme.ink : Theme.muted)) : Theme.muted
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
 
                                     background: Rectangle {
-                                        color: gridBtn.isActive ? "#ff7a00" : (gridBtn.pressed ? "#cc121214" : (gridBtn.hovered ? "#3a4550" : "#1c242c"))
+                                        color: gridBtn.isActive ? Theme.accent : (gridBtn.pressed ? Theme.line : (gridBtn.hovered ? Theme.hover : Theme.panel))
                                         radius: 15
-                                        border.color: gridBtn.isActive ? "#ff9e00" : (gridBtn.hovered ? "#8898a6" : "#2a3540")
+                                        border.color: gridBtn.isActive ? Theme.warn : (gridBtn.hovered ? Theme.edge : Theme.line)
                                         border.width: 1
                                         opacity: gridBtn.enabled ? 1.0 : 0.4
                                     }
@@ -660,9 +660,9 @@ Window {
                 // Right-aligned Existing Views/Presets selector
                 Text {
                     text: qsTr("LNG_00008")
-                    color: "#8898a6"
+                    color: Theme.muted
                     font.bold: true
-                    font.pixelSize: 11
+                    font.pixelSize: 13
                     Layout.alignment: Qt.AlignVCenter
                 }
 

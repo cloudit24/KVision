@@ -57,7 +57,7 @@ Item {
     }
 
     readonly property real collapsedW: Math.max(30, Math.ceil(collapsedPill.implicitWidth))
-    readonly property real collapsedH: 30
+    readonly property real collapsedH: 36
     readonly property real expandedW: Math.max(titleRow.width + 28, groupBoxFrame.flowMeasuredWidth + 16)
     readonly property real expandedH: titleRow.height + 3 + groupBoxFrame.flowMeasuredHeight + 6
 
@@ -91,7 +91,7 @@ Item {
         isSearchHighlighted: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.highlightedLayoutIndices) ? (rootWindow.highlightedLayoutIndices.indexOf(layoutIndex) !== -1) : false
         isActive: root.currentLayoutIndex === layoutIndex
         text: (!root.isGroup && root.entry) ? root.entry.label : ""
-        buttonHeight: 30
+        buttonHeight: 52
         horizontalPad: 12
         onClicked: root.activateLayout(layoutIndex)
     }
@@ -102,8 +102,8 @@ Item {
         enabled: root.isGroup && root.collapsed
         opacity: root.isGroup ? Math.max(0.0, Math.min(1.0, 1.0 - root.expandProgress * 2.2)) : 0.0
 
-        implicitHeight: 30
-        height: 30
+        implicitHeight: 36
+        height: 36
         topPadding: 0
         bottomPadding: 0
         leftPadding: 12
@@ -117,24 +117,24 @@ Item {
                 sourceSize.width: 14
                 sourceSize.height: 14
                 anchors.verticalCenter: parent.verticalCenter
-                source: root.groupIconSource(groupBoxFrame.groupHasActive ? "%2300f5d4" : (collapsedPill.hovered ? "%23ffffff" : "%239db0c0"),
-                                             groupBoxFrame.groupHasActive ? "%2300f5d4" : "%23ff7a00")
+                source: root.groupIconSource(groupBoxFrame.groupHasActive ? Theme.svg(Theme.accent) : (collapsedPill.hovered ? Theme.svg(Theme.ink) : Theme.svg(Theme.muted)),
+                                             groupBoxFrame.groupHasActive ? Theme.svg(Theme.accent) : Theme.svg(Theme.muted))
             }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 0
                 Text {
-                    text: root.groupName.toUpperCase()
+                    text: root.groupName
                     font.bold: true
-                    font.pixelSize: groupBoxFrame.activeGroupItemLabel !== "" ? 9 : 10
-                    color: groupBoxFrame.groupHasActive ? "#00f5d4" : (collapsedPill.hovered ? "#ffffff" : "#e2ecf5")
+                    font.pixelSize: 13
+                    color: groupBoxFrame.groupHasActive ? Theme.accent : (collapsedPill.hovered ? Theme.ink : Theme.ink)
                 }
                 Text {
                     visible: groupBoxFrame.activeGroupItemLabel !== ""
                     text: groupBoxFrame.activeGroupItemLabel
-                    font.pixelSize: 8
+                    font.pixelSize: 13
                     font.bold: true
-                    color: collapsedPill.hovered ? "#ffffff" : "#9efcf0"
+                    color: collapsedPill.hovered ? Theme.ink : Theme.accent
                     elide: Text.ElideRight
                     maximumLineCount: 1
                     width: Math.min(implicitWidth, 160)
@@ -155,11 +155,11 @@ Item {
         }
 
         background: Rectangle {
-            radius: 15
+            radius: Theme.radius
             color: groupBoxFrame.groupHasActive
-                   ? (collapsedPill.hovered ? "#1b3a44" : "#152d36")
-                   : (collapsedPill.hovered ? "#2a3846" : "#172028")
-            border.color: collapsedPill.groupHasSearchHighlight ? "#00f5d4" : (groupBoxFrame.groupHasActive ? "#00f5d4" : (collapsedPill.hovered ? "#ff9e00" : "#5e7f99"))
+                   ? (collapsedPill.hovered ? Theme.hover : Theme.panel)
+                   : (collapsedPill.hovered ? Theme.hover : Theme.panel)
+            border.color: collapsedPill.groupHasSearchHighlight ? Theme.accent : (groupBoxFrame.groupHasActive ? Theme.accent : (collapsedPill.hovered ? Theme.edge : Theme.line))
             border.width: collapsedPill.groupHasSearchHighlight ? 2 : 1
 
             Rectangle {
@@ -168,7 +168,7 @@ Item {
                 anchors.margins: -4
                 radius: 19
                 color: "transparent"
-                border.color: "#00f5d4"
+                border.color: Theme.accent
                 border.width: 2
 
                 SequentialAnimation on opacity {
@@ -210,7 +210,7 @@ Item {
         readonly property string activeGroupItemLabel: (activeGroupItemIdx >= 0 && root.groupItems[activeGroupItemIdx].label)
                                                        ? String(root.groupItems[activeGroupItemIdx].label) : ""
         readonly property bool groupHasActive: activeGroupItemIdx >= 0
-        readonly property string strokeColor: groupHasActive ? "#00f5d4" : ((titleClickArea.containsMouse || pinClickArea.containsMouse) ? "#9fc2db" : "#6c8ea8")
+        readonly property string strokeColor: groupHasActive ? Theme.accent : ((titleClickArea.containsMouse || pinClickArea.containsMouse) ? Theme.edge : Theme.line)
         readonly property real maxInnerWidth: Math.max(120, root.maxFlowWidth - 18)
         readonly property real borderTopY: Math.max(7, titleRow.height * 0.5)
 
@@ -339,25 +339,24 @@ Item {
                 sourceSize.width: 12
                 sourceSize.height: 12
                 anchors.verticalCenter: parent.verticalCenter
-                source: root.groupIconSource(groupBoxFrame.groupHasActive ? "%2300f5d4" : (titleClickArea.containsMouse ? "%23ffffff" : "%239db0c0"),
-                                             groupBoxFrame.groupHasActive ? "%2300f5d4" : "%23ff7a00")
+                source: root.groupIconSource(groupBoxFrame.groupHasActive ? Theme.svg(Theme.accent) : (titleClickArea.containsMouse ? Theme.svg(Theme.ink) : Theme.svg(Theme.muted)),
+                                             groupBoxFrame.groupHasActive ? Theme.svg(Theme.accent) : Theme.svg(Theme.muted))
             }
 
             Text {
                 text: "▾"
-                font.pixelSize: 10
+                font.pixelSize: 13
                 font.bold: true
-                color: titleClickArea.containsMouse ? "#00f5d4" : "#9db0c0"
+                color: titleClickArea.containsMouse ? Theme.accent : Theme.muted
                 anchors.verticalCenter: parent.verticalCenter
             }
 
             Text {
                 id: groupTitleText
-                text: root.groupName.toUpperCase()
-                font.pixelSize: 10
+                text: root.groupName
+                font.pixelSize: 13
                 font.bold: true
-                font.letterSpacing: 0.6
-                color: groupBoxFrame.groupHasActive ? "#00f5d4" : (titleClickArea.containsMouse ? "#ffffff" : "#e2ecf5")
+                color: groupBoxFrame.groupHasActive ? Theme.accent : (titleClickArea.containsMouse ? Theme.ink : Theme.ink)
                 elide: Text.ElideRight
                 width: Math.min(implicitWidth, Math.max(40, groupBoxFrame.maxInnerWidth - 44))
                 anchors.verticalCenter: parent.verticalCenter
@@ -385,7 +384,7 @@ Item {
                     }
 
                     source: root.pinIconSource(
-                                pinClickArea.containsMouse ? "%23ffffff" : (root.isPinnedOpen ? "%2300f5d4" : "%238898a6"),
+                                pinClickArea.containsMouse ? Theme.svg(Theme.ink) : (root.isPinnedOpen ? Theme.svg(Theme.accent) : Theme.svg(Theme.muted)),
                                 root.isPinnedOpen)
                 }
             }

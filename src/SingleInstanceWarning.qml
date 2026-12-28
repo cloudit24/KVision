@@ -3,8 +3,9 @@ import QtQuick.Window 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
 import CCTV_Viewer.Core 1.0
+import CCTV_Viewer.Themes 1.0
 
-Window {
+ThemedWindow {
     id: warningWindow
     visible: true
     width: 380
@@ -13,7 +14,7 @@ Window {
     minimumHeight: 150
     maximumWidth: 380
     maximumHeight: 150
-    color: "#1c242c"
+    color: Theme.panel
     title: qsTr("LNG_00003") + AppInfo.nameSuffix
 
     flags: Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint
@@ -26,20 +27,20 @@ Window {
         Rectangle {
             Layout.fillWidth: true
             height: 42
-            color: "#0f151b"
+            color: Theme.field
 
             Rectangle {
                 anchors.bottom: parent.bottom
                 width: parent.width
                 height: 1
-                color: "#2a3540"
+                color: Theme.hover
             }
 
             Text {
                 anchors.fill: parent
                 anchors.leftMargin: 16
                 text: warningWindow.title
-                color: "#00f5d4"
+                color: Theme.ink
                 font.bold: true
                 font.pixelSize: 13
                 verticalAlignment: Text.AlignVCenter
@@ -63,8 +64,8 @@ Window {
 
             Text {
                 text: qsTr("LNG_00453")
-                color: "white"
-                font.pixelSize: 12
+                color: Theme.ink
+                font.pixelSize: 13
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
@@ -75,13 +76,13 @@ Window {
         Rectangle {
             Layout.fillWidth: true
             height: 48
-            color: "#0f151b"
+            color: Theme.field
 
             Rectangle {
                 anchors.top: parent.top
                 width: parent.width
                 height: 1
-                color: "#2a3540"
+                color: Theme.hover
             }
 
             RowLayout {
@@ -102,13 +103,13 @@ Window {
                     contentItem: Text {
                         text: closeBtn.text
                         font.bold: true
-                        color: "white"
+                        color: Theme.ink
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     background: Rectangle {
-                        color: closeBtn.pressed ? "#cc2929" : (closeBtn.hovered ? "#ff4d4d" : "#d63333")
+                        color: closeBtn.pressed ? Theme.bad : (closeBtn.hovered ? Theme.bad : Theme.bad)
                         radius: 4
                     }
 

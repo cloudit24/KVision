@@ -402,7 +402,7 @@ Item {
             rows.push(merged);
         }
 
-        var hGap = 8;
+        var hGap = 4;
         var subVGap = 6;
         var sepVGap = 6;
         var maxWLimit = Math.max(150, areaRoot.maxFlowWidth);

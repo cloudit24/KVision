@@ -113,7 +113,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>اتركه فارغًا للافتراضي (Arkanista/KVision)</translation>
+            <translation>اتركه فارغًا للافتراضي (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -1482,6 +1482,34 @@
         <message>
             <source>LNG_00826</source>
             <translation>ميزة BETA — قد لا تعمل كما هو متوقع أو قد لا تعمل على الإطلاق.</translation>
+        </message>
+        <message>
+            <source>LNG_00313</source>
+            <translation>مسجلات</translation>
+        </message>
+        <message>
+            <source>LNG_S0122</source>
+            <translation>إضافة مسجل</translation>
+        </message>
+        <message>
+            <source>LNG_S0123</source>
+            <translation>تعديل المسجل</translation>
+        </message>
+        <message>
+            <source>LNG_S0124</source>
+            <translation>المنافذ والوصول عن بُعد</translation>
+        </message>
+        <message>
+            <source>LNG_S0125</source>
+            <translation>مطلوب فقط عند تفعيل تشفير البث. وهو رمز التحقق في صفحة Platform Access في المسجل.</translation>
+        </message>
+        <message>
+            <source>LNG_S0126</source>
+            <translation>إظهار</translation>
+        </message>
+        <message>
+            <source>LNG_S0127</source>
+            <translation>إخفاء</translation>
         </message>
     </context>
     <context>
@@ -3149,6 +3177,46 @@
         <message>
             <source>LNG_00944</source>
             <translation>فك تشفير الفيديو لكل تخطيط</translation>
+        </message>
+        <message>
+            <source>LNG_00021</source>
+            <translation>تحميل</translation>
+        </message>
+        <message>
+            <source>LNG_S0100</source>
+            <translation>التسجيلات</translation>
+        </message>
+        <message>
+            <source>LNG_S0101</source>
+            <translation>البحث عن كاميرا</translation>
+        </message>
+        <message>
+            <source>LNG_S0102</source>
+            <translation>تنزيل تسجيلات كاميرات هذا العرض</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>المزيد</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>أدوات التخطيط</translation>
+        </message>
+        <message>
+            <source>LNG_S0105</source>
+            <translation>حجم الشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_S0137</source>
+            <translation>العرض %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0138</source>
+            <translation>نافذة جديدة</translation>
+        </message>
+        <message>
+            <source>LNG_S0142</source>
+            <translation>إغلاق KVision</translation>
         </message>
     <message><source>LNG_00954</source><translation>تنطبق على كافة التخطيطات</translation></message><message><source>LNG_01016</source><translation>النوافذ والتنسيب</translation></message><message><source>LNG_01017</source><translation>فتح النافذة المساعدة</translation></message><message><source>LNG_01018</source><translation>أغلق النافذة</translation></message><message><source>LNG_01019</source><translation>هل تريد إغلاق النافذة المساعدة رقم %1؟</translation></message><message><source>LNG_01020</source><translation>تحديد المراقبين</translation></message><message><source>LNG_01021</source><translation>هل تريد إعادة تعيين مواضع النافذة إلى الوضع الافتراضي؟</translation></message><message><source>LNG_01022</source><translation>التشخيص والسجلات</translation></message><message><source>LNG_01023</source><translation>تحميل سجل التشخيص</translation></message><message><source>LNG_01024</source><translation>لا يوجد ملف سجل حتى الآن</translation></message><message><source>LNG_01025</source><translation>سجل التدقيق</translation></message><message><source>LNG_01026</source><translation>الجميع</translation></message><message><source>LNG_01027</source><translation>تسجيلات الدخول</translation></message><message><source>LNG_01028</source><translation>الإجراءات</translation></message><message><source>LNG_01029</source><translation>محظور</translation></message><message><source>LNG_01030</source><translation>نظام</translation></message><message><source>LNG_01031</source><translation>يبحث...</translation></message><message><source>LNG_01032</source><translation>ينعش</translation></message><message><source>LNG_01033</source><translation>النسخ الاحتياطية</translation></message><message><source>LNG_01034</source><translation>إدارة النسخ الاحتياطية</translation></message><message><source>LNG_01035</source><translation>قم بإنشاء نسخة احتياطية الآن</translation></message><message><source>LNG_01036</source><translation>يعيد</translation></message><message><source>LNG_01037</source><translation>تنزيل (بدون كلمات مرور)</translation></message><message><source>LNG_01038</source><translation>تحميل كامل (مع كلمات المرور)</translation></message><message><source>LNG_01039</source><translation>إشعار الأمان: تحتوي النسخ الاحتياطية للتكوين على كلمات مرور NVR والكاميرا وWebUI المخزنة.</translation></message><message><source>LNG_01040</source><translation>يتم تعطيل التنزيلات في وضع HTTP العادي. تمكين HTTPS لتنزيل ملفات النسخ الاحتياطي.</translation></message><message><source>LNG_01041</source><translation>استعادة النسخة الاحتياطية للتكوين</translation></message><message><source>LNG_01042</source><translation>سيتم عمل نسخة احتياطية من الإعدادات النشطة تلقائيًا قبل استعادة هذا الملف. سيتم استبدال كافة الإعدادات الحالية.</translation></message><message><source>LNG_01043</source><translation>تابع التأكيد النهائي</translation></message><message><source>LNG_01044</source><translation>هل أنت متأكد أنك تعرف ما تفعله؟ سيؤدي هذا إلى استبدال تكوين KVision النشط الخاص بك بـ:</translation></message><message><source>LNG_01045</source><translation>نعم، قم باستعادة النسخة الاحتياطية الآن</translation></message><message><source>LNG_01046</source><translation>يلغي</translation></message><message><source>LNG_01047</source><translation>تحذير: يحتوي هذا الملف على كلمات مرور نصية عادية ومفاتيح الدفق وبيانات اعتماد WebUI. قم بالتنزيل فقط عبر جهاز موثوق به واحذفه عند الانتهاء. يكمل؟</translation></message><message><source>LNG_01048</source><translation>لم يتم العثور على نسخ احتياطية حتى الآن.</translation></message><message><source>LNG_01049</source><translation>إخفاء الشارات</translation></message><message><source>LNG_01050</source><translation>إظهار الشارات</translation></message><message><source>LNG_01051</source><translation>طي الكل</translation></message><message><source>LNG_01052</source><translation>قم بتوسيع الكل</translation></message><message><source>LNG_01053</source><translation>خدمة النسخ الاحتياطي</translation></message><message><source>LNG_01054</source><translation>تلقائي (.باك)</translation></message><message><source>LNG_01055</source><translation>لم يتم العثور على إدخالات التدقيق.</translation></message><message><source>LNG_01056</source><translation>لم يتم فحص أي مسجلات حتى الآن.</translation></message><message><source>LNG_01057</source><translation>تم إنشاء النسخة الاحتياطية: %1</translation></message><message><source>LNG_01058</source><translation>تمت استعادة النسخة الاحتياطية: %1 (النسخة الاحتياطية الآمنة: %2)</translation></message><message><source>LNG_01059</source><translation>الاستبقاء: %1 يوم</translation></message><message><source>LNG_01060</source><translation>فشلت العملية</translation></message><message><source>LNG_01061</source><translation>أعد تشغيل KVision تلقائيًا بعد الاستعادة</translation></message><message><source>LNG_01062</source><translation>NVR</translation></message><message><source>LNG_01063</source><translation>إحصائيات</translation></message><message><source>LNG_01067</source><translation>وقت تشغيل التطبيق</translation></message><message><source>LNG_01068</source><translation>وقت تشغيل النظام</translation></message><message><source>LNG_01069</source><translation>وقت</translation></message><message><source>LNG_01070</source><translation>يكتب</translation></message><message><source>LNG_01071</source><translation>الملكية الفكرية</translation></message><message><source>LNG_01072</source><translation>مستخدم</translation></message><message><source>LNG_01073</source><translation>فعل</translation></message><message><source>LNG_01074</source><translation>التفاصيل</translation></message></context>
     <context>
@@ -5831,7 +5899,7 @@
         </message>
         <message>
             <source>LNG_00838</source>
-            <translation>وحدة المعالجة المركزية فقط (افتراضي)</translation>
+            <translation>وحدة المعالجة المركزية فقط</translation>
         </message>
         <message>
             <source>LNG_00839</source>
@@ -6100,7 +6168,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>اتركه فارغًا للافتراضي (Arkanista/KVision)</translation>
+            <translation>اتركه فارغًا للافتراضي (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -6125,6 +6193,42 @@
         <message>
             <source>LNG_00949</source>
             <translation>تتجمد/تتعطل واجهة مستخدم سطح المكتب الثابتة عند تغيير اللغة، وتعارض مثيل واحد لإعادة التشغيل عن بُعد، وقراءة إحصائيات GPU /proc/&lt;pid&gt;/fdinfo المدمجة، وتسمية تخطيط NVR الافتراضية في لوحة الويب وأدوات التخطيط والشبكة، والتفاف إصدار الشريط الجانبي للإعدادات، واستمرار حجم النافذة عبر ملء الشاشة/تعظيم التحولات.</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>أدوات التخطيط</translation>
+        </message>
+        <message>
+            <source>LNG_S0110</source>
+            <translation>المظهر</translation>
+        </message>
+        <message>
+            <source>LNG_S0111</source>
+            <translation>داكن</translation>
+        </message>
+        <message>
+            <source>LNG_S0112</source>
+            <translation>فاتح</translation>
+        </message>
+        <message>
+            <source>LNG_S0116</source>
+            <translation>العودة إلى العرض المباشر</translation>
+        </message>
+        <message>
+            <source>LNG_S0128</source>
+            <translation>المساهمون</translation>
+        </message>
+        <message>
+            <source>LNG_S0129</source>
+            <translation>KVision (Station) من %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0130</source>
+            <translation>مبني على KVision من %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0131</source>
+            <translation>وهو مبني على CCTV Viewer من %1</translation>
         </message>
     <message><source>LNG_00950</source><translation>حماية أمان VRAM/RAM التلقائية قبل تخصيص فتحات وحدة معالجة الرسومات (NVML وLinux sysfs وWindows DXGI وiGPU RAM) - تترك الكاميرات المتبقية بأمان على وحدة المعالجة المركزية عندما تنخفض الذاكرة دون إبطاء تحميل الشبكة.</translation></message><message><source>LNG_00951</source><translation>التبديل المباشر لتخطيط وحدة المعالجة المركزية/وحدة معالجة الرسومات دون تجميد وإعادة موازنة الفتحة تلقائيًا: تظل المربعات التي لا تحتوي على فتحة مجانية أو مساحة رأس VRAM على وحدة المعالجة المركزية دون إعادة الاتصال، بينما يؤدي تغيير حد فتحة وحدة معالجة الرسومات على الفور إلى ترقية كاميرات وحدة المعالجة المركزية المنتظرة أو إطلاق تدفقات وحدة معالجة الرسومات الزائدة.</translation></message><message><source>LNG_00952</source><translation>استخدام أقل لذاكرة VRAM لكل تدفق GPU (قائمة انتظار إطارات الأجهزة أكثر صرامة)، وقاطع دائرة فشل التخصيص التلقائي لمدة 30 ثانية، ومؤشر حد VRAM في الإعدادات ولوحة التحكم عن بعد على الويب.</translation></message><message><source>LNG_00953</source><translation>إعادة الحصول على Linux Keep Awake / منع Screen Blanking مثبطات D-Bus تلقائيًا في حالة بدء تشغيل شاشة توقف سطح المكتب أو خدمة إدارة الطاقة في وقت متأخر عند تسجيل الدخول أو إعادة التشغيل.</translation></message><message><source>LNG_00955</source><translation>عرض شفافية خلفية شريط الإجراءات</translation></message><message><source>LNG_00956</source><translation>يتحكم في عتامة الإجراء الموحد وشريط الحجم في العرض المباشر ومنافذ عرض الأرشيف (0% = صلب، 100% = شفاف).</translation></message><message><source>LNG_00957</source><translation>ملف تعريف الأداء (الأجهزة الضعيفة)</translation></message><message><source>LNG_00958</source><translation>عادي (كامل)</translation></message><message><source>LNG_00959</source><translation>اقتصادي (ناعم)</translation></message><message><source>LNG_00960</source><translation>صديقة للبيئة للغاية (الإطارات الرئيسية)</translation></message><message><source>LNG_00961</source><translation>يعمل بشكل مستقل عن فك تشفير وحدة المعالجة المركزية/وحدة معالجة الرسومات وينطبق فقط على مربعات الشبكة. يؤدي فتح الكاميرا في وضع ملء الشاشة أو 1:1 أو التشغيل السريع إلى استعادة الجودة الكاملة ومعدل الإطارات تلقائيًا. يستخدم Eco غطاء FPS قابل للتكوين، ويعطل التجانس، ويخفض نطاق التدفقات الأوسع من 960 بكسل، ويتخطى الإطارات B (يحفظ في الغالب حمل GPU/المركب؛ ولا تزال تدفقات CCTV الفرعية بدون الإطارات B تفك تشفير كل إطار P). يقوم Ultra-Eco بفك تشفير الإطارات الرئيسية فقط على الشبكات التي تحتوي على أكثر من 4 كاميرات (وحدة معالجة مركزية أقل بنسبة تصل إلى 80-90% وذاكرة فيديو أقل).</translation></message><message><source>LNG_00962</source><translation>إيقاف فك تشفير الفيديو وعرضه مؤقتًا عند تصغير النافذة</translation></message><message><source>LNG_00963</source><translation>ينطبق بشكل مستقل لكل نافذة (نافذة رئيسية أو نافذة مساعدة). يحافظ على اتصال تدفقات RTSP أثناء إيقاف فك تشفير الفيديو وعرضه مؤقتًا حتى تتم استعادة النافذة.</translation></message><message><source>LNG_00964</source><translation>اسم محطة العمل</translation></message><message><source>LNG_00965</source><translation>يظهر في رأس جهاز التحكم عن بعد على شبكة الإنترنت. اتركه فارغًا لاستخدام اسم مضيف هذا الكمبيوتر (%1).</translation></message><message><source>LNG_00966</source><translation>التحكم في الوصول إلى IP (القائمة المسموح بها / القائمة المحظورة)</translation></message><message><source>LNG_00967</source><translation>يتم رفض الاتصالات التي لا تطابق أي قاعدة السماح بشكل افتراضي قبل مصافحة TLS. تحظى القائمة المحظورة دائمًا بالأولوية على قواعد السماح. قابل للتحرير فقط من تطبيق سطح المكتب.</translation></message><message><source>LNG_00968</source><translation>السماح بالشبكات الخاصة/المحلية (LAN، RFC 1918، link-local، ULA)</translation></message><message><source>LNG_00969</source><translation>السماح دائمًا بالمضيف المحلي (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>نطاقات عناوين IP / CIDR / المسموح بها (واحد لكل سطر، # تعليق)</translation></message><message><source>LNG_00971</source><translation>عناوين IP / CIDR / النطاقات المحظورة (الأولوية القصوى)</translation></message><message><source>LNG_00972</source><translation>تطبيق قواعد الملكية الفكرية</translation></message><message><source>LNG_00973</source><translation>تم تطبيق قواعد الوصول إلى IP.</translation></message><message><source>LNG_00974</source><translation>إدخالات IP/CIDR غير صالحة: %1</translation></message><message><source>LNG_00975</source><translation>تحذير: تحتوي القائمة المسموح بها على نطاقات عامة أو نطاقات بدل (مثل 0.0.0.0/0). تأكد من تمكين HTTPS وكلمة المرور القوية.</translation></message><message><source>LNG_00976</source><translation>اختبار عنوان IP</translation></message><message><source>LNG_00977</source><translation>مسموح به (%1)</translation></message><message><source>LNG_00978</source><translation>محظور (%1)</translation></message><message><source>LNG_00979</source><translation>الاتصالات المحظورة مؤخرًا</translation></message><message><source>LNG_00980</source><translation>+ السماح</translation></message><message><source>LNG_00981</source><translation>واضح</translation></message><message><source>LNG_00989</source><translation>حد FPS للشبكة (اقتصادي)</translation></message><message><source>LNG_00990</source><translation>سجل تدقيق الوصول البعيد</translation></message><message><source>LNG_00991</source><translation>السجل الدائم لتسجيلات الدخول عن بعد، والاتصالات المحظورة، وإجراءات القائمة عن بعد (الاحتفاظ: %1 يوم). عرض للقراءة فقط.</translation></message><message><source>LNG_00996</source><translation>بحث IP، المستخدم، الإجراء...</translation></message><message><source>LNG_00997</source><translation>ينعش</translation></message><message><source>LNG_00998</source><translation>لا توجد إدخالات في سجل التدقيق تتطابق مع عامل التصفية الحالي.</translation></message><message><source>LNG_00999</source><translation>إظهار %1 من %2 إدخالات</translation></message><message><source>LNG_00992</source><translation>الجميع</translation></message><message><source>LNG_00993</source><translation>تسجيلات الدخول</translation></message><message><source>LNG_00994</source><translation>الإجراءات</translation></message><message><source>LNG_00995</source><translation>محظور</translation></message><message><source>LNG_01000</source><translation>فك تشفير فيديو الأجهزة الاختيارية (GPU) (يتم إيقاف تشغيله افتراضيًا) مع إعدادات النافذة العامة لكل تخطيط وإعدادات النافذة المساعدة، وحارس أمان VRAM/RAM التلقائي، والتبديل المباشر السلس لوحدة المعالجة المركزية/وحدة معالجة الرسومات، وإعادة توازن الفتحة الديناميكية، وشارات فك التشفير التفصيلية (الأفضل على وحدات المعالجة المركزية الأضعف مع وحدة معالجة الرسومات المخصصة).</translation></message><message><source>LNG_01001</source><translation>لوحة التحكم عن بعد للويب HTTPS LAN المضمنة (متوقفة افتراضيًا) مع أقسام لكل نافذة للشاشات الرئيسية والمساعدة، ومعاينة الشبكة المباشرة مع التقاط الإطار عند الطلب، ومخططات الإحصائيات المباشرة، وتبديل قائمة العرض والنقر بزر الماوس الأيمن، وتصدير/استيراد التكوين، واسم محطة العمل، وإعدادات النماذج التي يتم تذكرها، وقناة تحديث مخصصة محمية.</translation></message><message><source>LNG_01002</source><translation>أمان الوصول عن بعد: القائمة المسموح بها وقائمة الحظر الافتراضية لـ IP/CIDR لسطح المكتب فقط (يُسمح بشبكة LAN والمضيف المحلي افتراضيًا) مع اختبار IP المباشر والقائمة المحظورة مؤخرًا، بالإضافة إلى سجل تدقيق مستمر لمدة 30 يومًا لتسجيلات الدخول عن بُعد والمحاولات المحظورة والإجراءات التي يمكن عرضها للقراءة فقط في الإعدادات (الاحتفاظ قابل للتحرير فقط في KVision.conf).</translation></message><message><source>LNG_01003</source><translation>ملفات تعريف الأداء للأجهزة الأضعف (عادي، صديق للبيئة مع غطاء شبكة FPS قابل للتكوين 5/8/10/12/15، وتقليص الحجم الذكي فوق 960 بكسل والتجانس المعطل، والإطارات الرئيسية Ultra-Eco فقط للشبكات التي تزيد عن 4 كاميرات) بالإضافة إلى الإيقاف المؤقت الحقيقي لكل نافذة لفك تشفير الفيديو وعرضه عند تصغيره (Windows وX11 وWayland).</translation></message><message><source>LNG_01004</source><translation>أشرطة إجراءات مقسمة موحدة في منافذ العرض المباشرة، وتشغيل الأرشيف، وقائمة المسجلات بشفافية قابلة للتكوين، ومحرر Layout Groups المعاد تصميمه مع معاينة الشريط العلوي المباشر والسحب والإفلات، وعلامات التبويب المخصصة لفك التشفير والجودة والتحكم عن بعد، ومفتاح الدفق التلقائي/الرئيسي/الفرعي العالمي، ومخططات CPU/GPU/VRAM ثنائية الخط بما في ذلك وحدات معالجة الرسومات المدمجة.</translation></message><message><source>LNG_01005</source><translation>الاسترداد التلقائي لخدمات Linux Keep Awake / Prevent Screen Blanking عند البدء المتأخر أو إعادة التشغيل، بالإضافة إلى إصلاحات لحالات تجميد/تعطل تبديل اللغة، واستمرار قاعدة الوصول إلى IP، واستئناف التشغيل بعد إلغاء التصغير، وتعارضات إعادة التشغيل عن بُعد، وتسمية تخطيط NVR الافتراضية، والتفاف الإصدار، واستمرار حجم النافذة.</translation></message><message><source>LNG_01010</source><translation>تمت إضافة التحكم في SSH / وحدة التحكم بدون رأس للوحة التحكم عن بعد على الويب (حالة kvision عن بعد، الإعداد، التمكين، التعطيل، التكوين) مع المزامنة المباشرة للإعدادات واحتياطي KVision.conf دون اتصال.</translation></message><message><source>LNG_01011</source><translation>تمت إضافة إصدار kvision وأوامر حالة kvision (مع --running و --json) للتحقق من إصدار KVision قيد التشغيل، وPID، ووقت التشغيل، وعناوين URL لـ WebUI بدون عرض سطح المكتب.</translation></message><message><source>LNG_01012</source><translation>تم تحميل Hikvision libPlayCtrl.so على نظام التشغيل Linux بحيث يظل إخراج CLI بدون رأس وأنابيب JSON نظيفة بدون ضوضاء XOpenDisplay من libSuperRender.so (لا يزال بدء تشغيل واجهة المستخدم الرسومية يعمل على تسخين PlayM4 مسبقًا في الخلفية).</translation></message><message><source>LNG_01006</source><translation>تذكر مواضع النوافذ والشاشات والنوافذ المفتوحة بعد إعادة التشغيل</translation></message><message><source>LNG_01007</source><translation>استعادة النوافذ الرئيسية والمساعدة على شاشاتهم (ملء الشاشة، مكبرة، أو نافذة). ملاحظة: في Linux Wayland، تتم استعادة شاشة العرض المستهدفة وحجم النافذة، بينما تعتمد الإحداثيات الدقيقة للشاشة الفرعية للنوافذ التي لا تحتوي على ملء الشاشة على أداة التركيب.</translation></message><message><source>LNG_01008</source><translation>إعادة تعيين مواضع النافذة إلى الوضع الافتراضي</translation></message><message><source>LNG_01009</source><translation>يتم إعادة ضبط مواضع النوافذ على الوضع الافتراضي</translation></message><message><source>LNG_01013</source><translation>تذكر العرض المحمل في النوافذ المساعدة بعد إعادة التشغيل</translation></message><message><source>LNG_01014</source><translation>يستعيد تلقائيًا آخر تخطيط للكاميرا تم تحديده في كل نافذة مساعدة عند إعادة فتحها أو بعد إعادة التشغيل.</translation></message><message><source>LNG_01015</source><translation>وضع النوافذ متعددة الشاشات عبر الأنظمة الأساسية واستعادتها الإضافية: يتذكر شاشات عرض النوافذ الرئيسية والمساعدة، وأحجامها، وحالاتها (ملء الشاشة، أو تكبيرها، أو إطاراتها - بما في ذلك دعم شاشات Linux Wayland المتعددة)، والنوافذ المساعدة المفتوحة، وطرق العرض المحملة في النوافذ المساعدة بعد إعادة التشغيل، بالإضافة إلى تبديل الإعدادات وزر إعادة تعيين مواضع النافذة إلى الوضع الافتراضي.</translation></message><message><source>LNG_01064</source><translation>تمت إضافة مدير النسخ الاحتياطي WebUI (الكشف عن ملفات خدمة النسخ الاحتياطي systemd و.bak) مع إنشاء/استعادة محلية، ونسخ احتياطي تلقائي آمن قبل الاستعادة، والتأكيد المزدوج، وتعقيم HTTPS فقط (بدون كلمات مرور) أو تنزيل كامل.</translation></message><message><source>LNG_01065</source><translation>تمت إضافة مراقبة حالة WebUI NVR مع كتم التنبيه وتبديل سجل التشخيص الديناميكي وتنزيله وعارض سجل التدقيق للقراءة فقط.</translation></message><message><source>LNG_01066</source><translation>تمت إضافة نافذة WebUI المساعدة لفتح/إغلاق، وتراكب تعريف الشاشة، وإعدادات وضع النافذة، والتحكم في حجم خط شارة العرض، وإخفاء شارة معاينة الشبكة، والأقسام القابلة للطي، وحماية التصدير/الاستيراد المتسقة لـ HTTPS فقط.</translation></message><message><source>LNG_01075</source><translation>تم إصلاح تعطل Unix SIGPIPE الصامت عند فتح النوافذ المساعدة من WebUI، ومراقب التكوين المعزز، وبدء تشغيل/تفكيك العملية المساعدة، ومعالجة كائن المزامنة لسجل التشخيص</translation></message><message><source>LNG_01076</source><translation>تم تحسين اكتشاف الشاشة الأساسية عبر الأنظمة الأساسية (Windows وX11 وmacOS وKDE Plasma وGNOME Wayland) وجعلت إعادة ضبط مواضع النوافذ تعيد جميع النوافذ المفتوحة إلى الشاشة الرئيسية.</translation></message><message><source>LNG_01077</source><translation>تم إصلاح استعادة/استيراد النسخ الاحتياطي لـ WebUI والحفاظ على NVR، واستيراد تكوين HTTPS فقط، وإنشاء PowerShell 5.1 TLS على Windows، وحالات حافة تنقيح كلمة المرور، وتحليل IP ACL</translation></message><message><source>LNG_01078</source><translation>تم توسيع جدول تدقيق WebUI وتوطينه دون التفاف أعمدة الوقت/IP، وإصلاح حدود Eco/Auto-GPU ومزامنة استئناف QmlAVDecoder، وإصلاح تسمية مجموعات التخطيط "مطوية افتراضيًا"</translation></message><message><source>LNG_01079</source><translation>عن</translation></message><message><source>LNG_01080</source><translation>نظام إدارة الفيديو لكاميرات NVR وIP عبر الأنظمة الأساسية</translation></message><message><source>LNG_01081</source><translation>المؤلف والاعتمادات</translation></message><message><source>LNG_01082</source><translation>مؤلف KVision: أركانيستا</translation></message><message><source>LNG_01083</source><translation>تم إنشاء كل شيء في KVision بخلاف عارض CCTV الأصلي بواسطة Arkanista باستخدام الذكاء الاصطناعي.</translation></message><message><source>LNG_01084</source><translation>استنادًا إلى CCTV Viewer - المؤلف الأصلي: Evgeny S. Maksimov</translation></message><message><source>LNG_01085</source><translation>المشروع والدعم</translation></message><message><source>LNG_01086</source><translation>إذا وجدت KVision مفيدًا، فيمكنك زيارة مستودع GitHub أو دعم التطوير المستمر عبر Buy Me a Coffee.</translation></message><message><source>LNG_01087</source><translation>مستودع جيثب</translation></message><message><source>LNG_01088</source><translation>اشتري لي قهوة</translation></message><message><source>LNG_01089</source><translation>مخطوطات مستودع مفيدة</translation></message><message><source>LNG_01090</source><translation>الأدوات والبرامج النصية المساعدة المتوفرة في مستودع KVision GitHub (الأدوات/):</translation></message><message><source>LNG_01091</source><translation>وحدة تحكم Linux SSH ذاتية التثبيت (البدء والإيقاف وإعادة التشغيل والحالة والتحديث) لإدارة KVision في جلسة Wayland/X11 الخاصة بالمستخدم المحدد.</translation></message><message><source>LNG_01092</source><translation>محاكاة محلية لـ Hikvision NVR (HTTP ISAPI + RTSP) للبث دون اتصال بالإنترنت والأرشفة وتشخيص المنافذ.</translation></message><message><source>LNG_01093</source><translation>برنامج نصي للبناء والتثبيت الآلي لتوزيعات Linux المستندة إلى Ubuntu وDebian.</translation></message><message><source>LNG_01094</source><translation>البرامج النصية لبناء الحزم التلقائية لـ Arch (.pkg.tar.zst)، وDebian/Ubuntu (.deb)، وFedora/EL9 (.rpm)، وAppImage، وFlatpak.</translation></message><message><source>LNG_01095</source><translation>ينسخ</translation></message><message><source>LNG_01096</source><translation>منقول</translation></message></context>
     <context>
@@ -6951,6 +7055,162 @@
         <message>
             <source>LNG_00505</source>
             <translation>القرص ممتلئ (تم تعطيل الكتابة الفوقية)</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuDriverInstaller</name>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0032</source>
+            <translation>Install graphics driver</translation>
+        </message>
+        <message>
+            <source>LNG_S0033</source>
+            <translation>Installing driver…</translation>
+        </message>
+        <message>
+            <source>LNG_S0034</source>
+            <translation>Driver setup finished. Restart the computer to use it.</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderCard</name>
+        <message>
+            <source>LNG_00081</source>
+            <translation>عرض قائمة كاميرات NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00082</source>
+            <translation>افتح صفحة تسجيل الدخول إلى NVR في المتصفح</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>الصور المصغرة: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>استعادة تخطيط NVR</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>المزيد</translation>
+        </message>
+        <message>
+            <source>LNG_S0113</source>
+            <translation>متصل</translation>
+        </message>
+        <message>
+            <source>LNG_S0114</source>
+            <translation>غير متصل</translation>
+        </message>
+        <message>
+            <source>LNG_S0115</source>
+            <translation>يحتاج إلى انتباه</translation>
+        </message>
+        <message>
+            <source>LNG_S0117</source>
+            <translation>تم فك التشفير بمفتاح البث الخاص بك</translation>
+        </message>
+        <message>
+            <source>LNG_S0118</source>
+            <translation>%1 كاميرا</translation>
+        </message>
+        <message>
+            <source>LNG_S0119</source>
+            <translation>فتح الكاميرات</translation>
+        </message>
+        <message>
+            <source>LNG_S0120</source>
+            <translation>تعديل</translation>
+        </message>
+        <message>
+            <source>LNG_S0121</source>
+            <translation>عرض الكل (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_S0134</source>
+            <translation>نقل لأعلى</translation>
+        </message>
+        <message>
+            <source>LNG_S0135</source>
+            <translation>نقل لأسفل</translation>
+        </message>
+        <message>
+            <source>LNG_S0136</source>
+            <translation>إزالة المسجل</translation>
+        </message>
+        <message>
+            <source>LNG_S0140</source>
+            <translation>تشغيل تحريك الكاميرات (PTZ)</translation>
+        </message>
+        <message>
+            <source>LNG_S0141</source>
+            <translation>إيقاف تحريك الكاميرات (PTZ)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RemotePortStatus</name>
+        <message>
+            <source>LNG_S0061</source>
+            <translation>If this computer has a firewall, open the port in it yourself.</translation>
+        </message>
+        <message>
+            <source>LNG_S0062</source>
+            <translation>Changing the firewall. Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0063</source>
+            <translation>Firewall updated.</translation>
+        </message>
+        <message>
+            <source>LNG_S0064</source>
+            <translation>The firewall was not changed. Run this command in a terminal:</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdateButton</name>
+        <message>
+            <source>LNG_S0001</source>
+            <translation>Check for updates</translation>
+        </message>
+        <message>
+            <source>LNG_S0002</source>
+            <translation>Install update</translation>
+        </message>
+        <message>
+            <source>LNG_S0003</source>
+            <translation>Downloading…</translation>
+        </message>
+        <message>
+            <source>LNG_S0004</source>
+            <translation>Installing…</translation>
+        </message>
+        <message>
+            <source>LNG_S0005</source>
+            <translation>Restart KVision</translation>
+        </message>
+        <message>
+            <source>LNG_S0006</source>
+            <translation>Checking…</translation>
+        </message>
+        <message>
+            <source>LNG_S0007</source>
+            <translation>Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0009</source>
+            <translation>You have the newest version.</translation>
+        </message>
+        <message>
+            <source>LNG_S0010</source>
+            <translation>Could not check for updates.</translation>
         </message>
     </context>
 </TS>

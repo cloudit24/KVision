@@ -58,7 +58,7 @@ T.ToolTip {
 
     delay: Compact.toolTipDelay
     timeout: Compact.toolTipTimeout
-    font.pixelSize: 10
+    font.pixelSize: 13
     closePolicy: T.Popup.NoAutoClose
 
     contentItem: Text {
@@ -69,12 +69,12 @@ T.ToolTip {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         width: Math.min(implicitWidth, 260)
-        color: control.palette.toolTipText
+        color: Theme.ink
     }
 
     background: Rectangle {
         radius: Compact.radius
-        border.color: control.palette.mid
-        color: control.palette.toolTipBase
+        border.color: Theme.line
+        color: Theme.panel
     }
 }

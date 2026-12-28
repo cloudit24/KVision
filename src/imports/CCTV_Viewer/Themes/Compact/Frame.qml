@@ -53,6 +53,6 @@ T.Frame {
     background: Rectangle {
         radius: Compact.radius
         color: "transparent"
-        border.color: control.palette.mid
+        border.color: Theme.line
     }
 }

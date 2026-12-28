@@ -306,19 +306,17 @@ Az elrendezések lehetővé teszik a kamerák elrendezésének megszervezését 
 
 ### Felső sáv gombjai (felső eszköztár)
 A felső csúszó eszköztár a navigációs és alkalmazásvezérlő gombok átfogó készletét kínálja:
-1. **Ablak bezárása (Piros ✕ gomb)**: Bezárja az aktív ablakot. A véletlen kattintások elkerülése érdekében elfogja a záró eseményt, és egy párbeszédpanelen kéri, hogy erősítse meg az alkalmazásból való kilépést.
-2. **Rögzítő gomb**: A felső eszköztár automatikus elrejtésének viselkedését szabályozza. Amikor a csap függőlegesen mutat (tűzött állapot), a rúd a helyén rögzül, és folyamatosan látható marad. Ha a tűt -45 fokkal elforgatják (nem rögzített állapot), a sáv automatikusan felfelé csúszik, ha az egér elhagyja a területet.
-3. **Teljes képernyő (zöld nyilak ikon)**: Azonnal átváltja az aktív ablakot teljes képernyős módba, majd vissza. Teljes képernyős módban a nyilak befelé mutatnak (összecsukása), ablakos módban pedig kifelé (kibontás).
-4. **Kis kicsinyítés (ciánkék kicsinyítési ikon)**: Az alkalmazás ablakát a tálcára kicsinyíti. Visszaállításával az ablak pontosan az előző állapotába kerül (pl. maximalizált vagy teljes képernyő).
-5. **⚙️ OPCIÓK (OPCJE)**: Bekapcsolja a konfigurációs beállítások ablakát. Ha az ablak már nyitva van, erre a gombra kattintva bezárja.
-6. **📺 ÚJ ABLAK (MOST OKNO)**: Megnyílik egy új, független és teljesen konfigurálható `Auxiliary Window`, amely tökéletes a kameraelrendezések több monitorbeállításra való kiterjesztéséhez.
-7. **ARCHÍVÁS**: Megnyit egy üres `PlaybackWindow`-t (felvétellejátszó) aktív idővonallal és naptárral, lehetővé téve a manuális adatfolyam- és kameracsatorna-választást bármely konfigurált NVR-ről az oldalsávlistán keresztül.
-8. **UTASÍTÁSOK (INSTRUKCJA)**: Megnyitja ezt a kézikönyv ablakot, és betölti a teljes felhasználói dokumentációt angol vagy lengyel nyelven, az aktív területtől függően.
-9. **📊 STATS (STATYSTYKI) kapcsoló**: A váltó kapcsolóval kicsúsztathatja a Rendszerstatisztika figyelőpanelt a képernyő bal széléről.
-10. **Rácszár kapcsoló (lakat)**: Bekapcsolt kapcsoló (világos narancssárgával kiemelve) letiltja a rács átméretezési műveleteit a szomszédos rácsgombokon, megvédve az aktív kameraelrendezést a véletlen változtatásoktól.
-11. **Rácsméret-választók (1x1-től 9x9-ig)**: Kilenc gombból álló sor, amely lehetővé teszi a nézetablak sor- és oszlopszerkezetének azonnali meghatározását (egyetlen kamera 1x1-es nézetétől 81 egyidejű kamerabehúzásig 9x9-es elrendezésben). A jelenleg aktív méret élénk narancssárgával kiemelve.
-12. **További lehetőségek (Hamburger menü három sorral)**: gomb, amely megnyitja a csúszó `Layout & Grid Tools` eszköztárat a speciális rácshangoláshoz, a geometria beállításához és a hibakeresési lehetőségekhez (részletek lent).
-13. **Előre beállított/nézet gombok**: dinamikusan megjelenített gombok az eszköztár jobb oldalán, amelyek az Ön konfigurált és látható előre beállított elrendezéseit képviselik (pl. *📹 NVR*, *View 1* stb.). Egy gombra kattintva azonnal átvált a rácsra. Az aktív nézet élénk világos-türkiz színnel kiemeli.
+* {ICON:quit} **Ablak bezárása**: Megerősítést kér, és bezárja az aktív ablakot vagy alkalmazást.
+* {ICON:pin} **Rögzítősáv**: Kibontott állapotban zárolja a felső sávot, vagy engedélyezi az automatikus összecsukást.
+* {ICON:fullscreen} **Teljes képernyő**: Az aktív ablakot teljes képernyős módba kapcsolja.
+* {ICON:minimize} **Kis kicsinyítés**: Lekicsinyíti az alkalmazás ablakát a rendszertálcára.
+* {ICON:options} **Opciók**: Megnyitja vagy bezárja a konfigurációs beállítások ablakát (beállítások és rögzítők).
+* {ICON:new_window} **Új ablak**: Új, független segédablakot nyit meg a kamerafolyamokhoz.
+* {ICON:archive} **Archívum**: Megnyitja a lejátszási felvételek archívumát (idővonal és naptár).
+* {ICON:instructions} **Utasítások**: Megnyitja ezt a felhasználói kézikönyvet és a technikai segítségnyújtási ablakot.
+* {ICON:stats} **Statisztika**: Bekapcsolja a csúszó rendszerstatisztikai panelt (CPU, RAM, GPU, Net).
+* {ICON:lock} **Rácszár**: Letiltja a rácsfelosztási beállításokat az aktív elrendezés védelme érdekében.
+* {ICON:hamburger} **További lehetőségek**: Megnyitja a csúszó eszköztárat a speciális osztási méretekhez, arányokhoz és cellaegyesítéshez.
 
 ### Speciális rács testreszabás és arányok (elrendezés és rács eszközök)
 A Hamburger (További beállítások) menü megnyitása egy speciális elrendezési eszköztárat jelenít meg. A vezérlők aktiválásához:

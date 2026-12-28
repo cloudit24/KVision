@@ -1,6 +1,7 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
+import CCTV_Viewer.Themes 1.0
 
 Button {
     id: control
@@ -10,9 +11,11 @@ Button {
     property bool isMini: false
     property bool isTransparent: false
     property string iconSource: ""
+    property ThemePalette colors: Theme // Theme.overlay where the surroundings are always dark
+    readonly property bool accented: isPrimary || isCeladon
     property real cornerRadius: -1
     
-    implicitHeight: isMini ? 24 : (isSmall ? 30 : 32)
+    implicitHeight: isMini ? 26 : (isSmall ? 32 : Theme.controlHeight)
     implicitWidth: text === "" ? implicitHeight : (leftPadding + contentItem.implicitWidth + rightPadding)
     
     // Layout properties to maintain size in layout containers
@@ -26,8 +29,8 @@ Button {
     // Add extra padding for pill shape if it contains both text and icon
     leftPadding: text !== "" ? (iconSource !== "" ? (isMini ? 8 : (isSmall ? 12 : 14)) : (isMini ? 10 : 14)) : 0
     rightPadding: text !== "" ? (isMini ? 10 : 14) : 0
-    topPadding: text !== "" ? (isMini ? 4 : (isSmall ? 6 : 0)) : 0
-    bottomPadding: text !== "" ? (isMini ? 4 : (isSmall ? 6 : 0)) : 0
+    topPadding: 0
+    bottomPadding: 0
 
     contentItem: Item {
         implicitWidth: contentRow.implicitWidth
@@ -50,28 +53,20 @@ Button {
             Text {
                 text: control.text
                 visible: control.text !== ""
-                font.bold: true
-                font.pixelSize: control.isMini ? 9 : (control.isSmall ? 10 : 13)
-                color: control.isCeladon ? "#121214" : "white"
+                font.weight: control.accented ? Font.DemiBold : Font.Normal
+                font.pixelSize: control.isMini || control.isSmall ? 13 : Theme.textSize
+                color: control.accented ? control.colors.accentInk : control.colors.ink
                 verticalAlignment: Text.AlignVCenter
             }
         }
     }
 
     background: Rectangle {
-        color: control.isTransparent
-            ? (control.pressed ? "rgba(255, 255, 255, 0.15)" : (control.hovered ? "rgba(255, 255, 255, 0.1)" : "transparent"))
-            : (control.pressed
-                ? (control.isCeladon ? "#00c2ad" : (control.isPrimary ? "#d66600" : "#cc121214"))
-                : (control.hovered
-                    ? (control.isCeladon ? "#33f7dd" : (control.isPrimary ? "#ff8c00" : "#3a4550"))
-                    : (control.isCeladon ? "#00f5d4" : (control.isPrimary ? "#ff7a00" : "#1c242c"))))
-        radius: control.cornerRadius >= 0 ? control.cornerRadius : height / 2
-        border.color: control.isTransparent
-            ? (control.hovered ? "rgba(255, 255, 255, 0.35)" : "rgba(255, 255, 255, 0.12)")
-            : (control.hovered
-                ? (control.isCeladon ? "#33f7dd" : (control.isPrimary ? "#ff9e00" : "#8898a6"))
-                : (control.isCeladon ? "#00f5d4" : (control.isPrimary ? "#ff7a00" : "#2a3540")))
-        border.width: 1
+        radius: control.cornerRadius >= 0 ? control.cornerRadius : Theme.radius
+        color: control.accented ? (control.hovered || control.pressed ? control.colors.accentHover : control.colors.accent)
+             : control.pressed ? control.colors.line
+             : control.hovered ? control.colors.hover : (control.isTransparent ? "transparent" : control.colors.panel)
+        border.color: control.visualFocus ? control.colors.accent : control.colors.edge
+        border.width: control.visualFocus ? 2 : (control.accented ? 0 : 1)
     }
 }

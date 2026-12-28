@@ -1,5 +1,6 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
+import CCTV_Viewer.Themes 1.0
 
 ScrollBar {
     id: control
@@ -25,14 +26,14 @@ ScrollBar {
     contentItem: Rectangle {
         implicitWidth: 8
         radius: 4
-        color: control.pressed ? "#00f5d4" : (control.hovered ? "#33f7dc" : "#5a6e7f")
+        color: control.pressed ? Theme.accentHover : (control.hovered ? Theme.accentHover : Theme.hover)
     }
 
     background: Rectangle {
         implicitWidth: 12
         radius: 6
-        color: "#0f151b"
-        border.color: "#2a3540"
+        color: Theme.field
+        border.color: Theme.line
         border.width: 1
     }
 }

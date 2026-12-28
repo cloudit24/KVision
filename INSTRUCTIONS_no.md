@@ -306,19 +306,17 @@ Layouts lar deg organisere arrangementet av kameraer på skjermen. Fra **Forhån
 
 ### Topplinjeknapper (øverste verktøylinje)
 Den øverste skyveverktøylinjen gir et omfattende sett med navigasjons- og programkontrollknapper:
-1. **Lukk vindu (rød ✕ knapp)**: Lukker det aktive vinduet. For å forhindre utilsiktede klikk, avskjærer den avslutningshendelsen og ber deg med en dialogboks for å bekrefte å avslutte programmet.
-2. **Festknapp**: Kontrollerer automatisk skjuloppførsel til den øverste verktøylinjen. Når pinnen peker vertikalt (pinned state), er stangen låst på plass og forblir permanent synlig. Når pinnen er rotert med -45 grader (ufestet tilstand), glir stangen automatisk oppover og ut av syne når musen forlater området.
-3. **Fullskjerm (grønne piler-ikon)**: Bytter øyeblikkelig det aktive vinduet til fullskjermmodus og tilbake. I fullskjermmodus peker pilene innover (kollaps), og i vindusmodus peker de utover (utvid).
-4. **Minimer (cyan minimeringsikon)**: Minimerer programvinduet til oppgavelinjen. Gjenoppretting returnerer vinduet til dets eksakte forrige tilstand (f.eks. maksimert eller fullskjerm).
-5. **⚙️ ALTERNATIVER (OPCJE)**: Veksler på vinduet med konfigurasjonsalternativer. Hvis vinduet allerede er åpent, lukkes det ved å klikke på denne knappen.
-6. **📺 NYTT VINDU (NOWE OKNO)**: Åpner en ny, uavhengig og fullt konfigurerbar `Auxiliary Window`, perfekt for å utvide kameraoppsettet på tvers av flere skjermoppsett.
-7. **ARKIV**: Åpner en tom `PlaybackWindow` (opptaksspiller) med aktiv tidslinje og kalender, som tillater manuell strømming og kamerakanalvalg fra enhver konfigurert NVR via sidefeltlisten.
-8. **INSTRUKSJONER (INSTRUKCJA)**: Åpner dette manualvinduet, og laster inn hele brukerdokumentasjonen på engelsk eller polsk, avhengig av din aktive lokalitet.
-9. **📊 STATS (STATYSTYKI)-bryter**: Vekslebryter for å skyve ut overvåkingspanelet for systemstatistikk fra venstre skjermkant.
-10. **Bryter for rutenettlås (hengelås)**: Slå den PÅ (uthevet i lys oransje), deaktiverer handlinger for å endre størrelse på rutenettet på de tilstøtende rutenettknappene, og beskytter det aktive kameraoppsettet ditt mot tilfeldige endringer.
-11. **Velgere av rutenettstørrelse (fra 1x1 til 9x9)**: En rad med ni knapper som lar deg umiddelbart definere rad- og kolonnestrukturen til visningsporten din (fra ett enkelt kamera 1x1-visning opp til 81 samtidige kamerafeeder i et 9x9-oppsett). Den aktive størrelsen fremheves i lys oransje.
-12. **Flere alternativer (Hamburgermeny med tre linjer)**: Knapp som åpner den glidende `Layout & Grid Tools`-verktøykassen for avansert rutenettinnstilling, geometrijusteringer og feilsøkingsalternativer (detaljert nedenfor).
-13. **Forhåndsinnstilte/Vis-knapper**: Dynamisk gjengitte knapper på høyre side av verktøylinjen som representerer de konfigurerte og synlige forhåndsinnstilte layoutene dine (f.eks. *📹 NVR*, *View 1* osv.). Ved å klikke på en knapp bytter du umiddelbart rutenettet. Den aktive visningen fremhever i sterkt lys-turkis.
+* {ICON:quit} **Lukk vindu**: Ber om bekreftelse og lukker det aktive vinduet eller programmet.
+* {ICON:pin} **Pinbar**: Låser topplinjen i utvidet tilstand eller aktiverer automatisk sammenbrudd.
+* {ICON:fullscreen} **Fullskjerm**: Bytter det aktive vinduet til fullskjermmodus.
+* {ICON:minimize} **Minimer**: Minimerer programvinduet til systemets oppgavelinje.
+* {ICON:options} **Alternativer**: Åpner eller lukker vinduet for konfigurasjonsalternativer (innstillinger og opptakere).
+* {ICON:new_window} **Nytt vindu**: Åpner et nytt, uavhengig tilleggsvindu for kamerastrømmer.
+* {ICON:archive} **Arkiv**: Åpner arkivvinduet for avspillingsopptak (tidslinje og kalender).
+* {ICON:instructions} **Instruksjoner**: Åpner denne brukerhåndboken og vinduet for teknisk assistanse.
+* {ICON:stats} **Stats**: Veksler på det glidende systemstatistikkpanelet (CPU, RAM, GPU, Nett).
+* {ICON:lock} **Grid Lock**: Deaktiverer rutenettinndelingsjusteringer for å beskytte din aktive layout.
+* {ICON:hamburger} **Flere alternativer**: Åpner skyveverktøykassen for avanserte divisjonsstørrelser, forhold og cellesammenslåing.
 
 ### Avansert rutenetttilpasning og -forhold (oppsett og rutenettverktøy)
 Åpne Hamburger (Flere alternativer)-menyen får opp en spesialisert layoutverktøykasse. Slik aktiverer du kontrollene:

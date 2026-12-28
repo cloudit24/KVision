@@ -7,14 +7,14 @@ import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Themes 1.0
 import CCTV_Viewer.Utils 1.0
 
-Window {
+ThemedWindow {
     id: toolsWindow
     title: qsTr("LNG_00299")
     width: 460
     height: Math.min((Screen.desktopAvailableHeight > 0 ? Screen.desktopAvailableHeight - 80 : 860), 820)
     minimumWidth: 420
     minimumHeight: 520
-    color: "#0f151b"
+    color: Theme.field
     x: rootWindow.x + (rootWindow.width - width) / 2
     y: Math.max(24, rootWindow.y + (rootWindow.height - height) / 2)
 
@@ -89,7 +89,7 @@ Window {
 
                 Text {
                     text: qsTr("LNG_00299")
-                    color: "#00f5d4"
+                    color: Theme.ink
                     font {
                         pixelSize: 16
                         bold: true
@@ -100,8 +100,8 @@ Window {
                     Layout.fillWidth: true
                     implicitHeight: activeLayoutRow.implicitHeight + 10
                     radius: 6
-                    color: "#141a21"
-                    border.color: toolsWindow.activeModel ? "#1f4e52" : "#2a3540"
+                    color: Theme.panel
+                    border.color: toolsWindow.activeModel ? Theme.accent : Theme.line
                     border.width: 1
 
                     RowLayout {
@@ -115,7 +115,7 @@ Window {
                             width: 8
                             height: 8
                             radius: 4
-                            color: toolsWindow.activeModel ? "#00f5d4" : "#6b7c8c"
+                            color: toolsWindow.activeModel ? Theme.accent : Theme.hover
                         }
 
                         Text {
@@ -138,8 +138,8 @@ Window {
                                 }
                                 return modelName + "  •  " + toolsWindow.activeModel.size.width + "×" + toolsWindow.activeModel.size.height;
                             }
-                            color: toolsWindow.activeModel ? "#e2e8f0" : "#8898a6"
-                            font.pixelSize: 12
+                            color: toolsWindow.activeModel ? Theme.ink : Theme.muted
+                            font.pixelSize: 13
                             font.bold: toolsWindow.activeModel !== null
                             elide: Text.ElideRight
                         }
@@ -148,22 +148,9 @@ Window {
             }
 
             // Section 1: Video Fit / Aspect Ratio (always enabled, synced with OptionsPanel, right-click menu & ViewportSettingsDialog)
-            GroupBox {
+            SettingsGroupBox {
                 title: qsTr("LNG_00785")
                 Layout.fillWidth: true
-
-                background: Rectangle {
-                    color: "#141a21"
-                    border.color: "#2a3540"
-                    border.width: 1
-                    radius: 8
-                }
-                label: Text {
-                    text: parent.title
-                    color: "#00f5d4"
-                    font.bold: true
-                    font.pixelSize: 12
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -176,8 +163,8 @@ Window {
 
                         Text {
                             text: qsTr("LNG_00818")
-                            color: "#a0aec0"
-                            font.pixelSize: 11
+                            color: Theme.muted
+                            font.pixelSize: 13
                             font.bold: true
                         }
 
@@ -201,9 +188,9 @@ Window {
                                     implicitHeight: 32
                                     contentItem: Text {
                                         text: globalFillBtn.text
-                                        color: globalFillBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                        color: globalFillBtn.highlighted ? Theme.accent : Theme.ink
                                         font.bold: globalFillBtn.highlighted
-                                        font.pixelSize: 11
+                                        font.pixelSize: 13
                                         elide: Text.ElideRight
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
@@ -211,8 +198,8 @@ Window {
                                     background: Rectangle {
                                         radius: 6
                                         implicitHeight: 32
-                                        color: globalFillBtn.down ? "#cc121214" : (globalFillBtn.highlighted ? "#122b2e" : (globalFillBtn.hovered ? "#2a3540" : "#1c242c"))
-                                        border.color: globalFillBtn.highlighted ? "#00f5d4" : (globalFillBtn.hovered ? "#4f6272" : "#2a3540")
+                                        color: globalFillBtn.down ? Theme.line : (globalFillBtn.highlighted ? Theme.panel : (globalFillBtn.hovered ? Theme.hover : Theme.panel))
+                                        border.color: globalFillBtn.highlighted ? Theme.accent : (globalFillBtn.hovered ? Theme.edge : Theme.line)
                                         border.width: globalFillBtn.highlighted ? 1.5 : 1
                                     }
                                     onClicked: {
@@ -227,7 +214,7 @@ Window {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: "#22303c"
+                        color: Theme.panel
                     }
 
                     // Selected viewport override
@@ -240,8 +227,8 @@ Window {
                             text: toolsWindow.activeItem
                                   ? qsTr("LNG_00819").arg(toolsWindow.activeVpIdx + 1)
                                   : qsTr("LNG_00820")
-                            color: toolsWindow.activeItem ? "#e2e8f0" : "#788896"
-                            font.pixelSize: 11
+                            color: toolsWindow.activeItem ? Theme.ink : Theme.muted
+                            font.pixelSize: 13
                             font.bold: toolsWindow.activeItem !== null
                             wrapMode: Text.WordWrap
                         }
@@ -269,9 +256,9 @@ Window {
                                     opacity: enabled ? 1.0 : 0.45
                                     contentItem: Text {
                                         text: vpFillBtn.text
-                                        color: vpFillBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                        color: vpFillBtn.highlighted ? Theme.accent : Theme.ink
                                         font.bold: vpFillBtn.highlighted
-                                        font.pixelSize: 10
+                                        font.pixelSize: 13
                                         elide: Text.ElideRight
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
@@ -279,8 +266,8 @@ Window {
                                     background: Rectangle {
                                         radius: 5
                                         implicitHeight: 30
-                                        color: vpFillBtn.down ? "#cc121214" : (vpFillBtn.highlighted ? "#122b2e" : (vpFillBtn.hovered ? "#2a3540" : "#1c242c"))
-                                        border.color: vpFillBtn.highlighted ? "#00f5d4" : (vpFillBtn.hovered ? "#4f6272" : "#2a3540")
+                                        color: vpFillBtn.down ? Theme.line : (vpFillBtn.highlighted ? Theme.panel : (vpFillBtn.hovered ? Theme.hover : Theme.panel))
+                                        border.color: vpFillBtn.highlighted ? Theme.accent : (vpFillBtn.hovered ? Theme.edge : Theme.line)
                                         border.width: vpFillBtn.highlighted ? 1.5 : 1
                                     }
                                     onClicked: {
@@ -303,8 +290,8 @@ Window {
                             Layout.topMargin: 2
                             contentItem: Text {
                                 text: resetOverridesBtn.text
-                                color: resetOverridesBtn.hovered ? "#ffffff" : "#ffb74d"
-                                font.pixelSize: 11
+                                color: resetOverridesBtn.hovered ? Theme.ink : Theme.warn
+                                font.pixelSize: 13
                                 font.bold: true
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
@@ -313,8 +300,8 @@ Window {
                             background: Rectangle {
                                 radius: 5
                                 implicitHeight: 28
-                                color: resetOverridesBtn.pressed ? "#3d2614" : (resetOverridesBtn.hovered ? "#4d2f18" : "#261b12")
-                                border.color: resetOverridesBtn.hovered ? "#ff9e2c" : "#6b471e"
+                                color: resetOverridesBtn.pressed ? Theme.select : (resetOverridesBtn.hovered ? Theme.select : Theme.select)
+                                border.color: resetOverridesBtn.hovered ? Theme.warn : Theme.accent
                                 border.width: 1
                             }
                             onClicked: {
@@ -329,7 +316,7 @@ Window {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: "#22303c"
+                        color: Theme.panel
                     }
 
                     // Per-layout GPU / CPU decoding override
@@ -340,8 +327,8 @@ Window {
                         Text {
                             Layout.fillWidth: true
                             text: qsTr("LNG_00887")
-                            color: "#a0aec0"
-                            font.pixelSize: 11
+                            color: Theme.muted
+                            font.pixelSize: 13
                             font.bold: true
                         }
 
@@ -366,9 +353,9 @@ Window {
                                     implicitHeight: 30
                                     contentItem: Text {
                                         text: layoutHwBtn.text
-                                        color: !layoutHwBtn.enabled ? "#55606d" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? "#22c55e" : "#00f5d4") : "#cfd8dc")
+                                        color: !layoutHwBtn.enabled ? Theme.muted : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : Theme.ink)
                                         font.bold: layoutHwBtn.highlighted
-                                        font.pixelSize: 11
+                                        font.pixelSize: 13
                                         elide: Text.ElideRight
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
@@ -376,8 +363,8 @@ Window {
                                     background: Rectangle {
                                         radius: 6
                                         implicitHeight: 30
-                                        color: layoutHwBtn.down ? "#cc121214" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? "#102819" : "#122b2e") : (layoutHwBtn.hovered ? "#2a3540" : "#1c242c"))
-                                        border.color: !layoutHwBtn.enabled ? "#202a33" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? "#22c55e" : "#00f5d4") : (layoutHwBtn.hovered ? "#4f6272" : "#2a3540"))
+                                        color: layoutHwBtn.down ? Theme.line : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.okTint : Theme.panel) : (layoutHwBtn.hovered ? Theme.hover : Theme.panel))
+                                        border.color: !layoutHwBtn.enabled ? Theme.line : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : (layoutHwBtn.hovered ? Theme.edge : Theme.line))
                                         border.width: layoutHwBtn.highlighted ? 1.5 : 1
                                     }
                                     onClicked: {
@@ -396,64 +383,18 @@ Window {
             }
 
             // Unlock switch for destructive layout editing operations
-            Switch {
+            ThemedSwitch {
                 id: toolsUnlockSwitch
                 text: qsTr("LNG_00298")
                 checked: false
                 Layout.fillWidth: true
-
-                indicator: Rectangle {
-                    implicitWidth: 40
-                    implicitHeight: 20
-                    x: toolsUnlockSwitch.leftPadding
-                    y: parent.height / 2 - height / 2
-                    radius: 10
-                    color: toolsUnlockSwitch.checked ? "#ff7a00" : "#1c242c"
-                    border.color: toolsUnlockSwitch.checked ? "#ff9e00" : "#2a3540"
-                    border.width: 1
-
-                    Rectangle {
-                        x: toolsUnlockSwitch.checked ? parent.width - width - 2 : 2
-                        y: 2
-                        width: 16
-                        height: 16
-                        radius: 8
-                        color: "white"
-
-                        Behavior on x {
-                            NumberAnimation { duration: 150 }
-                        }
-                    }
-                }
-
-                contentItem: Text {
-                    text: toolsUnlockSwitch.text
-                    font.pixelSize: 12
-                    font.bold: true
-                    color: toolsUnlockSwitch.checked ? "#ff7a00" : "#a0aec0"
-                    verticalAlignment: Text.AlignVCenter
-                    leftPadding: toolsUnlockSwitch.indicator.width + toolsUnlockSwitch.spacing
-                }
             }
 
             // Section 2: Window Division
-            GroupBox {
+            SettingsGroupBox {
                 title: qsTr("LNG_00297")
                 enabled: toolsUnlockSwitch.checked && toolsWindow.activeModel !== null && !(toolsWindow.activeLayout && toolsWindow.activeLayout.fullScreenIndex >= 0)
                 Layout.fillWidth: true
-
-                background: Rectangle {
-                    color: "#141a21"
-                    border.color: "#2a3540"
-                    border.width: 1
-                    radius: 8
-                }
-                label: Text {
-                    text: parent.title
-                    color: "#00f5d4"
-                    font.bold: true
-                    font.pixelSize: 12
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -471,8 +412,8 @@ Window {
                         }
                         contentItem: Text {
                             text: unlockGridCheck.text
-                            color: unlockGridCheck.checked ? "#00f5d4" : "#a0aec0"
-                            font.pixelSize: 11
+                            color: unlockGridCheck.checked ? Theme.accent : Theme.muted
+                            font.pixelSize: 13
                             font.bold: unlockGridCheck.checked
                             verticalAlignment: Text.AlignVCenter
                             leftPadding: unlockGridCheck.indicator.width + unlockGridCheck.spacing
@@ -563,17 +504,17 @@ Window {
                                     onPressAndHold: divisionTextField.edit()
 
                                     background: Rectangle {
-                                        color: gridCellBtn.pressed ? "#cc121214" : (gridCellBtn.highlighted ? "#ff7a00" : (gridCellBtn.hovered ? "#3a4550" : "#1c242c"))
+                                        color: gridCellBtn.pressed ? Theme.line : (gridCellBtn.highlighted ? Theme.accent : (gridCellBtn.hovered ? Theme.hover : Theme.panel))
                                         radius: 6
-                                        border.color: gridCellBtn.highlighted ? "#ff9e00" : (gridCellBtn.hovered ? "#8898a6" : "#2a3540")
+                                        border.color: gridCellBtn.highlighted ? Theme.warn : (gridCellBtn.hovered ? Theme.edge : Theme.line)
                                         border.width: 1
                                         opacity: gridCellBtn.enabled ? 1.0 : 0.4
                                     }
                                     contentItem: Text {
                                         text: gridCellBtn.text
-                                        color: gridCellBtn.enabled ? (gridCellBtn.highlighted ? "#ffffff" : (gridCellBtn.hovered ? "#ffffff" : "#a0aec0")) : "#555555"
+                                        color: gridCellBtn.enabled ? (gridCellBtn.highlighted ? Theme.ink : (gridCellBtn.hovered ? Theme.ink : Theme.muted)) : Theme.muted
                                         font.bold: gridCellBtn.highlighted
-                                        font.pixelSize: 11
+                                        font.pixelSize: 13
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
@@ -590,11 +531,11 @@ Window {
                                     anchors.fill: parent
                                     horizontalAlignment: TextInput.AlignHCenter
                                     selectByMouse: true
-                                    color: "white"
+                                    color: Theme.ink
                                     background: Rectangle {
-                                        color: "#0f151b"
+                                        color: Theme.field
                                         radius: 6
-                                        border.color: "#ff7a00"
+                                        border.color: Theme.accent
                                         border.width: 1
                                     }
                                     onEditingFinished: {
@@ -631,23 +572,10 @@ Window {
             }
 
             // Section 3: Grid Operations (Merge & Split)
-            GroupBox {
+            SettingsGroupBox {
                 title: qsTr("LNG_00293")
                 enabled: toolsUnlockSwitch.checked && toolsWindow.activeLayout !== null
                 Layout.fillWidth: true
-
-                background: Rectangle {
-                    color: "#141a21"
-                    border.color: "#2a3540"
-                    border.width: 1
-                    radius: 8
-                }
-                label: Text {
-                    text: parent.title
-                    color: "#00f5d4"
-                    font.bold: true
-                    font.pixelSize: 12
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -667,17 +595,17 @@ Window {
                             implicitHeight: 34
                             onClicked: if (toolsWindow.activeLayout) toolsWindow.activeLayout.mergeCells()
                             background: Rectangle {
-                                color: !btnMergeCells.enabled ? "#cc1c242c" : (btnMergeCells.pressed ? "#cc121214" : (btnMergeCells.hovered ? "#059669" : "#10b981"))
+                                color: !btnMergeCells.enabled ? Theme.panel : (btnMergeCells.pressed ? Theme.line : (btnMergeCells.hovered ? Theme.accentHover : Theme.accent))
                                 radius: 6
-                                border.color: !btnMergeCells.enabled ? "#2a3540" : (btnMergeCells.hovered ? "#34d399" : "#059669")
+                                border.color: !btnMergeCells.enabled ? Theme.line : (btnMergeCells.hovered ? Theme.ok : Theme.accent)
                                 border.width: 1
                                 opacity: btnMergeCells.enabled ? 1.0 : 0.45
                             }
                             contentItem: Text {
                                 text: btnMergeCells.text
-                                color: btnMergeCells.enabled ? "#ffffff" : "#6b7c8c"
+                                color: btnMergeCells.enabled ? Theme.ink : Theme.muted
                                 font.bold: btnMergeCells.enabled
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -698,17 +626,17 @@ Window {
                                 }
                             }
                             background: Rectangle {
-                                color: !btnSplitCell.enabled ? "#cc1c242c" : (btnSplitCell.pressed ? "#cc121214" : (btnSplitCell.hovered ? "#0284c7" : "#0369a1"))
+                                color: !btnSplitCell.enabled ? Theme.panel : (btnSplitCell.pressed ? Theme.line : (btnSplitCell.hovered ? Theme.accentHover : Theme.accent))
                                 radius: 6
-                                border.color: !btnSplitCell.enabled ? "#2a3540" : (btnSplitCell.hovered ? "#38bdf8" : "#0284c7")
+                                border.color: !btnSplitCell.enabled ? Theme.line : (btnSplitCell.hovered ? Theme.accent : Theme.accent)
                                 border.width: 1
                                 opacity: btnSplitCell.enabled ? 1.0 : 0.45
                             }
                             contentItem: Text {
                                 text: btnSplitCell.text
-                                color: btnSplitCell.enabled ? "#ffffff" : "#6b7c8c"
+                                color: btnSplitCell.enabled ? Theme.ink : Theme.muted
                                 font.bold: btnSplitCell.enabled
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -718,8 +646,8 @@ Window {
 
                     Text {
                         text: qsTr("LNG_00825")
-                        color: "#8a96a3"
-                        font.pixelSize: 11
+                        color: Theme.muted
+                        font.pixelSize: 13
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -727,22 +655,9 @@ Window {
             }
 
             // Section 4: Geometry Ratio & Full Screen
-            GroupBox {
+            SettingsGroupBox {
                 title: qsTr("LNG_00294")
                 Layout.fillWidth: true
-
-                background: Rectangle {
-                    color: "#141a21"
-                    border.color: "#2a3540"
-                    border.width: 1
-                    radius: 8
-                }
-                label: Text {
-                    text: parent.title
-                    color: "#00f5d4"
-                    font.bold: true
-                    font.pixelSize: 12
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -769,16 +684,16 @@ Window {
                                 }
                             }
                             background: Rectangle {
-                                color: btn16_9.pressed ? "#cc121214" : (btn16_9.highlighted ? "#00b4d8" : (btn16_9.hovered ? "#3a4550" : "#1c242c"))
+                                color: btn16_9.pressed ? Theme.line : (btn16_9.highlighted ? Theme.accent : (btn16_9.hovered ? Theme.hover : Theme.panel))
                                 radius: 6
-                                border.color: btn16_9.highlighted ? "#00f5d4" : (btn16_9.hovered ? "#8898a6" : "#2a3540")
+                                border.color: btn16_9.highlighted ? Theme.accent : (btn16_9.hovered ? Theme.edge : Theme.line)
                                 border.width: 1
                             }
                             contentItem: Text {
                                 text: btn16_9.text
-                                color: btn16_9.highlighted ? "#ffffff" : (btn16_9.hovered ? "#ffffff" : "#a0aec0")
+                                color: btn16_9.highlighted ? Theme.ink : (btn16_9.hovered ? Theme.ink : Theme.muted)
                                 font.bold: btn16_9.highlighted
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -800,16 +715,16 @@ Window {
                                 }
                             }
                             background: Rectangle {
-                                color: btn4_3.pressed ? "#cc121214" : (btn4_3.highlighted ? "#00b4d8" : (btn4_3.hovered ? "#3a4550" : "#1c242c"))
+                                color: btn4_3.pressed ? Theme.line : (btn4_3.highlighted ? Theme.accent : (btn4_3.hovered ? Theme.hover : Theme.panel))
                                 radius: 6
-                                border.color: btn4_3.highlighted ? "#00f5d4" : (btn4_3.hovered ? "#8898a6" : "#2a3540")
+                                border.color: btn4_3.highlighted ? Theme.accent : (btn4_3.hovered ? Theme.edge : Theme.line)
                                 border.width: 1
                             }
                             contentItem: Text {
                                 text: btn4_3.text
-                                color: btn4_3.highlighted ? "#ffffff" : (btn4_3.hovered ? "#ffffff" : "#a0aec0")
+                                color: btn4_3.highlighted ? Theme.ink : (btn4_3.hovered ? Theme.ink : Theme.muted)
                                 font.bold: btn4_3.highlighted
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -832,16 +747,16 @@ Window {
                             }
                         }
                         background: Rectangle {
-                            color: btnFullScreen.pressed ? "#cc121214" : (btnFullScreen.highlighted ? "#00b4d8" : (btnFullScreen.hovered ? "#3a4550" : "#1c242c"))
+                            color: btnFullScreen.pressed ? Theme.line : (btnFullScreen.highlighted ? Theme.accent : (btnFullScreen.hovered ? Theme.hover : Theme.panel))
                             radius: 6
-                            border.color: btnFullScreen.highlighted ? "#00f5d4" : (btnFullScreen.hovered ? "#8898a6" : "#2a3540")
+                            border.color: btnFullScreen.highlighted ? Theme.accent : (btnFullScreen.hovered ? Theme.edge : Theme.line)
                             border.width: 1
                         }
                         contentItem: Text {
                             text: btnFullScreen.text
-                            color: btnFullScreen.highlighted ? "#ffffff" : (btnFullScreen.hovered ? "#ffffff" : "#a0aec0")
+                            color: btnFullScreen.highlighted ? Theme.ink : (btnFullScreen.hovered ? Theme.ink : Theme.muted)
                             font.bold: btnFullScreen.highlighted
-                            font.pixelSize: 11
+                            font.pixelSize: 13
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }

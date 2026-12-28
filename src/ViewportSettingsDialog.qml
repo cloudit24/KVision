@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
 import CCTV_Viewer.Utils 1.0
+import CCTV_Viewer.Themes 1.0
 
 Dialog {
     id: viewportSettingsDialog
@@ -25,14 +26,14 @@ Dialog {
     }
 
     background: Rectangle {
-        color: "#1c242c"
-        border.color: "#2a3540"
+        color: Theme.panel
+        border.color: Theme.line
         border.width: 1
         radius: 8
     }
 
     header: Rectangle {
-        color: "#0f151b"
+        color: Theme.field
         height: 42
         implicitHeight: 42
         radius: 8
@@ -42,21 +43,21 @@ Dialog {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 4
-            color: "#0f151b"
+            color: Theme.field
         }
 
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
         }
 
         Text {
             anchors.fill: parent
             anchors.leftMargin: 16
             text: viewportSettingsDialog.title + (index >= 0 ? " #" + (index + 1) : "")
-            color: "#00f5d4"
+            color: Theme.ink
             font.bold: true
             font.pixelSize: 13
             verticalAlignment: Text.AlignVCenter
@@ -73,22 +74,9 @@ Dialog {
         spacing: 16
 
         // Camera Streams Configuration
-        GroupBox {
+        SettingsGroupBox {
             title: qsTr("LNG_00305")
             Layout.fillWidth: true
-
-            background: Rectangle {
-                color: "#141a21"
-                border.color: "#2a3540"
-                border.width: 1
-                radius: 8
-            }
-            label: Text {
-                text: parent.title
-                color: "#00f5d4"
-                font.bold: true
-                font.pixelSize: 12
-            }
 
             ColumnLayout {
                 anchors.fill: parent
@@ -99,24 +87,24 @@ Dialog {
                     Layout.fillWidth: true
                     Label {
                         text: qsTr("LNG_00304")
-                        color: "#8898a6"
-                        font.pixelSize: 11
+                        color: Theme.muted
+                        font.pixelSize: 13
                     }
                     TextField {
                         id: primaryUrlField
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
-                        font.pixelSize: 12
+                        color: Theme.ink
+                        font.pixelSize: 13
                         placeholderText: "rtsp://..."
                         onTextChanged: {
                             var rec = viewportSettingsDialog.findRecorderForUrl(text);
                             viewportSettingsDialog.isRemoteRecorderViewport = !!(rec && rec.remoteRecorder);
                         }
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.field
                             radius: 4
-                            border.color: primaryUrlField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: primaryUrlField.activeFocus ? Theme.accent : Theme.line
                         }
                     }
                 }
@@ -126,20 +114,20 @@ Dialog {
                     Layout.fillWidth: true
                     Label {
                         text: qsTr("LNG_00303")
-                        color: "#8898a6"
-                        font.pixelSize: 11
+                        color: Theme.muted
+                        font.pixelSize: 13
                     }
                     TextField {
                         id: secondaryUrlField
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
-                        font.pixelSize: 12
+                        color: Theme.ink
+                        font.pixelSize: 13
                         placeholderText: "rtsp://..."
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.field
                             radius: 4
-                            border.color: secondaryUrlField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: secondaryUrlField.activeFocus ? Theme.accent : Theme.line
                         }
                     }
                 }
@@ -147,22 +135,9 @@ Dialog {
         }
 
         // Channel Viewport Settings
-        GroupBox {
+        SettingsGroupBox {
             title: qsTr("LNG_00462")
             Layout.fillWidth: true
-
-            background: Rectangle {
-                color: "#141a21"
-                border.color: "#2a3540"
-                border.width: 1
-                radius: 8
-            }
-            label: Text {
-                text: parent.title
-                color: "#00f5d4"
-                font.bold: true
-                font.pixelSize: 12
-            }
 
             ColumnLayout {
                 anchors.fill: parent
@@ -174,8 +149,8 @@ Dialog {
 
                     Label {
                         text: qsTr("LNG_00461")
-                        color: "#8898a6"
-                        font.pixelSize: 11
+                        color: Theme.muted
+                        font.pixelSize: 13
                     }
 
                     TextField {
@@ -183,20 +158,20 @@ Dialog {
                         selectByMouse: true
                         enabled: !viewportSettingsDialog.isRemoteRecorderViewport
                         Layout.fillWidth: true
-                        color: enabled ? "white" : "#7c8b99"
-                        font.pixelSize: 12
+                        color: enabled ? Theme.ink : Theme.muted
+                        font.pixelSize: 13
                         background: Rectangle {
-                            color: channelAVFormatOptions.enabled ? "#0f151b" : "#12171d"
+                            color: channelAVFormatOptions.enabled ? Theme.field : Theme.panel
                             radius: 4
-                            border.color: channelAVFormatOptions.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: channelAVFormatOptions.activeFocus ? Theme.accent : Theme.line
                         }
                     }
 
                     Text {
                         visible: viewportSettingsDialog.isRemoteRecorderViewport
                         text: qsTr("LNG_00584")
-                        color: "#00f5d4"
-                        font.pixelSize: 10
+                        color: Theme.ink
+                        font.pixelSize: 13
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
@@ -209,8 +184,8 @@ Dialog {
                         opacity: enabled ? 1.0 : 0.45
                         contentItem: Text {
                             text: channelIgnoreGlobalAVFormatOptions.text
-                            font.pixelSize: 12
-                            color: "#8898a6"
+                            font.pixelSize: 13
+                            color: Theme.muted
                             verticalAlignment: Text.AlignVCenter
                             leftPadding: channelIgnoreGlobalAVFormatOptions.indicator.width + channelIgnoreGlobalAVFormatOptions.spacing
                         }
@@ -223,8 +198,8 @@ Dialog {
 
                     Label {
                         text: qsTr("LNG_00785")
-                        color: "#8898a6"
-                        font.pixelSize: 11
+                        color: Theme.muted
+                        font.pixelSize: 13
                     }
 
                     RowLayout {
@@ -248,9 +223,9 @@ Dialog {
                                 implicitHeight: 30
                                 contentItem: Text {
                                     text: vpFillModeBtn.text
-                                    color: vpFillModeBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                    color: vpFillModeBtn.highlighted ? Theme.accent : Theme.ink
                                     font.bold: vpFillModeBtn.highlighted
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignHCenter
                                     verticalAlignment: Text.AlignVCenter
@@ -258,8 +233,8 @@ Dialog {
                                 background: Rectangle {
                                     radius: 5
                                     implicitHeight: 30
-                                    color: vpFillModeBtn.down ? "#cc121214" : (vpFillModeBtn.highlighted ? "#122b2e" : (vpFillModeBtn.hovered ? "#2a3540" : "#0f151b"))
-                                    border.color: vpFillModeBtn.highlighted ? "#00f5d4" : (vpFillModeBtn.hovered ? "#4f6272" : "#2a3540")
+                                    color: vpFillModeBtn.down ? Theme.line : (vpFillModeBtn.highlighted ? Theme.panel : (vpFillModeBtn.hovered ? Theme.hover : Theme.field))
+                                    border.color: vpFillModeBtn.highlighted ? Theme.accent : (vpFillModeBtn.hovered ? Theme.edge : Theme.line)
                                     border.width: vpFillModeBtn.highlighted ? 1.5 : 1
                                 }
                                 onClicked: viewportSettingsDialog.selectedVideoFillMode = modelData.mode
@@ -273,8 +248,8 @@ Dialog {
 
     footer: Rectangle {
         implicitHeight: 48
-        color: "#0f151b"
-        border.color: "#2a3540"
+        color: Theme.field
+        border.color: Theme.line
         border.width: 1
         radius: 8
 
@@ -285,7 +260,7 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 4
-            color: "#0f151b"
+            color: Theme.field
         }
 
         RowLayout {
@@ -306,14 +281,14 @@ Dialog {
                 contentItem: Text {
                     text: cancelBtn.text
                     font.bold: true
-                    color: cancelBtn.pressed ? "#8898a6" : "white"
+                    color: cancelBtn.pressed ? Theme.muted : Theme.ink
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: cancelBtn.pressed ? "#2a3540" : (cancelBtn.hovered ? "#3a4550" : "#222c36")
+                    color: cancelBtn.pressed ? Theme.hover : (cancelBtn.hovered ? Theme.hover : Theme.panel)
                     radius: 4
-                    border.color: "#2a3540"
+                    border.color: Theme.line
                 }
                 onClicked: viewportSettingsDialog.reject()
             }
@@ -329,12 +304,12 @@ Dialog {
                 contentItem: Text {
                     text: confirmBtn.text
                     font.bold: true
-                    color: "#121214"
+                    color: Theme.accentInk
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: confirmBtn.pressed ? "#00ccb0" : (confirmBtn.hovered ? "#00ffd8" : "#00f5d4")
+                    color: confirmBtn.pressed ? Theme.accentHover : (confirmBtn.hovered ? Theme.accentHover : Theme.accent)
                     radius: 4
                 }
                 onClicked: {

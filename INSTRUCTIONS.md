@@ -33,17 +33,17 @@ The program has been optimized for stability, smooth operation (60 FPS), and min
 This section describes the meaning of all graphical icons and buttons used in the application.
 
 ### Top Tool Bar
-* {ICON:quit} **Close Window**: Prompts for confirmation and closes the active window or application.
-* {ICON:pin} **Pin Bar**: Locks the top bar in an expanded state or enables auto-collapsing.
-* {ICON:fullscreen} **Full Screen**: Toggles the active window into fullscreen mode.
-* {ICON:minimize} **Minimize**: Minimizes the application window to the system taskbar.
-* {ICON:options} **Options**: Opens or closes the configuration options window (settings and recorders).
-* {ICON:new_window} **New Window**: Opens a new, independent auxiliary window for camera streams.
-* {ICON:archive} **Archive**: Opens the playback recordings archive window (timeline and calendar).
-* {ICON:instructions} **Instructions**: Opens this user manual and technical assistance window.
-* {ICON:stats} **Stats**: Toggles the sliding system statistics panel (CPU, RAM, GPU, Net).
-* {ICON:lock} **Grid Lock**: Disables grid division adjustments to protect your active layout.
-* {ICON:hamburger} **More Options**: Opens the sliding toolbox for advanced division sizes, ratios, and cell merging.
+* {ICON:archive} **Recordings**: Opens the recordings window (timeline and calendar) with the selected camera, or empty if no camera is selected.
+* {ICON:find_camera} **Find camera**: Finds a camera by its name or its recorder's name (`Ctrl+F`).
+* {ICON:bar_download} **Download**: Saves recordings from the cameras on screen as MP4 files.
+* {ICON:stats} **Statistics**: Shows or hides processor, memory, graphics card and network use.
+* {ICON:recorder_status} **Recorder status**: Shows whether each recorder reports a problem. Appears when recorder checking is on in Settings.
+* {ICON:options} **Settings**: Opens or closes the settings window (recorders, presets, interface and more).
+* {ICON:hamburger} **More**: New window (`Ctrl+N`), layout tools, this manual, and the grid size with its lock.
+* {ICON:pin} **Pin**: Keeps the top bar on screen. Unpinned, it slides away when the mouse leaves it.
+* {ICON:fullscreen} **Full screen**: Switches full screen on and off (`F11`).
+* {ICON:minimize} **Minimize**: Minimizes the window to the taskbar.
+* {ICON:quit} **Close**: Asks first, then closes the window or the program.
 
 ### Viewport Overlays (Cameras)
 * {ICON:snapshot} **Snapshot**: Captures a lossless full-resolution image and saves it as a JPEG file.
@@ -307,19 +307,17 @@ Layouts allow you to organize the arrangement of cameras on the screen. From the
 
 ### Top Bar Buttons (Top Tool Bar)
 The top sliding toolbar provides a comprehensive set of navigation and application control buttons:
-1. **Close Window (Red ✕ Button)**: Closes the active window. To prevent accidental clicks, it intercepts the closing event and prompts you with a dialog box to confirm exiting the application.
-2. **Pin Button**: Controls the auto-hiding behavior of the top toolbar. When the pin is pointing vertically (pinned state), the bar is locked in place and remains permanently visible. When the pin is rotated by -45 degrees (unpinned state), the bar automatically slides upward out of view when the mouse leaves its area.
-3. **Full Screen (Green Arrows Icon)**: Instantly switches the active window into fullscreen mode and back. In fullscreen mode, the arrows point inward (collapse), and in windowed mode, they point outward (expand).
-4. **Minimize (Cyan Minimization Icon)**: Minimizes the application window to the taskbar. Restoring it returns the window to its exact previous state (e.g. maximized or fullscreen).
-5. **⚙️ OPTIONS (OPCJE)**: Toggles the configuration options window. If the window is already open, clicking this button closes it.
-6. **📺 NEW WINDOW (NOWE OKNO)**: Opens a new, independent, and fully configurable `Auxiliary Window`, perfect for expanding your camera layouts across multiple monitor setups.
-7. **ARCHIVE**: Opens an empty `PlaybackWindow` (recordings player) with active timeline and calendar, allowing manual stream and camera channel selections from any configured NVR via the sidebar list.
-8. **INSTRUCTIONS (INSTRUKCJA)**: Opens this manual window, loading the complete user documentation in English or Polish depending on your active locale.
-9. **📊 STATS (STATYSTYKI) Switch**: Toggle switch to slide out the System Statistics monitoring panel from the left screen edge.
-10. **Grid Lock Switch (Padlock)**: Switch that, when turned ON (highlighted in bright orange), disables grid-resizing actions on the adjacent grid buttons, protecting your active camera layout from accidental changes.
-11. **Grid Size Selectors (from 1x1 to 9x9)**: A row of nine buttons that lets you instantly define the row and column structure of your viewport (from a single camera 1x1 view up to 81 simultaneous camera feeds in a 9x9 layout). The currently active size highlights in bright orange.
-12. **More Options (Hamburger Menu with three lines)**: Button opening the sliding `Layout & Grid Tools` toolbox for advanced grid tuning, geometry adjustments, and debugging options (detailed below).
-13. **Preset/View Buttons**: Dynamically rendered buttons on the right side of the toolbar representing your configured and visible preset layouts (e.g. *📹 NVR*, *View 1*, etc.). Clicking a button immediately switches the grid. The active view highlights in bright light-turquoise.
+* {ICON:archive} **Recordings**: Opens the recordings window (timeline and calendar) with the selected camera, or empty if no camera is selected.
+* {ICON:find_camera} **Find camera**: Finds a camera by its name or its recorder's name (`Ctrl+F`).
+* {ICON:bar_download} **Download**: Saves recordings from the cameras on screen as MP4 files.
+* {ICON:stats} **Statistics**: Shows or hides processor, memory, graphics card and network use.
+* {ICON:recorder_status} **Recorder status**: Shows whether each recorder reports a problem. Appears when recorder checking is on in Settings.
+* {ICON:options} **Settings**: Opens or closes the settings window (recorders, presets, interface and more).
+* {ICON:hamburger} **More**: New window (`Ctrl+N`), layout tools, this manual, and the grid size with its lock.
+* {ICON:pin} **Pin**: Keeps the top bar on screen. Unpinned, it slides away when the mouse leaves it.
+* {ICON:fullscreen} **Full screen**: Switches full screen on and off (`F11`).
+* {ICON:minimize} **Minimize**: Minimizes the window to the taskbar.
+* {ICON:quit} **Close**: Asks first, then closes the window or the program.
 
 ### Advanced Grid Customization & Ratios (Layout & Grid Tools)
 Opening the Hamburger (More Options) menu brings up a specialized layout toolbox. To activate its controls:

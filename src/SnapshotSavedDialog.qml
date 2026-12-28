@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
 import CCTV_Viewer.Core 1.0
+import CCTV_Viewer.Themes 1.0
 
 Item {
     id: rootOverlay
@@ -38,8 +39,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#1c242c"
-        border.color: "#00f5d4"
+        color: Theme.panel
+        border.color: Theme.accent
         border.width: 1.5
         radius: 8
     }
@@ -58,7 +59,7 @@ Item {
             spacing: 8
 
             Image {
-                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
                 Layout.preferredWidth: 20
                 Layout.preferredHeight: 20
                 fillMode: Image.PreserveAspectFit
@@ -66,9 +67,9 @@ Item {
 
             Text {
                 text: qsTr("LNG_00457")
-                color: "#00f5d4"
+                color: Theme.ink
                 font.bold: true
-                font.pixelSize: 12
+                font.pixelSize: 13
                 Layout.fillWidth: true
             }
         }
@@ -77,14 +78,14 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
         }
 
         // Content Path Text
         Text {
             text: qsTr("LNG_00456") + rootOverlay.filePath
-            color: "white"
-            font.pixelSize: 11
+            color: Theme.ink
+            font.pixelSize: 13
             wrapMode: Text.WrapAnywhere
             Layout.fillWidth: true
             maximumLineCount: 2
@@ -109,12 +110,12 @@ Item {
                 contentItem: Text {
                     text: browseBtn.text
                     font.bold: true
-                    color: "#1c242c" // High-contrast dark grey/black text on bright seledyn background
+                    color: Theme.muted // High-contrast dark grey/black text on bright seledyn background
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: browseBtn.pressed ? "#00ccb0" : (browseBtn.hovered ? "#00ffd8" : "#00f5d4")
+                    color: browseBtn.pressed ? Theme.accentHover : (browseBtn.hovered ? Theme.accentHover : Theme.accent)
                     radius: 4
                 }
                 onClicked: {
@@ -136,14 +137,14 @@ Item {
                 contentItem: Text {
                     text: exitBtn.text
                     font.bold: true
-                    color: "white"
+                    color: Theme.ink
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: exitBtn.pressed ? "#2a3540" : (exitBtn.hovered ? "#3a4550" : "#222c36")
+                    color: exitBtn.pressed ? Theme.hover : (exitBtn.hovered ? Theme.hover : Theme.panel)
                     radius: 4
-                    border.color: "#2a3540"
+                    border.color: Theme.line
                     border.width: 1
                 }
                 onClicked: rootOverlay.close()

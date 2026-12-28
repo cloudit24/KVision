@@ -306,19 +306,17 @@ Layouts giver dig mulighed for at organisere arrangementet af kameraer på skær
 
 ### Øverste bjælkeknapper (øverste værktøjslinje)
 Den øverste glidende værktøjslinje giver et omfattende sæt navigations- og programkontrolknapper:
-1. **Luk vindue (rød ✕ knap)**: Lukker det aktive vindue. For at forhindre utilsigtede klik opsnapper den lukkebegivenheden og beder dig med en dialogboks for at bekræfte, at programmet afsluttes.
-2. **Fastgøringsknap**: Styrer den automatiske skjulningsadfærd for den øverste værktøjslinje. Når stiften peger lodret (stiftet tilstand), låses stangen på plads og forbliver permanent synlig. Når stiften roteres med -45 grader (ikke-fastgjort tilstand), glider stangen automatisk opad og ude af syne, når musen forlader sit område.
-3. **Fuld skærm (ikon med grønne pile)**: Skifter øjeblikkeligt det aktive vindue til fuldskærmstilstand og tilbage. I fuldskærmstilstand peger pilene indad (kollaps), og i vinduestilstand peger de udad (udvid).
-4. **Minimer (cyan minimeringsikon)**: Minimerer programvinduet til proceslinjen. Gendannelse returnerer vinduet til dets nøjagtige tidligere tilstand (f.eks. maksimeret eller fuldskærm).
-5. **⚙️ OPTIONS (OPCJE)**: Skifter vinduet med konfigurationsindstillinger. Hvis vinduet allerede er åbent, lukkes det ved at klikke på denne knap.
-6. **📺 NYT VINDU (NOWE OKNO)**: Åbner en ny, uafhængig og fuldt konfigurerbar `Auxiliary Window`, perfekt til at udvide dine kameralayouts på tværs af flere skærmopsætninger.
-7. **ARKIV**: Åbner en tom `PlaybackWindow` (optagelsesafspiller) med aktiv tidslinje og kalender, hvilket tillader manuelle stream- og kamerakanalvalg fra enhver konfigureret NVR via sidebjælkelisten.
-8. **INSTRUKTIONER (INSTRUKCJA)**: Åbner dette manualvindue og indlæser den komplette brugerdokumentation på engelsk eller polsk afhængigt af din aktive lokalitet.
-9. **📊 STATISTIK (STATYSTYKI)-kontakt**: Skift kontakt for at skubbe systemstatistik-overvågningspanelet ud fra venstre skærmkant.
-10. **Gitterlåskontakt (hængelås)**: Skift til, at når den er slået TIL (fremhævet i lys orange), deaktiverer grid-tilpasningshandlinger på de tilstødende gitterknapper, hvilket beskytter dit aktive kameralayout mod utilsigtede ændringer.
-11. **Gitterstørrelsesvælgere (fra 1x1 til 9x9)**: En række med ni knapper, der giver dig mulighed for øjeblikkeligt at definere række- og kolonnestrukturen for din viewport (fra et enkelt kamera 1x1 visning op til 81 samtidige kamerafeeds i et 9x9 layout). Den aktuelt aktive størrelse fremhæves i lys orange.
-12. **Flere muligheder (Hamburgermenu med tre linjer)**: Knap, der åbner den glidende `Layout & Grid Tools`-værktøjskassen til avanceret gitterjustering, geometrijusteringer og fejlfindingsindstillinger (detaljeret nedenfor).
-13. **Forudindstillede/Vis-knapper**: Dynamisk gengivet knapper i højre side af værktøjslinjen, der repræsenterer dine konfigurerede og synlige forudindstillede layouts (f.eks. *📹 NVR*, *View 1* osv.). Ved at klikke på en knap skifter gitteret straks. Den aktive visning fremhæves i skarp lys-turkis.
+* {ICON:quit} **Luk vindue**: Beder om bekræftelse og lukker det aktive vindue eller program.
+* {ICON:pin} **Pin-bjælke**: Låser den øverste bjælke i udvidet tilstand eller aktiverer automatisk sammenbrud.
+* {ICON:fullscreen} **Fuld skærm**: Skifter det aktive vindue til fuldskærmstilstand.
+* {ICON:minimize} **Minimer**: Minimerer programvinduet til systemets proceslinje.
+* {ICON:options} **Valgmuligheder**: Åbner eller lukker vinduet med konfigurationsindstillinger (indstillinger og optagere).
+* {ICON:new_window} **Nyt vindue**: Åbner et nyt, uafhængigt hjælpevindue for kamerastreams.
+* {ICON:archive} **Arkiv**: Åbner arkivvinduet for afspilning af optagelser (tidslinje og kalender).
+* {ICON:instructions} **Instruktioner**: Åbner denne brugervejledning og vindue med teknisk assistance.
+* {ICON:stats} **Stats**: Skifter det glidende systemstatistikpanel (CPU, RAM, GPU, Net).
+* {ICON:lock} **Gitterlås**: Deaktiverer gitterinddelingsjusteringer for at beskytte dit aktive layout.
+* {ICON:hamburger} **Flere muligheder**: Åbner den glidende værktøjskassen til avancerede divisionsstørrelser, forhold og cellesammenfletning.
 
 ### Avanceret gittertilpasning og -forhold (layout og gitterværktøjer)
 Åbning af menuen Hamburger (Flere indstillinger) åbner en specialiseret layoutværktøjskasse. For at aktivere dens kontroller:

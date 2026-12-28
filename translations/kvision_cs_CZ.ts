@@ -113,7 +113,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Nechte prázdné pro výchozí (Arkanista/KVision)</translation>
+            <translation>Nechte prázdné pro výchozí (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -1482,6 +1482,34 @@
         <message>
             <source>LNG_00826</source>
             <translation>Funkce BETA — nemusí fungovat podle očekávání nebo vůbec.</translation>
+        </message>
+        <message>
+            <source>LNG_00313</source>
+            <translation>Záznamníky</translation>
+        </message>
+        <message>
+            <source>LNG_S0122</source>
+            <translation>Přidat rekordér</translation>
+        </message>
+        <message>
+            <source>LNG_S0123</source>
+            <translation>Upravit rekordér</translation>
+        </message>
+        <message>
+            <source>LNG_S0124</source>
+            <translation>Porty a vzdálený přístup</translation>
+        </message>
+        <message>
+            <source>LNG_S0125</source>
+            <translation>Potřeba jen při zapnutém šifrování streamu. Je to ověřovací kód na stránce Platform Access rekordéru.</translation>
+        </message>
+        <message>
+            <source>LNG_S0126</source>
+            <translation>Zobrazit</translation>
+        </message>
+        <message>
+            <source>LNG_S0127</source>
+            <translation>Skrýt</translation>
         </message>
     </context>
     <context>
@@ -2920,7 +2948,7 @@
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Výchozí: Arkanista/KVision. Přijímá vlastníka/repo nebo úplnou https:// URL do version.json.</translation>
+            <translation>Výchozí: cloudit24/KVision. Přijímá vlastníka/repo nebo úplnou https:// URL do version.json.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -3149,6 +3177,46 @@
         <message>
             <source>LNG_00944</source>
             <translation>Dekódování videa podle rozvržení</translation>
+        </message>
+        <message>
+            <source>LNG_00021</source>
+            <translation>Stáhnout</translation>
+        </message>
+        <message>
+            <source>LNG_S0100</source>
+            <translation>Záznamy</translation>
+        </message>
+        <message>
+            <source>LNG_S0101</source>
+            <translation>Najít kameru</translation>
+        </message>
+        <message>
+            <source>LNG_S0102</source>
+            <translation>Stáhnout záznamy z kamer v tomto pohledu</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Více</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Nástroje rozložení</translation>
+        </message>
+        <message>
+            <source>LNG_S0105</source>
+            <translation>Velikost mřížky</translation>
+        </message>
+        <message>
+            <source>LNG_S0137</source>
+            <translation>Pohled %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0138</source>
+            <translation>Nové okno</translation>
+        </message>
+        <message>
+            <source>LNG_S0142</source>
+            <translation>Zavřít KVision</translation>
         </message>
     <message><source>LNG_00954</source><translation>Použít na všechna rozvržení</translation></message><message><source>LNG_01016</source><translation>Okna a umístění</translation></message><message><source>LNG_01017</source><translation>Otevřete pomocné okno</translation></message><message><source>LNG_01018</source><translation>Zavřít okno</translation></message><message><source>LNG_01019</source><translation>Zavřít pomocné okno #%1?</translation></message><message><source>LNG_01020</source><translation>Identifikujte monitory</translation></message><message><source>LNG_01021</source><translation>Obnovit výchozí pozice oken?</translation></message><message><source>LNG_01022</source><translation>Diagnostika a protokoly</translation></message><message><source>LNG_01023</source><translation>Stáhněte si diagnostický protokol</translation></message><message><source>LNG_01024</source><translation>Zatím žádný soubor protokolu</translation></message><message><source>LNG_01025</source><translation>Protokol auditu</translation></message><message><source>LNG_01026</source><translation>Vše</translation></message><message><source>LNG_01027</source><translation>Přihlášení</translation></message><message><source>LNG_01028</source><translation>Akce</translation></message><message><source>LNG_01029</source><translation>Blokováno</translation></message><message><source>LNG_01030</source><translation>Systém</translation></message><message><source>LNG_01031</source><translation>Vyhledávání...</translation></message><message><source>LNG_01032</source><translation>Obnovit</translation></message><message><source>LNG_01033</source><translation>Zálohy</translation></message><message><source>LNG_01034</source><translation>Správa záloh</translation></message><message><source>LNG_01035</source><translation>Vytvořte zálohu nyní</translation></message><message><source>LNG_01036</source><translation>Obnovit</translation></message><message><source>LNG_01037</source><translation>Stáhnout (bez hesel)</translation></message><message><source>LNG_01038</source><translation>Stáhnout celé (s hesly)</translation></message><message><source>LNG_01039</source><translation>Bezpečnostní upozornění: Zálohy konfigurace obsahují uložená hesla NVR, kamery a webového rozhraní.</translation></message><message><source>LNG_01040</source><translation>Stahování je zakázáno v režimu prostého HTTP. Chcete-li stahovat záložní soubory, povolte protokol HTTPS.</translation></message><message><source>LNG_01041</source><translation>Obnovte zálohu konfigurace</translation></message><message><source>LNG_01042</source><translation>Aktivní nastavení budou před obnovením tohoto souboru automaticky zálohována. Všechna aktuální nastavení budou nahrazena.</translation></message><message><source>LNG_01043</source><translation>Pokračujte ke konečnému potvrzení</translation></message><message><source>LNG_01044</source><translation>Jste si jistý, že víte, co děláte? Toto přepíše vaši aktivní konfiguraci KVision pomocí:</translation></message><message><source>LNG_01045</source><translation>Ano, obnovit zálohu nyní</translation></message><message><source>LNG_01046</source><translation>Zrušit</translation></message><message><source>LNG_01047</source><translation>Upozornění: Tento soubor obsahuje hesla ve formátu prostého textu, klíče streamu a přihlašovací údaje WebUI. Stahujte pouze přes důvěryhodné zařízení a po dokončení jej smažte. Pokračovat?</translation></message><message><source>LNG_01048</source><translation>Zatím nebyly nalezeny žádné zálohy.</translation></message><message><source>LNG_01049</source><translation>Skrýt odznaky</translation></message><message><source>LNG_01050</source><translation>Zobrazit odznaky</translation></message><message><source>LNG_01051</source><translation>Sbalit vše</translation></message><message><source>LNG_01052</source><translation>Rozbalit vše</translation></message><message><source>LNG_01053</source><translation>Záloha služby</translation></message><message><source>LNG_01054</source><translation>Auto (.bak)</translation></message><message><source>LNG_01055</source><translation>Nebyly nalezeny žádné záznamy auditu.</translation></message><message><source>LNG_01056</source><translation>Dosud nebyly zkontrolovány žádné záznamníky.</translation></message><message><source>LNG_01057</source><translation>Záloha vytvořena: %1</translation></message><message><source>LNG_01058</source><translation>Záloha obnovena: %1 (bezpečnostní záloha: %2)</translation></message><message><source>LNG_01059</source><translation>Uchování: %1 dní</translation></message><message><source>LNG_01060</source><translation>Operace se nezdařila</translation></message><message><source>LNG_01061</source><translation>Po obnovení automaticky restartujte KVision</translation></message><message><source>LNG_01062</source><translation>NVR</translation></message><message><source>LNG_01063</source><translation>Statistika</translation></message><message><source>LNG_01067</source><translation>Doba provozu aplikace</translation></message><message><source>LNG_01068</source><translation>Doba provozuschopnosti systému</translation></message><message><source>LNG_01069</source><translation>Čas</translation></message><message><source>LNG_01070</source><translation>Typ</translation></message><message><source>LNG_01071</source><translation>IP</translation></message><message><source>LNG_01072</source><translation>Uživatel</translation></message><message><source>LNG_01073</source><translation>Akce</translation></message><message><source>LNG_01074</source><translation>Detail</translation></message></context>
     <context>
@@ -5831,7 +5899,7 @@
         </message>
         <message>
             <source>LNG_00838</source>
-            <translation>Pouze CPU (výchozí)</translation>
+            <translation>Pouze CPU</translation>
         </message>
         <message>
             <source>LNG_00839</source>
@@ -6012,7 +6080,7 @@ Vestavěné bezpečnostní ochrany (3 vrstvy):
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Výchozí: Arkanista/KVision. Přijímá vlastníka/repo nebo úplnou https:// URL do version.json.</translation>
+            <translation>Výchozí: cloudit24/KVision. Přijímá vlastníka/repo nebo úplnou https:// URL do version.json.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -6100,7 +6168,7 @@ Vestavěné bezpečnostní ochrany (3 vrstvy):
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Nechte prázdné pro výchozí (Arkanista/KVision)</translation>
+            <translation>Nechte prázdné pro výchozí (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -6125,6 +6193,42 @@ Vestavěné bezpečnostní ochrany (3 vrstvy):
         <message>
             <source>LNG_00949</source>
             <translation>Opraveno zamrzání/selhání uživatelského rozhraní desktopu při změně jazyka, konflikt při vzdáleném restartu v jedné instanci, integrované čtení statistik GPU /proc/&lt;pid&gt;/fdinfo, výchozí pojmenování rozvržení NVR na webovém panelu a nástrojích pro rozložení a mřížku, zalamování verzí postranního panelu Nastavení a zachování velikosti okna přes přechody na celou obrazovku/maximalizace.</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Nástroje rozložení</translation>
+        </message>
+        <message>
+            <source>LNG_S0110</source>
+            <translation>Motiv</translation>
+        </message>
+        <message>
+            <source>LNG_S0111</source>
+            <translation>Tmavý</translation>
+        </message>
+        <message>
+            <source>LNG_S0112</source>
+            <translation>Světlý</translation>
+        </message>
+        <message>
+            <source>LNG_S0116</source>
+            <translation>Zpět na živý obraz</translation>
+        </message>
+        <message>
+            <source>LNG_S0128</source>
+            <translation>Autoři</translation>
+        </message>
+        <message>
+            <source>LNG_S0129</source>
+            <translation>KVision (Station): %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0130</source>
+            <translation>Založeno na KVision, autor: %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0131</source>
+            <translation>To je založeno na CCTV Viewer, autor: %1</translation>
         </message>
     <message><source>LNG_00950</source><translation>Automatická bezpečnostní ochrana VRAM/RAM před přidělením slotů GPU (NVML, Linux sysfs, Windows DXGI a iGPU RAM) – ponechá zbývající kamery bezpečně na CPU, když dojde paměť, aniž by se zpomalilo načítání sítě.</translation></message><message><source>LNG_00951</source><translation>Živé přepínání rozložení CPU/GPU bez zamrznutí a automatické přerovnávání slotů: dlaždice bez volného slotu nebo volného prostoru VRAM zůstávají na CPU bez opětovného připojení, zatímco změna limitu slotu GPU okamžitě upgraduje čekající kamery CPU nebo uvolní přebytečné toky GPU.</translation></message><message><source>LNG_00952</source><translation>Nižší využití VRAM na tok GPU (užší fronta hardwarových rámců), automatický 30sekundový jistič při selhání alokace a indikátor limitu VRAM v Nastavení a na panelu Web Remote Control.</translation></message><message><source>LNG_00953</source><translation>Automaticky znovu získat Linux Keep Awake / Prevent Screen Blanking Inhibitory D-Bus, pokud se spořič obrazovky plochy nebo služba správy napájení spustí pozdě při přihlášení nebo restartu.</translation></message><message><source>LNG_00955</source><translation>Průhlednost pozadí panelu akcí pohledu</translation></message><message><source>LNG_00956</source><translation>Řídí neprůhlednost jednotného pruhu akcí a hlasitosti v živém náhledu a archivních výřezech (0 % = plné, 100 % = průhledné).</translation></message><message><source>LNG_00957</source><translation>Výkonový profil (slabý hardware)</translation></message><message><source>LNG_00958</source><translation>Normální (plné)</translation></message><message><source>LNG_00959</source><translation>Eco (hladké)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (klíčové snímky)</translation></message><message><source>LNG_00961</source><translation>Funguje nezávisle na dekódování CPU/GPU a vztahuje se pouze na dlaždice mřížky. Otevření fotoaparátu v režimu celé obrazovky, 1:1 nebo rychlého přehrávání automaticky obnoví plnou kvalitu a snímkovou frekvenci. Eco používá konfigurovatelné omezení FPS, deaktivuje vyhlazování, snižuje streamy širší než 960 pixelů a přeskakuje B-snímky (šetří většinou zatížení GPU/kompozitáře; CCTV dílčí toky bez B-snímků stále dekódují každý P-snímek). Ultra-Eco dekóduje klíčové snímky pouze na mřížkách s více než 4 kamerami (až o 80–90 % méně CPU a nižší VRAM).</translation></message><message><source>LNG_00962</source><translation>Pozastavit dekódování a vykreslování videa, když je okno minimalizováno</translation></message><message><source>LNG_00963</source><translation>Platí nezávisle na okno (hlavní nebo každé pomocné okno). Udržuje streamy RTSP připojené při pozastavení dekódování a vykreslování videa, dokud se okno neobnoví.</translation></message><message><source>LNG_00964</source><translation>Název pracovní stanice</translation></message><message><source>LNG_00965</source><translation>Zobrazeno v záhlaví webového dálkového ovládání. Chcete-li použít název hostitele tohoto počítače (%1), ponechte prázdné.</translation></message><message><source>LNG_00966</source><translation>Řízení přístupu IP (Seznam povolených / Seznam blokovaných)</translation></message><message><source>LNG_00967</source><translation>Připojení, která neodpovídají žádnému pravidlu povolení, jsou ve výchozím nastavení před TLS handshake odmítnuta. Blocklist má vždy přednost před povolenými pravidly. Upravitelné pouze z desktopové aplikace.</translation></message><message><source>LNG_00968</source><translation>Povolit privátní/lokální sítě (LAN, RFC 1918, link-local, ULA)</translation></message><message><source>LNG_00969</source><translation>Vždy povolit localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Povolené adresy IP / CIDR / rozsahy (jedna na řádek, # komentář)</translation></message><message><source>LNG_00971</source><translation>Blokované adresy IP / CIDR / rozsahy (nejvyšší priorita)</translation></message><message><source>LNG_00972</source><translation>Použít pravidla IP</translation></message><message><source>LNG_00973</source><translation>Byla použita pravidla přístupu IP.</translation></message><message><source>LNG_00974</source><translation>Neplatné záznamy IP/CIDR: %1</translation></message><message><source>LNG_00975</source><translation>Upozornění: Seznam povolených obsahuje rozsahy veřejných nebo zástupných znaků (např. 0.0.0.0/0). Ujistěte se, že je povoleno HTTPS a silné heslo.</translation></message><message><source>LNG_00976</source><translation>Otestujte IP adresu</translation></message><message><source>LNG_00977</source><translation>Povoleno (%1)</translation></message><message><source>LNG_00978</source><translation>Blokováno (%1)</translation></message><message><source>LNG_00979</source><translation>Nedávno zablokovaná připojení</translation></message><message><source>LNG_00980</source><translation>+ Povolit</translation></message><message><source>LNG_00981</source><translation>Jasný</translation></message><message><source>LNG_00989</source><translation>Grid FPS limit (Eco)</translation></message><message><source>LNG_00990</source><translation>Protokol auditu vzdáleného přístupu</translation></message><message><source>LNG_00991</source><translation>Trvalá historie vzdálených přihlášení, blokovaných připojení a akcí vzdálené nabídky (uchovávání: %1 dní). Zobrazení pouze pro čtení.</translation></message><message><source>LNG_00996</source><translation>Vyhledat IP, uživatele, akci...</translation></message><message><source>LNG_00997</source><translation>Obnovit</translation></message><message><source>LNG_00998</source><translation>Žádné položky protokolu auditu neodpovídají aktuálnímu filtru.</translation></message><message><source>LNG_00999</source><translation>Zobrazuje se %1 z %2 záznamů</translation></message><message><source>LNG_00992</source><translation>Vše</translation></message><message><source>LNG_00993</source><translation>Přihlášení</translation></message><message><source>LNG_00994</source><translation>Akce</translation></message><message><source>LNG_00995</source><translation>Blokováno</translation></message><message><source>LNG_01000</source><translation>Volitelné hardwarové dekódování videa (GPU) (ve výchozím nastavení vypnuto) s globálním nastavením, pro jednotlivé rozvržení a pomocným nastavením okna, automatickou ochranou VRAM/RAM, plynulé živé přepínání CPU/GPU, dynamické vyvažování slotů a podrobné odznaky dekódování (nejlépe na slabších CPU s vyhrazeným GPU).</translation></message><message><source>LNG_01001</source><translation>Vestavěný panel webového dálkového ovládání HTTPS LAN (ve výchozím nastavení vypnutý) se sekcemi pro jednotlivá okna pro hlavní a pomocné monitory, živý náhled mřížky se zachytáváním snímků na vyžádání, živé statistické grafy, přepínání zobrazení a nabídky po kliknutí pravým tlačítkem, export/import konfigurace, název pracovní stanice, zapamatovaná nastavení formuláře a chráněný kanál vlastní aktualizace.</translation></message><message><source>LNG_01002</source><translation>Zabezpečení vzdáleného přístupu: pouze desktop Default-Deny IP/CIDR povolený a blokovaný (LAN a localhost povoleny ve výchozím nastavení) s živým IP testerem a seznamem nedávno blokovaných, plus trvalý 30denní protokol auditu vzdálených přihlášení, zablokovaných pokusů a akcí, které lze zobrazit pouze pro čtení v Nastavení (uchování lze upravit pouze v KVision.conf).</translation></message><message><source>LNG_01003</source><translation>Výkonové profily pro slabší hardware (Normální, Eco s konfigurovatelným omezením mřížky 5/8/10/12/15 FPS, inteligentní downscaling nad 960 pixelů a vypnuté vyhlazování a Ultra-Eco klíčové snímky pouze pro mřížky na 4 kamerách) plus skutečné pozastavení dekódování a vykreslování videa v jednotlivých oknech při minimalizaci (Windows, X11,).</translation></message><message><source>LNG_01004</source><translation>Sjednocené segmentované pruhy akcí v živých výřezech, přehrávání archivů a seznam rekordérů s konfigurovatelnou průhledností, přepracovaný editor skupin rozložení s živým náhledem horní lišty a přetažením, vyhrazené karty Decoding &amp; Quality a Remote Control, globální přepínač Auto/Main/Sub stream a dvouřádkové grafy CPU/GPU/VRAM včetně integrovaných GPU.</translation></message><message><source>LNG_01005</source><translation>Automatická obnova služeb Linux Keep Awake / Prevent Screen Blanking při pozdním spuštění nebo restartu, plus opravy zamrznutí/zhroucení jazykových přepínačů, perzistence pravidel přístupu IP, obnovení přehrávání po zrušení minimalizace, konflikty vzdáleného restartu, výchozí pojmenování rozvržení NVR, zalamování verzí a perzistence velikosti okna.</translation></message><message><source>LNG_01010</source><translation>Přidáno bezhlavé ovládání SSH / konzole pro panel Web Remote Control (vzdálený stav kvision, nastavení, povolení, zakázání, konfigurace) s živou synchronizací s nastavením a offline zálohou KVision.conf.</translation></message><message><source>LNG_01011</source><translation>Přidány příkazy kvision version a kvision status (s --running a --json) pro kontrolu běžící verze KVision, PID, uptime a WebUI URL bez zobrazení plochy.</translation></message><message><source>LNG_01012</source><translation>Líně načtený Hikvision libPlayCtrl.so na Linuxu, takže bezhlavý výstup CLI a roury JSON zůstávají čisté bez hluku XOpenDisplay z libSuperRender.so (spouštění GUI stále předehřívá PlayM4 na pozadí).</translation></message><message><source>LNG_01006</source><translation>Po restartu si zapamatujte pozice oken, monitory a otevřená okna</translation></message><message><source>LNG_01007</source><translation>Obnoví hlavní a pomocná okna na jejich monitorech (celá obrazovka, maximalizovaná nebo okna). Poznámka: V systému Linux Wayland se obnoví cílový monitor a velikost okna, zatímco přesné souřadnice dílčího monitoru u oken, které nejsou na celou obrazovku, závisí na sadě.</translation></message><message><source>LNG_01008</source><translation>Obnovit výchozí pozice oken</translation></message><message><source>LNG_01009</source><translation>Pozice oken se resetují na výchozí</translation></message><message><source>LNG_01013</source><translation>Po restartu si zapamatujte načtený pohled v pomocných oknech</translation></message><message><source>LNG_01014</source><translation>Automaticky obnoví poslední vybrané rozložení kamery v každém pomocném okně při opětovném otevření nebo po restartu.</translation></message><message><source>LNG_01015</source><translation>Umístění okna s více monitory a pomocné obnovení: pamatuje si hlavní a pomocné monitory oken, velikosti, stavy (celá obrazovka, maximalizované nebo v okně – včetně podpory více monitorů Linux Wayland), otevřená pomocná okna a načtená zobrazení v pomocných oknech po restartu, plus přepínače Nastavení a tlačítko Obnovit pozice oken na výchozí.</translation></message><message><source>LNG_01064</source><translation>Přidán správce zálohování WebUI (detekce souborů služby zálohování systemd a .bak) s místním vytvářením/obnovováním, automatickým bezpečnostním zálohováním před obnovením, dvojitým potvrzením a dezinfekcí pouze HTTPS (bez hesel) nebo úplným stažením.</translation></message><message><source>LNG_01065</source><translation>Přidán monitor stavu WebUI NVR s utlumením výstrah, přepínáním a stahováním dynamického diagnostického protokolu a prohlížečem protokolu auditu pouze pro čtení.</translation></message><message><source>LNG_01066</source><translation>Přidáno pomocné otevírání/zavírání okna WebUI, překrytí identifikace monitoru, nastavení umístění okna, ovládání velikosti písma odznaku výřezu, skrytí odznaku náhledu mřížky, skládací sekce a konzistentní ochrany exportu/importu pouze HTTPS.</translation></message><message><source>LNG_01075</source><translation>Opraveno tiché havárie Unixu SIGPIPE při otevírání pomocných oken z WebUI, posílený nástroj pro sledování konfigurace, spouštění/odstranění pomocného procesu a zpracování mutexu diagnostického protokolu</translation></message><message><source>LNG_01076</source><translation>Vylepšená detekce primárního monitoru napříč platformami (Windows, X11, macOS, KDE Plasma a GNOME Wayland) a možnost Obnovit pozice oken přesune všechna otevřená okna zpět na primární obrazovku</translation></message><message><source>LNG_01077</source><translation>Opravená obnova/import zálohy WebUI uchovávání NVR, import konfigurace pouze HTTPS, generování PowerShell 5.1 TLS v systému Windows, případy okrajů redakce hesel a analýza IP ACL</translation></message><message><source>LNG_01078</source><translation>Rozšířila a lokalizovala tabulku WebUI Audit Log bez zalamování sloupců Time/IP, opravila prahové hodnoty Eco/Auto-GPU a obnovení synchronizace QmlAVDecoder a opravila štítek Layout Groups „Collapsed by default“</translation></message><message><source>LNG_01079</source><translation>O</translation></message><message><source>LNG_01080</source><translation>Multiplatformní NVR a IP kamera Video Management System</translation></message><message><source>LNG_01081</source><translation>Autor a poděkování</translation></message><message><source>LNG_01082</source><translation>Autor KVision: Arkanista</translation></message><message><source>LNG_01083</source><translation>Vše v KVision nad rámec původního CCTV Viewer vytvořil Arkanista pomocí AI.</translation></message><message><source>LNG_01084</source><translation>Na základě CCTV Viewer — původní autor: Evgeny S. Maksimov</translation></message><message><source>LNG_01085</source><translation>Projekt a podpora</translation></message><message><source>LNG_01086</source><translation>Pokud považujete KVision za užitečné, můžete navštívit úložiště GitHub nebo podpořit probíhající vývoj prostřednictvím Buy Me a Coffee.</translation></message><message><source>LNG_01087</source><translation>Úložiště GitHub</translation></message><message><source>LNG_01088</source><translation>Kup mi kávu</translation></message><message><source>LNG_01089</source><translation>Užitečné skripty úložiště</translation></message><message><source>LNG_01090</source><translation>Pomocné nástroje a skripty dostupné v úložišti KVision GitHub (tools/):</translation></message><message><source>LNG_01091</source><translation>Samoinstalační Linux SSH řadič (start, stop, restart, stav, aktualizace) pro správu KVision ve vybrané uživatelské relaci Wayland/X11.</translation></message><message><source>LNG_01092</source><translation>Místní simulovaný Hikvision NVR (HTTP ISAPI + RTSP) pro offline streamování, archivaci a diagnostiku portů.</translation></message><message><source>LNG_01093</source><translation>Automatizované sestavení a instalační skript pro distribuce Linuxu založené na Ubuntu a Debianu.</translation></message><message><source>LNG_01094</source><translation>Automatizované skripty pro vytváření balíčků pro Arch (.pkg.tar.zst), Debian/Ubuntu (.deb), Fedora/EL9 (.rpm), AppImage a Flatpak.</translation></message><message><source>LNG_01095</source><translation>Kopie</translation></message><message><source>LNG_01096</source><translation>Zkopírováno</translation></message></context>
     <context>
@@ -6951,6 +7055,162 @@ Vestavěné bezpečnostní ochrany (3 vrstvy):
         <message>
             <source>LNG_00505</source>
             <translation>Disk je plný (přepis zakázán)</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuDriverInstaller</name>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0032</source>
+            <translation>Install graphics driver</translation>
+        </message>
+        <message>
+            <source>LNG_S0033</source>
+            <translation>Installing driver…</translation>
+        </message>
+        <message>
+            <source>LNG_S0034</source>
+            <translation>Driver setup finished. Restart the computer to use it.</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderCard</name>
+        <message>
+            <source>LNG_00081</source>
+            <translation>Zobrazit seznam kamer NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00082</source>
+            <translation>Otevřete přihlašovací stránku NVR v prohlížeči</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniatury: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Obnovte rozložení NVR</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Více</translation>
+        </message>
+        <message>
+            <source>LNG_S0113</source>
+            <translation>Připojeno</translation>
+        </message>
+        <message>
+            <source>LNG_S0114</source>
+            <translation>Nepřipojeno</translation>
+        </message>
+        <message>
+            <source>LNG_S0115</source>
+            <translation>Vyžaduje pozornost</translation>
+        </message>
+        <message>
+            <source>LNG_S0117</source>
+            <translation>Dešifrováno vaším klíčem streamu</translation>
+        </message>
+        <message>
+            <source>LNG_S0118</source>
+            <translation>Kamery: %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0119</source>
+            <translation>Otevřít kamery</translation>
+        </message>
+        <message>
+            <source>LNG_S0120</source>
+            <translation>Upravit</translation>
+        </message>
+        <message>
+            <source>LNG_S0121</source>
+            <translation>Zobrazit všechny (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_S0134</source>
+            <translation>Posunout nahoru</translation>
+        </message>
+        <message>
+            <source>LNG_S0135</source>
+            <translation>Posunout dolů</translation>
+        </message>
+        <message>
+            <source>LNG_S0136</source>
+            <translation>Odebrat rekordér</translation>
+        </message>
+        <message>
+            <source>LNG_S0140</source>
+            <translation>Zapnout pohyb kamer (PTZ)</translation>
+        </message>
+        <message>
+            <source>LNG_S0141</source>
+            <translation>Vypnout pohyb kamer (PTZ)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RemotePortStatus</name>
+        <message>
+            <source>LNG_S0061</source>
+            <translation>If this computer has a firewall, open the port in it yourself.</translation>
+        </message>
+        <message>
+            <source>LNG_S0062</source>
+            <translation>Changing the firewall. Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0063</source>
+            <translation>Firewall updated.</translation>
+        </message>
+        <message>
+            <source>LNG_S0064</source>
+            <translation>The firewall was not changed. Run this command in a terminal:</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdateButton</name>
+        <message>
+            <source>LNG_S0001</source>
+            <translation>Check for updates</translation>
+        </message>
+        <message>
+            <source>LNG_S0002</source>
+            <translation>Install update</translation>
+        </message>
+        <message>
+            <source>LNG_S0003</source>
+            <translation>Downloading…</translation>
+        </message>
+        <message>
+            <source>LNG_S0004</source>
+            <translation>Installing…</translation>
+        </message>
+        <message>
+            <source>LNG_S0005</source>
+            <translation>Restart KVision</translation>
+        </message>
+        <message>
+            <source>LNG_S0006</source>
+            <translation>Checking…</translation>
+        </message>
+        <message>
+            <source>LNG_S0007</source>
+            <translation>Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0009</source>
+            <translation>You have the newest version.</translation>
+        </message>
+        <message>
+            <source>LNG_S0010</source>
+            <translation>Could not check for updates.</translation>
         </message>
     </context>
 </TS>

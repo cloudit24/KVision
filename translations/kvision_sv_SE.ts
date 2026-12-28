@@ -113,7 +113,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Lämna tomt för standard (Arkanista/KVision)</translation>
+            <translation>Lämna tomt för standard (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -1482,6 +1482,34 @@
         <message>
             <source>LNG_00826</source>
             <translation>BETA-funktion — kanske inte fungerar som förväntat eller alls.</translation>
+        </message>
+        <message>
+            <source>LNG_00313</source>
+            <translation>Inspelare</translation>
+        </message>
+        <message>
+            <source>LNG_S0122</source>
+            <translation>Lägg till inspelare</translation>
+        </message>
+        <message>
+            <source>LNG_S0123</source>
+            <translation>Redigera inspelare</translation>
+        </message>
+        <message>
+            <source>LNG_S0124</source>
+            <translation>Portar och fjärråtkomst</translation>
+        </message>
+        <message>
+            <source>LNG_S0125</source>
+            <translation>Behövs bara när strömkryptering är på. Det är verifieringskoden på inspelarens sida Platform Access.</translation>
+        </message>
+        <message>
+            <source>LNG_S0126</source>
+            <translation>Visa</translation>
+        </message>
+        <message>
+            <source>LNG_S0127</source>
+            <translation>Dölj</translation>
         </message>
     </context>
     <context>
@@ -2920,7 +2948,7 @@
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Standard: Arkanista/KVision. Accepterar ägare/repo eller en fullständig https:// URL till version.json.</translation>
+            <translation>Standard: cloudit24/KVision. Accepterar ägare/repo eller en fullständig https:// URL till version.json.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -3149,6 +3177,46 @@
         <message>
             <source>LNG_00944</source>
             <translation>Videoavkodning per layout</translation>
+        </message>
+        <message>
+            <source>LNG_00021</source>
+            <translation>Ladda ner</translation>
+        </message>
+        <message>
+            <source>LNG_S0100</source>
+            <translation>Inspelningar</translation>
+        </message>
+        <message>
+            <source>LNG_S0101</source>
+            <translation>Hitta kamera</translation>
+        </message>
+        <message>
+            <source>LNG_S0102</source>
+            <translation>Ladda ner inspelningar från kamerorna i den här vyn</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Mer</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Layoutverktyg</translation>
+        </message>
+        <message>
+            <source>LNG_S0105</source>
+            <translation>Rutnätsstorlek</translation>
+        </message>
+        <message>
+            <source>LNG_S0137</source>
+            <translation>Vy %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0138</source>
+            <translation>Nytt fönster</translation>
+        </message>
+        <message>
+            <source>LNG_S0142</source>
+            <translation>Stäng KVision</translation>
         </message>
     <message><source>LNG_00954</source><translation>Tillämpa på alla layouter</translation></message><message><source>LNG_01016</source><translation>Fönster och placering</translation></message><message><source>LNG_01017</source><translation>Öppna extra fönster</translation></message><message><source>LNG_01018</source><translation>Stäng fönstret</translation></message><message><source>LNG_01019</source><translation>Stäng hjälpfönstret #%1?</translation></message><message><source>LNG_01020</source><translation>Identifiera monitorer</translation></message><message><source>LNG_01021</source><translation>Återställa fönsterpositioner till standard?</translation></message><message><source>LNG_01022</source><translation>Diagnostik och loggar</translation></message><message><source>LNG_01023</source><translation>Ladda ner diagnostiklogg</translation></message><message><source>LNG_01024</source><translation>Ingen loggfil ännu</translation></message><message><source>LNG_01025</source><translation>Revisionslogg</translation></message><message><source>LNG_01026</source><translation>Alla</translation></message><message><source>LNG_01027</source><translation>Inloggningar</translation></message><message><source>LNG_01028</source><translation>Åtgärder</translation></message><message><source>LNG_01029</source><translation>Blockerad</translation></message><message><source>LNG_01030</source><translation>System</translation></message><message><source>LNG_01031</source><translation>Söka...</translation></message><message><source>LNG_01032</source><translation>Uppdatera</translation></message><message><source>LNG_01033</source><translation>Säkerhetskopieringar</translation></message><message><source>LNG_01034</source><translation>Hantera säkerhetskopior</translation></message><message><source>LNG_01035</source><translation>Skapa säkerhetskopia nu</translation></message><message><source>LNG_01036</source><translation>Återställa</translation></message><message><source>LNG_01037</source><translation>Ladda ner (inga lösenord)</translation></message><message><source>LNG_01038</source><translation>Ladda ner hela (med lösenord)</translation></message><message><source>LNG_01039</source><translation>Säkerhetsmeddelande: Konfigurationssäkerhetskopior innehåller lagrade NVR-, kamera- och WebUI-lösenord.</translation></message><message><source>LNG_01040</source><translation>Nedladdningar är inaktiverade i vanligt HTTP-läge. Aktivera HTTPS för att ladda ner säkerhetskopior.</translation></message><message><source>LNG_01041</source><translation>Återställ säkerhetskopiering av konfiguration</translation></message><message><source>LNG_01042</source><translation>Aktiva inställningar kommer att säkerhetskopieras automatiskt innan den här filen återställs. Alla nuvarande inställningar kommer att ersättas.</translation></message><message><source>LNG_01043</source><translation>Fortsätt till slutlig bekräftelse</translation></message><message><source>LNG_01044</source><translation>Är du säker på att du vet vad du gör? Detta kommer att skriva över din aktiva KVision-konfiguration med:</translation></message><message><source>LNG_01045</source><translation>Ja, återställ säkerhetskopian nu</translation></message><message><source>LNG_01046</source><translation>Avboka</translation></message><message><source>LNG_01047</source><translation>Varning: Den här filen innehåller klartextlösenord, strömnycklar och WebUI-uppgifter. Ladda bara ned över en betrodd enhet och radera den när du är klar. Fortsätta?</translation></message><message><source>LNG_01048</source><translation>Inga säkerhetskopior hittades ännu.</translation></message><message><source>LNG_01049</source><translation>Göm märken</translation></message><message><source>LNG_01050</source><translation>Visa märken</translation></message><message><source>LNG_01051</source><translation>Komprimera alla</translation></message><message><source>LNG_01052</source><translation>Utöka alla</translation></message><message><source>LNG_01053</source><translation>Service backup</translation></message><message><source>LNG_01054</source><translation>Auto (.bak)</translation></message><message><source>LNG_01055</source><translation>Inga revisionsposter hittades.</translation></message><message><source>LNG_01056</source><translation>Inga inspelare kontrollerade ännu.</translation></message><message><source>LNG_01057</source><translation>Säkerhetskopiering skapad: %1</translation></message><message><source>LNG_01058</source><translation>Säkerhetskopiering återställd: %1 (säkerhetssäkerhetskopiering: %2)</translation></message><message><source>LNG_01059</source><translation>Lagring: %1 dagar</translation></message><message><source>LNG_01060</source><translation>Åtgärden misslyckades</translation></message><message><source>LNG_01061</source><translation>Starta om KVision automatiskt efter återställning</translation></message><message><source>LNG_01062</source><translation>NVR</translation></message><message><source>LNG_01063</source><translation>Statistik</translation></message><message><source>LNG_01067</source><translation>Appens drifttid</translation></message><message><source>LNG_01068</source><translation>Systemuppetid</translation></message><message><source>LNG_01069</source><translation>Tid</translation></message><message><source>LNG_01070</source><translation>Typ</translation></message><message><source>LNG_01071</source><translation>IP</translation></message><message><source>LNG_01072</source><translation>Användare</translation></message><message><source>LNG_01073</source><translation>Handling</translation></message><message><source>LNG_01074</source><translation>Detalj</translation></message></context>
     <context>
@@ -5831,7 +5899,7 @@
         </message>
         <message>
             <source>LNG_00838</source>
-            <translation>Endast CPU (standard)</translation>
+            <translation>Endast CPU</translation>
         </message>
         <message>
             <source>LNG_00839</source>
@@ -6012,7 +6080,7 @@ Inbyggda säkerhetsskydd (3 lager):
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Standard: Arkanista/KVision. Accepterar ägare/repo eller en fullständig https:// URL till version.json.</translation>
+            <translation>Standard: cloudit24/KVision. Accepterar ägare/repo eller en fullständig https:// URL till version.json.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -6100,7 +6168,7 @@ Inbyggda säkerhetsskydd (3 lager):
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Lämna tomt för standard (Arkanista/KVision)</translation>
+            <translation>Lämna tomt för standard (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -6125,6 +6193,42 @@ Inbyggda säkerhetsskydd (3 lager):
         <message>
             <source>LNG_00949</source>
             <translation>Fast skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instans konflikt, integrerad GPU /proc/&lt;pid&gt;/fdinfo statistikläsning, namngivning av standard NVR-layout i webbpanelen och Layout &amp; Grid Tools, Inställningars sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximera övergångar.</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Layoutverktyg</translation>
+        </message>
+        <message>
+            <source>LNG_S0110</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>LNG_S0111</source>
+            <translation>Mörkt</translation>
+        </message>
+        <message>
+            <source>LNG_S0112</source>
+            <translation>Ljust</translation>
+        </message>
+        <message>
+            <source>LNG_S0116</source>
+            <translation>Tillbaka till livevy</translation>
+        </message>
+        <message>
+            <source>LNG_S0128</source>
+            <translation>Medverkande</translation>
+        </message>
+        <message>
+            <source>LNG_S0129</source>
+            <translation>KVision (Station) av %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0130</source>
+            <translation>Baserat på KVision av %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0131</source>
+            <translation>Som är baserat på CCTV Viewer av %1</translation>
         </message>
     <message><source>LNG_00950</source><translation>Automatiskt VRAM/RAM-säkerhetsskydd före allokering av GPU-platser (NVML, Linux sysfs, Windows DXGI och iGPU RAM) — lämnar kvarvarande kameror säkert på CPU när minnet tar slut utan att sakta ner laddningen av nätet.</translation></message><message><source>LNG_00951</source><translation>Frysfri live-CPU/GPU-layoutbyte och automatisk slotombalansering: brickor utan ledig plats eller VRAM-utrymme stannar kvar på CPU utan att återansluta, medan en ändring av GPU-platsgränsen omedelbart uppgraderar väntande CPU-kameror eller frigör överflödiga GPU-strömmar.</translation></message><message><source>LNG_00952</source><translation>Lägre VRAM-användning per GPU-ström (tightare hårdvarubildkö), automatisk 30-sekunders tilldelningsfelbrytare och en VRAM-gränsindikator i Inställningar och webbfjärrkontrollpanelen.</translation></message><message><source>LNG_00953</source><translation>Återskaffa automatiskt Linux Keep Awake / Förhindra D-Bus-hämmare för skärmtomning om skrivbordets skärmsläckare eller energihanteringstjänst startar sent vid inloggning eller omstart.</translation></message><message><source>LNG_00955</source><translation>Åtgärdsfältets bakgrundsgenomskinlighet</translation></message><message><source>LNG_00956</source><translation>Styr opaciteten för den förenade handlings- och volymfältet i livevy och arkivvisningsportar (0% = solid, 100% = transparent).</translation></message><message><source>LNG_00957</source><translation>Prestandaprofil (svag hårdvara)</translation></message><message><source>LNG_00958</source><translation>Normal (Full)</translation></message><message><source>LNG_00959</source><translation>Eco (smidig)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (nyckelramar)</translation></message><message><source>LNG_00961</source><translation>Fungerar oberoende av CPU/GPU-avkodning och gäller endast rutnät. Om du öppnar en kamera i helskärm, 1:1 eller snabbuppspelning återställs automatiskt full kvalitet och bildhastighet. Eco använder ett konfigurerbart FPS-lock, inaktiverar utjämning, nedskalar strömmar bredare än 960px och hoppar över B-frames (sparar mestadels GPU/kompositorbelastning; CCTV-subströmmar utan B-frames avkodar fortfarande varje P-bildruta). Ultra-Eco avkodar nyckelbildrutor endast på rutnät med fler än 4 kameror (upp till 80-90 % mindre CPU och lägre VRAM).</translation></message><message><source>LNG_00962</source><translation>Pausa videoavkodning och rendering när fönstret är minimerat</translation></message><message><source>LNG_00963</source><translation>Gäller oberoende per fönster (huvud- eller varje extra fönster). Håller RTSP-strömmar anslutna medan videoavkodning och rendering pausas tills fönstret återställs.</translation></message><message><source>LNG_00964</source><translation>Arbetsstationens namn</translation></message><message><source>LNG_00965</source><translation>Visas i webbfjärrkontrollens rubrik. Lämna tomt om du vill använda den här datorns värdnamn (%1).</translation></message><message><source>LNG_00966</source><translation>IP-åtkomstkontroll (tillåtelselista/blockeringslista)</translation></message><message><source>LNG_00967</source><translation>Anslutningar som inte matchar någon tillåtsregel nekas som standard före TLS-handskakning. Blocklist har alltid prioritet över tillåtna regler. Kan endast redigeras från skrivbordsappen.</translation></message><message><source>LNG_00968</source><translation>Tillåt privata/lokala nätverk (LAN, RFC 1918, länklokalt, ULA)</translation></message><message><source>LNG_00969</source><translation>Tillåt alltid localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Tillåtna IP-adresser/CIDR/intervall (en per rad, # kommentar)</translation></message><message><source>LNG_00971</source><translation>Blockerade IP:er/CIDR/intervall (högsta prioritet)</translation></message><message><source>LNG_00972</source><translation>Tillämpa IP-regler</translation></message><message><source>LNG_00973</source><translation>IP-åtkomstregler tillämpas.</translation></message><message><source>LNG_00974</source><translation>Ogiltiga IP/CIDR-poster: %1</translation></message><message><source>LNG_00975</source><translation>Varning: godkännandelistan innehåller offentliga eller jokerteckenintervall (t.ex. 0.0.0.0/0). Se till att HTTPS och ett starkt lösenord är aktiverade.</translation></message><message><source>LNG_00976</source><translation>Testa IP-adressen</translation></message><message><source>LNG_00977</source><translation>Tillåtet (%1)</translation></message><message><source>LNG_00978</source><translation>Blockerad (%1)</translation></message><message><source>LNG_00979</source><translation>Nyligen blockerade anslutningar</translation></message><message><source>LNG_00980</source><translation>+ Tillåt</translation></message><message><source>LNG_00981</source><translation>Rensa</translation></message><message><source>LNG_00989</source><translation>Grid FPS-gräns (Eco)</translation></message><message><source>LNG_00990</source><translation>Granskningslogg för fjärråtkomst</translation></message><message><source>LNG_00991</source><translation>Beständig historik över fjärrinloggningar, blockerade anslutningar och fjärrmenyåtgärder (lagring: %1 dagar). Skrivskyddad vy.</translation></message><message><source>LNG_00996</source><translation>Sök IP, användare, åtgärd...</translation></message><message><source>LNG_00997</source><translation>Uppdatera</translation></message><message><source>LNG_00998</source><translation>Inga granskningsloggposter matchar det aktuella filtret.</translation></message><message><source>LNG_00999</source><translation>Visar %1 av %2 poster</translation></message><message><source>LNG_00992</source><translation>Alla</translation></message><message><source>LNG_00993</source><translation>Inloggningar</translation></message><message><source>LNG_00994</source><translation>Åtgärder</translation></message><message><source>LNG_00995</source><translation>Blockerad</translation></message><message><source>LNG_01000</source><translation>Valfri hårdvara (GPU) videoavkodning (av som standard) med globala, per-layout och extra fönsterinställningar, automatiskt VRAM/RAM-säkerhetsskydd, smidig live-CPU/GPU-växling, dynamisk kortplatsombalansering och detaljerade avkodningsmärken (bäst på svagare processorer med en dedikerad GPU).</translation></message><message><source>LNG_01001</source><translation>Inbyggd HTTPS LAN-webbfjärrkontrollpanel (av som standard) med sektioner per fönster för huvud- och extramonitorer, förhandsgranskning av live-rutnät med ramfångst på begäran, livestatistikdiagram, växlar för visning och högerklicksmeny, konfigurering av export/import, arbetsstationsnamn, minnesvärda formulärinställningar och en skyddad anpassad uppdateringskanal.</translation></message><message><source>LNG_01002</source><translation>Fjärråtkomstsäkerhet: Endast skrivbordet Standard-Neka IP/CIDR-tillståndslista och blockeringslista (LAN och lokal värd tillåts som standard) med live-IP-testare och nyligen blockerad lista, plus en ihållande 30-dagars granskningslogg över fjärrinloggningar, blockerade försök och åtgärder som kan visas skrivskyddat i Inställningar (retention kan endast redigeras i KVision.conf).</translation></message><message><source>LNG_01003</source><translation>Prestandaprofiler för svagare hårdvara (Normal, Eco med konfigurerbar 5/8/10/12/15 FPS grid cap, smart nedskalning över 960px och inaktiverad utjämning, och Ultra-Eco keyframes-endast för rutnät över 4 kameror) plus äkta paus per fönster för videoavkodning och rendering när de är minimerade (Windows Wayland, X11).</translation></message><message><source>LNG_01004</source><translation>Enade segmenterade åtgärdsfält i livevisningsportar, arkivuppspelning och inspelningslistan med konfigurerbar transparens, omdesignad layoutgruppredigerare med live-förhandsgranskning och dra-och-släpp, dedikerade flikar för avkodning och kvalitet och fjärrkontroll, global Auto/Main/Substream-omkopplare och dubbla linjers CPU-diagram/GPU/VRAM-diagram.</translation></message><message><source>LNG_01005</source><translation>Automatisk återställning av Linux Keep Awake / Prevent Screen Blanking-tjänster vid sen start eller omstart, plus korrigeringar för frysning/krasch av språkväxling, beständighet i IP-åtkomstregeln, återuppta uppspelning efter avminimering, fjärrstartskonflikter, standard-NVR-layoutnamn, versionsinpackning och fönsterstorleksbeständighet.</translation></message><message><source>LNG_01010</source><translation>Lade till huvudlös SSH / konsolkontroll för webbfjärrkontrollpanelen (kvision fjärrstatus, inställningar, aktivera, inaktivera, konfigurera) med livesynkronisering till Inställningar och offline KVision.conf reserv.</translation></message><message><source>LNG_01011</source><translation>Lade till kvision-version och kvision-statuskommandon (med --running och --json) för att kontrollera den körande KVision-versionen, PID, upptid och WebUI-webbadresser utan skrivbordsskärm.</translation></message><message><source>LNG_01012</source><translation>Latladdad Hikvision libPlayCtrl.so på Linux så huvudlös CLI-utgång och JSON-pipor förblir rena utan XOpenDisplay-brus från libSuperRender.so (GUI-start förvärmer fortfarande PlayM4 i bakgrunden).</translation></message><message><source>LNG_01006</source><translation>Kom ihåg fönsterpositioner, bildskärmar och öppna fönster efter omstart</translation></message><message><source>LNG_01007</source><translation>Återställer huvud- och extrafönster på deras bildskärmar (helskärmsläge, maximerat eller fönster). Obs: på Linux Wayland återställs målbildskärmen och fönsterstorleken, medan exakta underskärmskoordinater för icke-helskärmsfönster beror på kompositören.</translation></message><message><source>LNG_01008</source><translation>Återställ fönsterpositioner till standard</translation></message><message><source>LNG_01009</source><translation>Fönsterpositioner återställs till standard</translation></message><message><source>LNG_01013</source><translation>Kom ihåg laddad vy i extra fönster efter omstart</translation></message><message><source>LNG_01014</source><translation>Återställer automatiskt den senast valda kameralayouten i varje extra fönster när den öppnas igen eller efter omstart.</translation></message><message><source>LNG_01015</source><translation>Platsöverskridande flerskärmsfönsterplacering och extra restaurering: minns huvud- och extrafönstermonitorer, storlekar, tillstånd (helskärm, maximerad eller fönsterförsedd – inklusive Linux Wayland multimonitorstöd), öppna extrafönster och laddade vyer i extrafönster efter omstart, plus inställningar för växlingar och en Återställ fönsterpositioner till standardknapp.</translation></message><message><source>LNG_01064</source><translation>Lade till WebUI-säkerhetskopieringshanteraren (upptäcker systemdatorfiler för säkerhetskopiering och .bak) med lokal skapa/återställning, automatisk säkerhetskopiering för återställning, dubbel bekräftelse och endast HTTPS-sanerad (inga lösenord) eller fullständig nedladdning.</translation></message><message><source>LNG_01065</source><translation>Lade till WebUI NVR-statusmonitor med larmavstängning, dynamisk diagnostisk loggväxling och nedladdning, och en skrivskyddad granskningsloggvisning.</translation></message><message><source>LNG_01066</source><translation>Lade till WebUI extra fönster öppna/stänga, bildskärmsidentifieringsöverlägg, fönsterplaceringsinställningar, kontroll av teckensnittsstorlek för viewport-märket, gömma rutnätsförhandsgranskningsmärket, hopfällbara sektioner och konsekventa export-/importskydd för endast HTTPS.</translation></message><message><source>LNG_01075</source><translation>Fixade tysta Unix SIGPIPE-krascher vid öppning av extra fönster från WebUI, härdad konfigurationsbevakare, extra processstart/nedrivning och diagnostisk loggmutexhantering</translation></message><message><source>LNG_01076</source><translation>Förbättrad plattformsoberoende primär bildskärmsdetektering (Windows, X11, macOS, KDE Plasma &amp; GNOME Wayland) och gjorde att Återställ fönsterpositioner flyttade alla öppna fönster tillbaka till den primära skärmen</translation></message><message><source>LNG_01077</source><translation>Fixad återställning/import av NVR för säkerhetskopiering av WebUI, konfigurationsimport för endast HTTPS, PowerShell 5.1 TLS-generering på Windows, kanter för lösenordsredigering och parsning av IP ACL</translation></message><message><source>LNG_01078</source><translation>Breddade och lokaliserade WebUI-granskningsloggtabellen utan att radera Tid/IP-kolumner, fasta Eco/Auto-GPU-tröskelvärden och QmlAVDecoder-återuppta synkronisering, och fixade etiketten Layout Groups "Collapsed by default"</translation></message><message><source>LNG_01079</source><translation>Om</translation></message><message><source>LNG_01080</source><translation>Plattformsövergripande NVR och IP-kamera Video Management System</translation></message><message><source>LNG_01081</source><translation>Författare &amp; Credits</translation></message><message><source>LNG_01082</source><translation>Författare till KVision: Arkanista</translation></message><message><source>LNG_01083</source><translation>Allt i KVision utöver den ursprungliga CCTV Viewer skapades av Arkanista med hjälp av AI.</translation></message><message><source>LNG_01084</source><translation>Baserad på CCTV Viewer — originalförfattare: Evgeny S. Maksimov</translation></message><message><source>LNG_01085</source><translation>Projekt &amp; Support</translation></message><message><source>LNG_01086</source><translation>Om du tycker att KVision är användbart kan du besöka GitHub-förrådet eller stödja pågående utveckling via Buy Me a Coffee.</translation></message><message><source>LNG_01087</source><translation>GitHub Repository</translation></message><message><source>LNG_01088</source><translation>Köp mig en kaffe</translation></message><message><source>LNG_01089</source><translation>Användbara arkivskript</translation></message><message><source>LNG_01090</source><translation>Hjälpverktyg och skript tillgängliga i KVision GitHub-förvaret (verktyg/):</translation></message><message><source>LNG_01091</source><translation>Självinstallerande Linux SSH-kontroller (start, stopp, omstart, status, uppdatering) för att hantera KVision i en vald användares Wayland/X11-session.</translation></message><message><source>LNG_01092</source><translation>Lokal simulerad Hikvision NVR (HTTP ISAPI + RTSP) för offlineströmning, arkivering och portdiagnostik.</translation></message><message><source>LNG_01093</source><translation>Automatiserat bygg- och installationsskript för Ubuntu och Debian-baserade Linux-distributioner.</translation></message><message><source>LNG_01094</source><translation>Automatiserade paketbyggande skript för Arch (.pkg.tar.zst), Debian/Ubuntu (.deb), Fedora/EL9 (.rpm), AppImage och Flatpak.</translation></message><message><source>LNG_01095</source><translation>Kopiera</translation></message><message><source>LNG_01096</source><translation>Kopierade</translation></message></context>
     <context>
@@ -6951,6 +7055,162 @@ Inbyggda säkerhetsskydd (3 lager):
         <message>
             <source>LNG_00505</source>
             <translation>Disken full (överskrivning avaktiverad)</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuDriverInstaller</name>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0032</source>
+            <translation>Install graphics driver</translation>
+        </message>
+        <message>
+            <source>LNG_S0033</source>
+            <translation>Installing driver…</translation>
+        </message>
+        <message>
+            <source>LNG_S0034</source>
+            <translation>Driver setup finished. Restart the computer to use it.</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderCard</name>
+        <message>
+            <source>LNG_00081</source>
+            <translation>Visa listan över NVR-kameror</translation>
+        </message>
+        <message>
+            <source>LNG_00082</source>
+            <translation>Öppna NVR-inloggningssidan i webbläsaren</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniatyrer: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Återställ NVR-layout</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Mer</translation>
+        </message>
+        <message>
+            <source>LNG_S0113</source>
+            <translation>Ansluten</translation>
+        </message>
+        <message>
+            <source>LNG_S0114</source>
+            <translation>Inte ansluten</translation>
+        </message>
+        <message>
+            <source>LNG_S0115</source>
+            <translation>Kräver åtgärd</translation>
+        </message>
+        <message>
+            <source>LNG_S0117</source>
+            <translation>Dekrypterad med din strömnyckel</translation>
+        </message>
+        <message>
+            <source>LNG_S0118</source>
+            <translation>%1 kameror</translation>
+        </message>
+        <message>
+            <source>LNG_S0119</source>
+            <translation>Öppna kameror</translation>
+        </message>
+        <message>
+            <source>LNG_S0120</source>
+            <translation>Redigera</translation>
+        </message>
+        <message>
+            <source>LNG_S0121</source>
+            <translation>Visa alla %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0134</source>
+            <translation>Flytta upp</translation>
+        </message>
+        <message>
+            <source>LNG_S0135</source>
+            <translation>Flytta ner</translation>
+        </message>
+        <message>
+            <source>LNG_S0136</source>
+            <translation>Ta bort inspelare</translation>
+        </message>
+        <message>
+            <source>LNG_S0140</source>
+            <translation>Slå på kamerarörelse (PTZ)</translation>
+        </message>
+        <message>
+            <source>LNG_S0141</source>
+            <translation>Slå av kamerarörelse (PTZ)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RemotePortStatus</name>
+        <message>
+            <source>LNG_S0061</source>
+            <translation>If this computer has a firewall, open the port in it yourself.</translation>
+        </message>
+        <message>
+            <source>LNG_S0062</source>
+            <translation>Changing the firewall. Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0063</source>
+            <translation>Firewall updated.</translation>
+        </message>
+        <message>
+            <source>LNG_S0064</source>
+            <translation>The firewall was not changed. Run this command in a terminal:</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdateButton</name>
+        <message>
+            <source>LNG_S0001</source>
+            <translation>Check for updates</translation>
+        </message>
+        <message>
+            <source>LNG_S0002</source>
+            <translation>Install update</translation>
+        </message>
+        <message>
+            <source>LNG_S0003</source>
+            <translation>Downloading…</translation>
+        </message>
+        <message>
+            <source>LNG_S0004</source>
+            <translation>Installing…</translation>
+        </message>
+        <message>
+            <source>LNG_S0005</source>
+            <translation>Restart KVision</translation>
+        </message>
+        <message>
+            <source>LNG_S0006</source>
+            <translation>Checking…</translation>
+        </message>
+        <message>
+            <source>LNG_S0007</source>
+            <translation>Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0009</source>
+            <translation>You have the newest version.</translation>
+        </message>
+        <message>
+            <source>LNG_S0010</source>
+            <translation>Could not check for updates.</translation>
         </message>
     </context>
 </TS>

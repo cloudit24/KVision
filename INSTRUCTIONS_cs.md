@@ -306,19 +306,17 @@ Rozvržení vám umožní uspořádat uspořádání kamer na obrazovce. Na kart
 
 ### Tlačítka horní lišty (horní lišta nástrojů)
 Horní posuvný panel nástrojů poskytuje komplexní sadu navigačních a ovládacích tlačítek aplikací:
-1. **Zavřít okno (červené tlačítko ✕)**: Zavře aktivní okno. Aby se zabránilo náhodným kliknutím, zachytí událost uzavření a vyzve vás dialogovým oknem k potvrzení ukončení aplikace.
-2. **Tlačítko Připnout**: Řídí chování automatického skrývání horního panelu nástrojů. Když kolík směřuje svisle (připnutý stav), lišta je zajištěna na místě a zůstává trvale viditelná. Když se špendlík otočí o -45 stupňů (nepřipnutý stav), lišta se automaticky vysune nahoru, když myš opustí její oblast.
-3. **Celá obrazovka (ikona se zelenými šipkami)**: Okamžitě přepne aktivní okno do režimu celé obrazovky a zpět. V režimu celé obrazovky šipky směřují dovnitř (sbalí se) a v režimu okna směřují ven (rozbalí).
-4. **Minimalizovat (Ikona minimalizace azurové)**: Minimalizuje okno aplikace na hlavní panel. Jeho obnovením se okno vrátí do jeho přesného předchozího stavu (např. maximalizované nebo celá obrazovka).
-5. **⚙️ MOŽNOSTI (OPCJE)**: Přepíná okno možností konfigurace. Pokud je okno již otevřené, kliknutím na toto tlačítko jej zavřete.
-6. **📺 NOVÉ OKNO (NYNÍ OKNO)**: Otevírá nové, nezávislé a plně konfigurovatelné `Auxiliary Window`, které je ideální pro rozšíření rozvržení vašich kamer na více monitorů.
-7. **ARCHIV**: Otevře prázdný `PlaybackWindow` (přehrávač nahrávek) s aktivní časovou osou a kalendářem, což umožňuje ruční výběr kanálů streamu a kamery z libovolného nakonfigurovaného NVR prostřednictvím seznamu na postranním panelu.
-8. **NÁVOD (INSTRUKCJA)**: Otevře okno této příručky a načte kompletní uživatelskou dokumentaci v angličtině nebo polštině v závislosti na vašem aktivním národním prostředí.
-9. **📊 Přepínač STATS (STATYSTYKI)**: Přepínačem vysunete monitorovací panel Statistiky systému z levého okraje obrazovky.
-10. **Přepínač uzamčení mřížky (zámek)**: Přepínač, který po zapnutí (zvýrazněný jasně oranžovou barvou) deaktivuje akce změny velikosti mřížky na sousedních tlačítkách mřížky a chrání tak rozložení aktivní kamery před náhodnými změnami.
-11. **Výběry velikosti mřížky (od 1x1 do 9x9)**: Řada devíti tlačítek, která vám umožní okamžitě definovat řádkovou a sloupcovou strukturu vašeho výřezu (od pohledu jedné kamery 1x1 až po 81 současných kamer v rozložení 9x9). Aktuálně aktivní velikost se zvýrazní jasně oranžovou barvou.
-12. **Další možnosti (Hamburger Menu se třemi řádky)**: Tlačítko otevírající posuvný panel nástrojů `Layout & Grid Tools` pro pokročilé ladění mřížky, úpravy geometrie a možnosti ladění (podrobnosti níže).
-13. **Tlačítka předvolby/zobrazení**: Dynamicky vykreslená tlačítka na pravé straně panelu nástrojů představující vaše nakonfigurovaná a viditelná přednastavená rozvržení (např. *📹 NVR*, *Zobrazení 1* atd.). Klepnutím na tlačítko okamžitě přepnete mřížku. Aktivní pohled se zvýrazňuje jasně světle tyrkysovou barvou.
+* {ICON:quit} **Zavřít okno**: Vyzve k potvrzení a zavře aktivní okno nebo aplikaci.
+* {ICON:pin} **Připínáček**: Uzamyká horní panel v rozbaleném stavu nebo umožňuje automatické sbalení.
+* {ICON:fullscreen} **Celá obrazovka**: Přepne aktivní okno do režimu celé obrazovky.
+* {ICON:minimize} **Minimalizovat**: Minimalizuje okno aplikace na systémovou lištu.
+* {ICON:options} **Možnosti**: Otevře nebo zavře okno možností konfigurace (nastavení a záznamníky).
+* {ICON:new_window} **Nové okno**: Otevře nové, nezávislé pomocné okno pro toky kamer.
+* {ICON:archive} **Archivovat**: Otevře okno archivu přehrávaných nahrávek (časová osa a kalendář).
+* {ICON:instructions} **Pokyny**: Otevře tuto uživatelskou příručku a okno technické pomoci.
+* {ICON:stats} **Statistiky**: Přepíná posuvný panel statistik systému (CPU, RAM, GPU, Net).
+* {ICON:lock} **Zámek mřížky**: Deaktivuje úpravy rozdělení mřížky pro ochranu vašeho aktivního rozvržení.
+* {ICON:hamburger} **Další možnosti**: Otevře posuvný panel nástrojů pro pokročilé velikosti dělení, poměry a slučování buněk.
 
 ### Pokročilé přizpůsobení a poměry mřížky (nástroje rozvržení a mřížky)
 Otevřením nabídky Hamburger (Další možnosti) se zobrazí specializovaný panel nástrojů pro rozvržení. Chcete-li aktivovat jeho ovládací prvky:

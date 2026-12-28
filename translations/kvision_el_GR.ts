@@ -113,7 +113,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Αφήστε κενό για προεπιλογή (Arkanista/KVision)</translation>
+            <translation>Αφήστε κενό για προεπιλογή (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -1482,6 +1482,34 @@
         <message>
             <source>LNG_00826</source>
             <translation>Λειτουργία BETA — μπορεί να μην λειτουργεί όπως αναμένεται ή καθόλου.</translation>
+        </message>
+        <message>
+            <source>LNG_00313</source>
+            <translation>Καταγραφείς</translation>
+        </message>
+        <message>
+            <source>LNG_S0122</source>
+            <translation>Προσθήκη καταγραφικού</translation>
+        </message>
+        <message>
+            <source>LNG_S0123</source>
+            <translation>Επεξεργασία καταγραφικού</translation>
+        </message>
+        <message>
+            <source>LNG_S0124</source>
+            <translation>Θύρες και απομακρυσμένη πρόσβαση</translation>
+        </message>
+        <message>
+            <source>LNG_S0125</source>
+            <translation>Χρειάζεται μόνο όταν είναι ενεργή η κρυπτογράφηση ροής. Είναι ο κωδικός επαλήθευσης στη σελίδα Platform Access του καταγραφικού.</translation>
+        </message>
+        <message>
+            <source>LNG_S0126</source>
+            <translation>Εμφάνιση</translation>
+        </message>
+        <message>
+            <source>LNG_S0127</source>
+            <translation>Απόκρυψη</translation>
         </message>
     </context>
     <context>
@@ -2920,7 +2948,7 @@
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Προεπιλογή: Arkanista/KVision. Αποδέχεται κάτοχο/ρεπό ή πλήρη https:// URL στο version.json.</translation>
+            <translation>Προεπιλογή: cloudit24/KVision. Αποδέχεται κάτοχο/ρεπό ή πλήρη https:// URL στο version.json.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -3149,6 +3177,46 @@
         <message>
             <source>LNG_00944</source>
             <translation>Αποκωδικοποίηση βίντεο ανά διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00021</source>
+            <translation>Λήψη</translation>
+        </message>
+        <message>
+            <source>LNG_S0100</source>
+            <translation>Εγγραφές</translation>
+        </message>
+        <message>
+            <source>LNG_S0101</source>
+            <translation>Εύρεση κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_S0102</source>
+            <translation>Λήψη εγγραφών από τις κάμερες αυτής της προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Περισσότερα</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Εργαλεία διάταξης</translation>
+        </message>
+        <message>
+            <source>LNG_S0105</source>
+            <translation>Μέγεθος πλέγματος</translation>
+        </message>
+        <message>
+            <source>LNG_S0137</source>
+            <translation>Προβολή %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0138</source>
+            <translation>Νέο παράθυρο</translation>
+        </message>
+        <message>
+            <source>LNG_S0142</source>
+            <translation>Κλείσιμο KVision</translation>
         </message>
     <message><source>LNG_00954</source><translation>Εφαρμογή σε όλες τις διατάξεις</translation></message><message><source>LNG_01016</source><translation>Παράθυρα &amp; Τοποθέτηση</translation></message><message><source>LNG_01017</source><translation>Ανοίξτε το βοηθητικό παράθυρο</translation></message><message><source>LNG_01018</source><translation>Κλείσιμο παραθύρου</translation></message><message><source>LNG_01019</source><translation>Κλείσιμο του βοηθητικού παραθύρου #%1;</translation></message><message><source>LNG_01020</source><translation>Προσδιορίστε οθόνες</translation></message><message><source>LNG_01021</source><translation>Επαναφορά θέσεων παραθύρων στις προεπιλογές;</translation></message><message><source>LNG_01022</source><translation>Διαγνωστικά &amp; αρχεία καταγραφής</translation></message><message><source>LNG_01023</source><translation>Λήψη διαγνωστικού αρχείου καταγραφής</translation></message><message><source>LNG_01024</source><translation>Δεν υπάρχει ακόμα αρχείο καταγραφής</translation></message><message><source>LNG_01025</source><translation>Ημερολόγιο ελέγχου</translation></message><message><source>LNG_01026</source><translation>Ολοι</translation></message><message><source>LNG_01027</source><translation>Συνδέσεις</translation></message><message><source>LNG_01028</source><translation>Δράσεις</translation></message><message><source>LNG_01029</source><translation>Αποκλεισμένος</translation></message><message><source>LNG_01030</source><translation>Σύστημα</translation></message><message><source>LNG_01031</source><translation>Ερευνα...</translation></message><message><source>LNG_01032</source><translation>Φρεσκάρω</translation></message><message><source>LNG_01033</source><translation>Αντίγραφα ασφαλείας</translation></message><message><source>LNG_01034</source><translation>Διαχείριση αντιγράφων ασφαλείας</translation></message><message><source>LNG_01035</source><translation>Δημιουργήστε αντίγραφο ασφαλείας τώρα</translation></message><message><source>LNG_01036</source><translation>Επαναφέρω</translation></message><message><source>LNG_01037</source><translation>Λήψη (χωρίς κωδικούς πρόσβασης)</translation></message><message><source>LNG_01038</source><translation>Λήψη πλήρους (με κωδικούς πρόσβασης)</translation></message><message><source>LNG_01039</source><translation>Σημείωση ασφαλείας: Τα αντίγραφα ασφαλείας διαμόρφωσης περιέχουν αποθηκευμένους κωδικούς πρόσβασης NVR, κάμερας και WebUI.</translation></message><message><source>LNG_01040</source><translation>Οι λήψεις είναι απενεργοποιημένες σε απλή λειτουργία HTTP. Ενεργοποιήστε το HTTPS για λήψη αντιγράφων ασφαλείας.</translation></message><message><source>LNG_01041</source><translation>Επαναφορά αντιγράφου ασφαλείας διαμόρφωσης</translation></message><message><source>LNG_01042</source><translation>Οι ενεργές ρυθμίσεις θα δημιουργηθούν αυτόματα πριν από την επαναφορά αυτού του αρχείου. Όλες οι τρέχουσες ρυθμίσεις θα αντικατασταθούν.</translation></message><message><source>LNG_01043</source><translation>Συνεχίστε στην τελική επιβεβαίωση</translation></message><message><source>LNG_01044</source><translation>Είσαι σίγουρος ότι ξέρεις τι κάνεις; Αυτό θα αντικαταστήσει την ενεργή σας διαμόρφωση KVision με:</translation></message><message><source>LNG_01045</source><translation>Ναι, να γίνει επαναφορά του αντιγράφου ασφαλείας τώρα</translation></message><message><source>LNG_01046</source><translation>Ματαίωση</translation></message><message><source>LNG_01047</source><translation>Προειδοποίηση: Αυτό το αρχείο περιέχει κωδικούς πρόσβασης απλού κειμένου, κλειδιά ροής και διαπιστευτήρια WebUI. Κάντε λήψη μόνο μέσω μιας αξιόπιστης συσκευής και διαγράψτε την όταν τελειώσετε. Συνεχίζω;</translation></message><message><source>LNG_01048</source><translation>Δεν βρέθηκαν ακόμα αντίγραφα ασφαλείας.</translation></message><message><source>LNG_01049</source><translation>Απόκρυψη σημάτων</translation></message><message><source>LNG_01050</source><translation>Εμφάνιση σημάτων</translation></message><message><source>LNG_01051</source><translation>Σύμπτυξη όλων</translation></message><message><source>LNG_01052</source><translation>Επέκταση όλων</translation></message><message><source>LNG_01053</source><translation>Backup υπηρεσίας</translation></message><message><source>LNG_01054</source><translation>Αυτόματο (.bak)</translation></message><message><source>LNG_01055</source><translation>Δεν βρέθηκαν εγγραφές ελέγχου.</translation></message><message><source>LNG_01056</source><translation>Δεν έχουν ελεγχθεί ακόμη συσκευές εγγραφής.</translation></message><message><source>LNG_01057</source><translation>Δημιουργήθηκε αντίγραφο ασφαλείας: %1</translation></message><message><source>LNG_01058</source><translation>Έγινε επαναφορά του αντιγράφου ασφαλείας: %1 (αντίγραφο ασφαλείας: %2)</translation></message><message><source>LNG_01059</source><translation>Διατήρηση: %1 ημέρες</translation></message><message><source>LNG_01060</source><translation>Η λειτουργία απέτυχε</translation></message><message><source>LNG_01061</source><translation>Επανεκκινήστε το KVision αυτόματα μετά την επαναφορά</translation></message><message><source>LNG_01062</source><translation>NVR</translation></message><message><source>LNG_01063</source><translation>Στατιστική</translation></message><message><source>LNG_01067</source><translation>Χρόνος λειτουργίας εφαρμογής</translation></message><message><source>LNG_01068</source><translation>Χρόνος λειτουργίας συστήματος</translation></message><message><source>LNG_01069</source><translation>Φορά</translation></message><message><source>LNG_01070</source><translation>Τύπος</translation></message><message><source>LNG_01071</source><translation>IP</translation></message><message><source>LNG_01072</source><translation>Μεταχειριζόμενος</translation></message><message><source>LNG_01073</source><translation>Δράση</translation></message><message><source>LNG_01074</source><translation>Λεπτομέρεια</translation></message></context>
     <context>
@@ -5831,7 +5899,7 @@
         </message>
         <message>
             <source>LNG_00838</source>
-            <translation>Μόνο CPU (Προεπιλογή)</translation>
+            <translation>Μόνο CPU</translation>
         </message>
         <message>
             <source>LNG_00839</source>
@@ -6012,7 +6080,7 @@
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Προεπιλογή: Arkanista/KVision. Αποδέχεται κάτοχο/ρεπό ή πλήρη https:// URL στο version.json.</translation>
+            <translation>Προεπιλογή: cloudit24/KVision. Αποδέχεται κάτοχο/ρεπό ή πλήρη https:// URL στο version.json.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -6100,7 +6168,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Αφήστε κενό για προεπιλογή (Arkanista/KVision)</translation>
+            <translation>Αφήστε κενό για προεπιλογή (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -6125,6 +6193,42 @@
         <message>
             <source>LNG_00949</source>
             <translation>Διορθώθηκε το πάγωμα/κόψιμο της διεπαφής χρήστη της επιφάνειας εργασίας κατά την αλλαγή γλώσσας, η απομακρυσμένη επανεκκίνηση διένεξης μιας παρουσίας, η ενσωματωμένη ανάγνωση στατιστικών GPU /proc/&lt;pid&gt;/fdinfo, η προεπιλεγμένη ονομασία διάταξης NVR στον πίνακα ιστού και τα Εργαλεία διάταξης και πλέγματος, η αναδίπλωση της πλευρικής γραμμής ρυθμίσεων και η διατήρηση μεγέθους παραθύρου σε πλήρη οθόνη/max.</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Εργαλεία διάταξης</translation>
+        </message>
+        <message>
+            <source>LNG_S0110</source>
+            <translation>Θέμα</translation>
+        </message>
+        <message>
+            <source>LNG_S0111</source>
+            <translation>Σκούρο</translation>
+        </message>
+        <message>
+            <source>LNG_S0112</source>
+            <translation>Φωτεινό</translation>
+        </message>
+        <message>
+            <source>LNG_S0116</source>
+            <translation>Επιστροφή στη ζωντανή προβολή</translation>
+        </message>
+        <message>
+            <source>LNG_S0128</source>
+            <translation>Συντελεστές</translation>
+        </message>
+        <message>
+            <source>LNG_S0129</source>
+            <translation>KVision (Station) από %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0130</source>
+            <translation>Βασίζεται στο KVision του/της %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0131</source>
+            <translation>Το οποίο βασίζεται στο CCTV Viewer του/της %1</translation>
         </message>
     <message><source>LNG_00950</source><translation>Αυτόματη προστασία ασφαλείας VRAM/RAM πριν από την εκχώρηση υποδοχών GPU (NVML, Linux sysfs, Windows DXGI και iGPU RAM) — αφήνει τις υπόλοιπες κάμερες με ασφάλεια στη CPU όταν η μνήμη εξαντλείται χωρίς να επιβραδύνεται η φόρτωση του δικτύου.</translation></message><message><source>LNG_00951</source><translation>Εναλλαγή διάταξης CPU/GPU χωρίς πάγωμα και αυτόματη επανεξισορρόπηση της υποδοχής: τα πλακίδια χωρίς ελεύθερη υποδοχή ή χώρο κεφαλής VRAM παραμένουν στην CPU χωρίς επανασύνδεση, ενώ η αλλαγή του ορίου υποδοχής GPU αναβαθμίζει αμέσως τις κάμερες CPU που αναμένουν ή απελευθερώνει υπερβολικές ροές GPU.</translation></message><message><source>LNG_00952</source><translation>Χαμηλότερη χρήση VRAM ανά ροή GPU (πιο σφιχτή ουρά πλαισίου υλικού), αυτόματο διακόπτη αποτυχίας κατανομής 30 δευτερολέπτων και ένδειξη ορίου VRAM στις Ρυθμίσεις και στον πίνακα Τηλεχειριστηρίου Ιστού.</translation></message><message><source>LNG_00953</source><translation>Αποκτήστε εκ νέου αυτόματα το Linux Keep Awake / Αποτρέψτε αναστολείς D-Bus κενού οθόνης εάν η προφύλαξη οθόνης επιφάνειας εργασίας ή η υπηρεσία διαχείρισης ενέργειας ξεκινήσει αργά κατά τη σύνδεση ή επανεκκινήσει.</translation></message><message><source>LNG_00955</source><translation>Διαφάνεια φόντου γραμμής ενεργειών θύρας προβολής</translation></message><message><source>LNG_00956</source><translation>Ελέγχει την αδιαφάνεια της γραμμής ενοποιημένης δράσης και έντασης στις θύρες προβολής ζωντανής προβολής και αρχειοθέτησης (0% = συμπαγές, 100% = διαφανές).</translation></message><message><source>LNG_00957</source><translation>Προφίλ απόδοσης (Αδύναμο υλικό)</translation></message><message><source>LNG_00958</source><translation>Κανονικό (Πλήρης)</translation></message><message><source>LNG_00959</source><translation>Eco (ομαλή)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (Καρένα-κλειδιά)</translation></message><message><source>LNG_00961</source><translation>Λειτουργεί ανεξάρτητα από την αποκωδικοποίηση CPU/GPU και ισχύει μόνο για πλακίδια πλέγματος. Το άνοιγμα μιας κάμερας σε πλήρη οθόνη, 1:1 ή γρήγορη αναπαραγωγή επαναφέρει αυτόματα την πλήρη ποιότητα και ρυθμό καρέ. Το Eco χρησιμοποιεί ένα διαμορφώσιμο καπάκι FPS, απενεργοποιεί την εξομάλυνση, μειώνει την κλίμακα ροών μεγαλύτερου από 960 εικονοστοιχεία και παρακάμπτει τα καρέ B (εξοικονομεί κυρίως φορτίο GPU/compositor. Οι δευτερεύουσες ροές CCTV χωρίς καρέ B εξακολουθούν να αποκωδικοποιούν κάθε καρέ P). Το Ultra-Eco αποκωδικοποιεί βασικά καρέ μόνο σε πλέγματα με περισσότερες από 4 κάμερες (έως και 80-90% λιγότερη CPU και χαμηλότερη VRAM).</translation></message><message><source>LNG_00962</source><translation>Παύση της αποκωδικοποίησης και της απόδοσης βίντεο όταν ελαχιστοποιείται το παράθυρο</translation></message><message><source>LNG_00963</source><translation>Ισχύει ανεξάρτητα ανά παράθυρο (κύριο ή κάθε βοηθητικό παράθυρο). Διατηρεί τις ροές RTSP συνδεδεμένες κατά την παύση της αποκωδικοποίησης και της απόδοσης βίντεο μέχρι να αποκατασταθεί το παράθυρο.</translation></message><message><source>LNG_00964</source><translation>Όνομα σταθμού εργασίας</translation></message><message><source>LNG_00965</source><translation>Εμφανίζεται στην κεφαλίδα του τηλεχειριστηρίου Ιστού. Αφήστε κενό για να χρησιμοποιήσετε το όνομα κεντρικού υπολογιστή αυτού του υπολογιστή (%1).</translation></message><message><source>LNG_00966</source><translation>Έλεγχος πρόσβασης IP (Λίστα επιτρεπόμενων / Λίστα αποκλεισμού)</translation></message><message><source>LNG_00967</source><translation>Οι συνδέσεις που δεν αντιστοιχούν σε κανέναν κανόνα επιτρέπεται απορρίπτονται από προεπιλογή πριν από τη χειραψία TLS. Η λίστα αποκλεισμού έχει πάντα προτεραιότητα έναντι των κανόνων αποδοχής. Δυνατότητα επεξεργασίας μόνο από την εφαρμογή επιφάνειας εργασίας.</translation></message><message><source>LNG_00968</source><translation>Να επιτρέπονται ιδιωτικά/τοπικά δίκτυα (LAN, RFC 1918, link-local, ULA)</translation></message><message><source>LNG_00969</source><translation>Να επιτρέπεται πάντα ο localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Επιτρεπόμενες IP / CIDR / εύρη (ένα ανά γραμμή, # σχόλιο)</translation></message><message><source>LNG_00971</source><translation>Αποκλεισμένες διευθύνσεις IP / CIDR / εύρη (υψηλότερη προτεραιότητα)</translation></message><message><source>LNG_00972</source><translation>Εφαρμόστε κανόνες IP</translation></message><message><source>LNG_00973</source><translation>Εφαρμόστηκαν κανόνες πρόσβασης IP.</translation></message><message><source>LNG_00974</source><translation>Μη έγκυρες καταχωρίσεις IP/CIDR: %1</translation></message><message><source>LNG_00975</source><translation>Προειδοποίηση: η λίστα επιτρεπόμενων περιέχει εύρη δημόσια ή μπαλαντέρ (π.χ. 0.0.0.0/0). Βεβαιωθείτε ότι το HTTPS και ο ισχυρός κωδικός πρόσβασης είναι ενεργοποιημένοι.</translation></message><message><source>LNG_00976</source><translation>Δοκιμή διεύθυνσης IP</translation></message><message><source>LNG_00977</source><translation>Επιτρέπεται (%1)</translation></message><message><source>LNG_00978</source><translation>Αποκλείστηκε (%1)</translation></message><message><source>LNG_00979</source><translation>Πρόσφατα αποκλεισμένες συνδέσεις</translation></message><message><source>LNG_00980</source><translation>+ Να επιτρέπεται</translation></message><message><source>LNG_00981</source><translation>Σαφής</translation></message><message><source>LNG_00989</source><translation>Όριο FPS πλέγματος (Eco)</translation></message><message><source>LNG_00990</source><translation>Αρχείο καταγραφής ελέγχου απομακρυσμένης πρόσβασης</translation></message><message><source>LNG_00991</source><translation>Μόνιμο ιστορικό απομακρυσμένων συνδέσεων, αποκλεισμένων συνδέσεων και ενεργειών απομακρυσμένου μενού (διατήρηση: %1 ημέρες). Προβολή μόνο για ανάγνωση.</translation></message><message><source>LNG_00996</source><translation>Αναζήτηση IP, χρήστη, δράση...</translation></message><message><source>LNG_00997</source><translation>Φρεσκάρω</translation></message><message><source>LNG_00998</source><translation>Δεν υπάρχουν καταχωρήσεις αρχείου καταγραφής ελέγχου που να αντιστοιχούν στο τρέχον φίλτρο.</translation></message><message><source>LNG_00999</source><translation>Εμφάνιση %1 από %2 καταχωρήσεις</translation></message><message><source>LNG_00992</source><translation>Ολοι</translation></message><message><source>LNG_00993</source><translation>Συνδέσεις</translation></message><message><source>LNG_00994</source><translation>Δράσεις</translation></message><message><source>LNG_00995</source><translation>Αποκλεισμένος</translation></message><message><source>LNG_01000</source><translation>Προαιρετική αποκωδικοποίηση βίντεο υλικού (GPU) (απενεργοποιημένη από προεπιλογή) με καθολικές ρυθμίσεις, ανά διάταξη και βοηθητικές ρυθμίσεις παραθύρου, αυτόματη προστασία ασφαλείας VRAM/RAM, ομαλή εναλλαγή CPU/GPU, δυναμική εξισορρόπηση θυρίδας και λεπτομερή σήματα αποκωδικοποίησης (το καλύτερο σε πιο αδύναμες CPU με αποκλειστική GPU).</translation></message><message><source>LNG_01001</source><translation>Ενσωματωμένος πίνακας τηλεχειριστηρίου Web HTTPS LAN (απενεργοποιημένος από προεπιλογή) με τμήματα ανά παράθυρο για κύρια και βοηθητικές οθόνες, ζωντανή προεπισκόπηση πλέγματος με λήψη καρέ κατ' απαίτηση, ζωντανά γραφήματα στατιστικών στοιχείων, εναλλαγή μενού εμφάνισης και δεξί κλικ, εξαγωγή/εισαγωγή, όνομα σταθμού εργασίας, απομνημονευμένες ρυθμίσεις φόρμας και προστατευμένο προσαρμοσμένο κανάλι ενημέρωσης.</translation></message><message><source>LNG_01002</source><translation>Ασφάλεια απομακρυσμένης πρόσβασης: Λίστα και αποκλεισμός επιτρεπόμενων IP/CIDR μόνο για επιτραπέζιους υπολογιστές (LAN και localhost επιτρέπεται από προεπιλογή) με ζωντανό δοκιμαστή IP και πρόσφατα αποκλεισμένη λίστα, συν ένα μόνιμο αρχείο καταγραφής ελέγχου 30 ημερών απομακρυσμένων συνδέσεων, αποκλεισμένων προσπαθειών και ενεργειών με δυνατότητα προβολής μόνο για ανάγνωση στις Ρυθμίσεις (διατήρηση με δυνατότητα επεξεργασίας.conf μόνο στο KVision).</translation></message><message><source>LNG_01003</source><translation>Προφίλ απόδοσης για πιο αδύναμο υλικό (Κανονικό, Eco με ρυθμιζόμενο όριο πλέγματος 5/8/10/12/15 FPS, έξυπνη μείωση κλίμακας πάνω από 960 px και απενεργοποιημένη εξομάλυνση και Ultra-Eco βασικά καρέ μόνο για πλέγματα άνω των 4 καμερών) συν πραγματική παύση ανά παράθυρο κατά την αποκωδικοποίηση και απόδοση του βίντεο (ελαχιστοποίηση 1W1 σε αποκωδικοποίηση και απόδοση του βίντεο).</translation></message><message><source>LNG_01004</source><translation>Ενοποιημένες τμηματικές γραμμές ενεργειών σε ζωντανές θύρες προβολής, αναπαραγωγή αρχειοθέτησης και λίστα καταγραφέων με ρυθμιζόμενη διαφάνεια, επανασχεδιασμένο πρόγραμμα επεξεργασίας Layout Groups με ζωντανή προεπισκόπηση και μεταφορά και απόθεση στην επάνω γραμμή, αποκλειστικές καρτέλες Αποκωδικοποίηση &amp; Ποιότητα και Τηλεχειριστήριο, καθολικός διακόπτης Auto/Main/Sub stream και ενσωματωμένος διακόπτης διπλής γραμμής CPU/GPU.</translation></message><message><source>LNG_01005</source><translation>Αυτόματη ανάκτηση των υπηρεσιών Linux Keep Awake / Αποτρέψτε το Screen Blanking κατά την καθυστερημένη εκκίνηση ή επανεκκίνηση, καθώς και διορθώσεις για παγώματα/κόψεις του διακόπτη γλώσσας, διατήρηση του κανόνα πρόσβασης IP, συνέχιση αναπαραγωγής μετά την κατάργηση ελαχιστοποίησης, διενέξεις απομακρυσμένης επανεκκίνησης, προεπιλεγμένη ονομασία διάταξης NVR, αναδίπλωση έκδοσης και διατήρηση μεγέθους παραθύρου.</translation></message><message><source>LNG_01010</source><translation>Προστέθηκε headless SSH / έλεγχος κονσόλας για τον πίνακα τηλεχειριστηρίου Web (κατάσταση τηλεχειριστηρίου kvision, ρύθμιση, ενεργοποίηση, απενεργοποίηση, διαμόρφωση) με ζωντανό συγχρονισμό στις Ρυθμίσεις και εναλλακτικό KVision.conf εκτός σύνδεσης.</translation></message><message><source>LNG_01011</source><translation>Προστέθηκαν εντολές έκδοσης kvision και κατάστασης kvision (με --running και --json) για έλεγχο της τρέχουσας έκδοσης KVision, PID, χρόνου λειτουργίας και διευθύνσεων URL WebUI χωρίς οθόνη επιτραπέζιου υπολογιστή.</translation></message><message><source>LNG_01012</source><translation>Το Hikvision libPlayCtrl.so με τεμπέλης φόρτωση στο Linux, έτσι ώστε η έξοδος CLI χωρίς κεφαλή και οι σωλήνες JSON να παραμένουν καθαρές χωρίς θόρυβο XOpenDisplay από το libSuperRender.so (η εκκίνηση του GUI εξακολουθεί να προθερμαίνει το PlayM4 στο παρασκήνιο).</translation></message><message><source>LNG_01006</source><translation>Θυμηθείτε τις θέσεις των παραθύρων, τις οθόνες και τα ανοιχτά παράθυρα μετά την επανεκκίνηση</translation></message><message><source>LNG_01007</source><translation>Επαναφέρει τα κύρια και βοηθητικά παράθυρα στις οθόνες τους (πλήρης οθόνη, μεγιστοποιημένα ή με παράθυρα). Σημείωση: στο Linux Wayland, η οθόνη προορισμού και το μέγεθος παραθύρου αποκαθίστανται, ενώ οι ακριβείς συντεταγμένες της δευτερεύουσας οθόνης των παραθύρων που δεν είναι πλήρους οθόνης εξαρτώνται από τον συνθέτη.</translation></message><message><source>LNG_01008</source><translation>Επαναφέρετε τις θέσεις των παραθύρων στις προεπιλογές</translation></message><message><source>LNG_01009</source><translation>Οι θέσεις των παραθύρων επαναφέρονται στις προεπιλογές</translation></message><message><source>LNG_01013</source><translation>Να θυμάστε τη φορτωμένη προβολή σε βοηθητικά παράθυρα μετά την επανεκκίνηση</translation></message><message><source>LNG_01014</source><translation>Επαναφέρει αυτόματα την τελευταία επιλεγμένη διάταξη κάμερας σε κάθε βοηθητικό παράθυρο όταν ανοίγει ξανά ή μετά την επανεκκίνηση.</translation></message><message><source>LNG_01015</source><translation>Τοποθέτηση παραθύρων πολλαπλών οθονών μεταξύ πλατφορμών και βοηθητική επαναφορά: θυμάται τις κύριες και βοηθητικές οθόνες παραθύρων, τα μεγέθη, τις καταστάσεις (πλήρης οθόνη, μεγιστοποιημένη ή με παράθυρα — συμπεριλαμβανομένης της υποστήριξης πολλαπλών οθονών Linux Wayland), ανοιχτά βοηθητικά παράθυρα και φορτωμένες προβολές σε βοηθητικά παράθυρα μετά την επανεκκίνηση, καθώς και μια προεπιλεγμένη θέση κουμπιών εναλλαγής κουμπιών και ρυθμίσεων.</translation></message><message><source>LNG_01064</source><translation>Προστέθηκε η διαχείριση αντιγράφων ασφαλείας WebUI (ανίχνευση αρχείων υπηρεσίας δημιουργίας αντιγράφων ασφαλείας του συστήματος και .bak) με τοπική δημιουργία/επαναφορά, αυτόματη δημιουργία αντιγράφων ασφαλείας προ-επαναφοράς, διπλή επιβεβαίωση και απολύμανση μόνο για HTTPS (χωρίς κωδικούς πρόσβασης) ή πλήρη λήψη.</translation></message><message><source>LNG_01065</source><translation>Προστέθηκε παρακολούθηση κατάστασης WebUI NVR με σίγαση ειδοποίησης, εναλλαγή και λήψη δυναμικού διαγνωστικού αρχείου καταγραφής και πρόγραμμα προβολής αρχείων καταγραφής ελέγχου μόνο για ανάγνωση.</translation></message><message><source>LNG_01066</source><translation>Προστέθηκε το βοηθητικό άνοιγμα/κλείσιμο παραθύρου WebUI, η επικάλυψη αναγνώρισης οθόνης, οι ρυθμίσεις τοποθέτησης παραθύρου, ο έλεγχος μεγέθους γραμματοσειράς του σήματος της θύρας προβολής, η απόκρυψη σήματος προεπισκόπησης πλέγματος, οι πτυσσόμενες ενότητες και συνεπείς προστασίες εξαγωγής/εισαγωγής μόνο για HTTPS.</translation></message><message><source>LNG_01075</source><translation>Διορθώθηκαν τα αθόρυβα σφάλματα του Unix SIGPIPE κατά το άνοιγμα βοηθητικών παραθύρων από το WebUI, το πρόγραμμα παρακολούθησης σκληρυμένων ρυθμίσεων, η εκκίνηση/απομάκρυνση βοηθητικής διαδικασίας και ο χειρισμός διαγνωστικών αρχείων καταγραφής mutex</translation></message><message><source>LNG_01076</source><translation>Βελτιώθηκε η ανίχνευση κύριας οθόνης μεταξύ πλατφορμών (Windows, X11, macOS, KDE Plasma &amp; GNOME Wayland) και έκανε την επαναφορά θέσεων παραθύρου να μετακινήσει όλα τα ανοιχτά παράθυρα πίσω στην κύρια οθόνη</translation></message><message><source>LNG_01077</source><translation>Διορθώθηκε η αποθήκευση αντιγράφων ασφαλείας WebUI επαναφοράς/εισαγωγής NVR, εισαγωγή ρυθμίσεων μόνο για HTTPS, δημιουργία PowerShell 5.1 TLS στα Windows, ακμές θήκες επεξεργασίας κωδικού πρόσβασης και ανάλυση IP ACL</translation></message><message><source>LNG_01078</source><translation>Διεύρυνση και τοπική προσαρμογή του πίνακα καταγραφής ελέγχου WebUI χωρίς αναδίπλωση στηλών Time/IP, σταθερά όρια Eco/Auto-GPU και συγχρονισμός συνέχισης QmlAVDecoder και διόρθωση της ετικέτας "Συμπτυγμένη από προεπιλογή" Ομάδες διάταξης</translation></message><message><source>LNG_01079</source><translation>Για</translation></message><message><source>LNG_01080</source><translation>Σύστημα διαχείρισης βίντεο NVR και IP κάμερας πολλαπλών πλατφορμών</translation></message><message><source>LNG_01081</source><translation>Συγγραφέας &amp; Συντελεστές</translation></message><message><source>LNG_01082</source><translation>Συγγραφέας του KVision: Arkanista</translation></message><message><source>LNG_01083</source><translation>Τα πάντα στο KVision πέρα ​​από το αρχικό CCTV Viewer δημιουργήθηκαν από την Arkanista χρησιμοποιώντας AI.</translation></message><message><source>LNG_01084</source><translation>Βασισμένο στο CCTV Viewer — αρχικός συγγραφέας: Evgeny S. Maksimov</translation></message><message><source>LNG_01085</source><translation>Έργο &amp; Υποστήριξη</translation></message><message><source>LNG_01086</source><translation>Εάν βρίσκετε το KVision χρήσιμο, μπορείτε να επισκεφτείτε το αποθετήριο GitHub ή να υποστηρίξετε τη συνεχή ανάπτυξη μέσω του Buy Me a Coffee.</translation></message><message><source>LNG_01087</source><translation>Αποθετήριο GitHub</translation></message><message><source>LNG_01088</source><translation>Αγόρασέ μου έναν καφέ</translation></message><message><source>LNG_01089</source><translation>Χρήσιμα σενάρια αποθετηρίου</translation></message><message><source>LNG_01090</source><translation>Βοηθητικά εργαλεία και σενάρια διαθέσιμα στο αποθετήριο KVision GitHub (εργαλεία/):</translation></message><message><source>LNG_01091</source><translation>Αυτο-εγκατάσταση ελεγκτή Linux SSH (έναρξη, διακοπή, επανεκκίνηση, κατάσταση, ενημέρωση) για τη διαχείριση του KVision σε μια περίοδο λειτουργίας Wayland/X11 ενός επιλεγμένου χρήστη.</translation></message><message><source>LNG_01092</source><translation>Τοπική προσομοίωση Hikvision NVR (HTTP ISAPI + RTSP) για διαγνωστικά ροής εκτός σύνδεσης, αρχειοθέτησης και θυρών.</translation></message><message><source>LNG_01093</source><translation>Αυτοματοποιημένο σενάριο κατασκευής και εγκατάστασης για διανομές Linux που βασίζονται σε Ubuntu και Debian.</translation></message><message><source>LNG_01094</source><translation>Αυτοματοποιημένα σενάρια δημιουργίας πακέτων για Arch (.pkg.tar.zst), Debian/Ubuntu (.deb), Fedora/EL9 (.rpm), AppImage και Flatpak.</translation></message><message><source>LNG_01095</source><translation>Αντίγραφο</translation></message><message><source>LNG_01096</source><translation>Αντιγράφηκε</translation></message></context>
     <context>
@@ -6951,6 +7055,162 @@
         <message>
             <source>LNG_00505</source>
             <translation>Ο δίσκος είναι γεμάτος (απενεργοποίηση αντικατάστασης)</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuDriverInstaller</name>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0032</source>
+            <translation>Install graphics driver</translation>
+        </message>
+        <message>
+            <source>LNG_S0033</source>
+            <translation>Installing driver…</translation>
+        </message>
+        <message>
+            <source>LNG_S0034</source>
+            <translation>Driver setup finished. Restart the computer to use it.</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderCard</name>
+        <message>
+            <source>LNG_00081</source>
+            <translation>Εμφάνιση λίστας καμερών NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00082</source>
+            <translation>Ανοίξτε τη σελίδα σύνδεσης NVR στο πρόγραμμα περιήγησης</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Μικρογραφίες: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Επαναφορά διάταξης NVR</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Περισσότερα</translation>
+        </message>
+        <message>
+            <source>LNG_S0113</source>
+            <translation>Συνδεδεμένο</translation>
+        </message>
+        <message>
+            <source>LNG_S0114</source>
+            <translation>Μη συνδεδεμένο</translation>
+        </message>
+        <message>
+            <source>LNG_S0115</source>
+            <translation>Χρειάζεται προσοχή</translation>
+        </message>
+        <message>
+            <source>LNG_S0117</source>
+            <translation>Αποκρυπτογράφηση με το κλειδί ροής σας</translation>
+        </message>
+        <message>
+            <source>LNG_S0118</source>
+            <translation>%1 κάμερες</translation>
+        </message>
+        <message>
+            <source>LNG_S0119</source>
+            <translation>Άνοιγμα καμερών</translation>
+        </message>
+        <message>
+            <source>LNG_S0120</source>
+            <translation>Επεξεργασία</translation>
+        </message>
+        <message>
+            <source>LNG_S0121</source>
+            <translation>Εμφάνιση όλων (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_S0134</source>
+            <translation>Μετακίνηση πάνω</translation>
+        </message>
+        <message>
+            <source>LNG_S0135</source>
+            <translation>Μετακίνηση κάτω</translation>
+        </message>
+        <message>
+            <source>LNG_S0136</source>
+            <translation>Αφαίρεση καταγραφικού</translation>
+        </message>
+        <message>
+            <source>LNG_S0140</source>
+            <translation>Ενεργοποίηση κίνησης καμερών (PTZ)</translation>
+        </message>
+        <message>
+            <source>LNG_S0141</source>
+            <translation>Απενεργοποίηση κίνησης καμερών (PTZ)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RemotePortStatus</name>
+        <message>
+            <source>LNG_S0061</source>
+            <translation>If this computer has a firewall, open the port in it yourself.</translation>
+        </message>
+        <message>
+            <source>LNG_S0062</source>
+            <translation>Changing the firewall. Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0063</source>
+            <translation>Firewall updated.</translation>
+        </message>
+        <message>
+            <source>LNG_S0064</source>
+            <translation>The firewall was not changed. Run this command in a terminal:</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdateButton</name>
+        <message>
+            <source>LNG_S0001</source>
+            <translation>Check for updates</translation>
+        </message>
+        <message>
+            <source>LNG_S0002</source>
+            <translation>Install update</translation>
+        </message>
+        <message>
+            <source>LNG_S0003</source>
+            <translation>Downloading…</translation>
+        </message>
+        <message>
+            <source>LNG_S0004</source>
+            <translation>Installing…</translation>
+        </message>
+        <message>
+            <source>LNG_S0005</source>
+            <translation>Restart KVision</translation>
+        </message>
+        <message>
+            <source>LNG_S0006</source>
+            <translation>Checking…</translation>
+        </message>
+        <message>
+            <source>LNG_S0007</source>
+            <translation>Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0009</source>
+            <translation>You have the newest version.</translation>
+        </message>
+        <message>
+            <source>LNG_S0010</source>
+            <translation>Could not check for updates.</translation>
         </message>
     </context>
 </TS>

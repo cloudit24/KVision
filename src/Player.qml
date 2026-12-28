@@ -27,7 +27,7 @@ FocusScope {
         NumberAnimation { duration: 100; easing.type: Easing.OutQuad }
     }
 
-    property string color: "black"
+    property string color: Theme.overlay.side
     property bool isSubStream: false
     property bool isOneToOne: false
     property real oneToOneX: 0
@@ -1358,7 +1358,7 @@ FocusScope {
 
     Rectangle {
         color: root.color
-        border.color: "#101010"
+        border.color: Theme.overlay.line
         anchors.fill: parent
 
 
@@ -1584,7 +1584,7 @@ FocusScope {
             property int activeStatus: activePlayerIndex === 1 ? qmlAvPlayer1.status : qmlAvPlayer2.status
             property bool isPendingStagger: staggerStartTimer.running
             property bool isError: !isPendingStagger && (activeStatus === MediaPlayer.InvalidMedia || activeStatus === MediaPlayer.EndOfMedia || activeStatus === MediaPlayer.NoMedia)
-            property string themeColor: isError ? "#e74c3c" : "#00f5d4"
+            property string themeColor: isError ? Theme.overlay.bad : Theme.overlay.accent
             property string themeIcon: isError ? "\u26A0" : "\u21BB"
             
             anchors.centerIn: parent
@@ -1621,7 +1621,7 @@ FocusScope {
             id: restoringLiveOverlay
             anchors.fill: parent
             z: 10
-            color: "black"
+            color: Theme.overlay.side
             visible: root.isRestoringLiveView && !root.isQuickPlayback && !root.pausedForArchive
 
             Rectangle {
@@ -1629,7 +1629,7 @@ FocusScope {
                 width: restoringRow.width + 30
                 height: restoringRow.height + 20
                 color: "#cc000000"
-                border.color: "#00f5d4"
+                border.color: Theme.overlay.accent
                 border.width: 1
                 radius: 8
 
@@ -1639,13 +1639,13 @@ FocusScope {
                     spacing: 8
                     Text {
                         text: "\u21BB" // Refresh/Loading icon
-                        color: "#00f5d4"
+                        color: Theme.overlay.ink
                         font.pixelSize: 18
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                         text: qsTr("LNG_00194")
-                        color: "#00f5d4"
+                        color: Theme.overlay.ink
                         font.bold: true
                         font.pixelSize: 14
                         anchors.verticalCenter: parent.verticalCenter
@@ -1666,7 +1666,7 @@ FocusScope {
                 width: Math.min(parent.width - 16, archivePausedText.implicitWidth + 48)
                 height: Math.max(32, archivePausedText.implicitHeight + 16)
                 color: "#cc000000"
-                border.color: "#2a3540"
+                border.color: Theme.overlay.line
                 border.width: 1
                 radius: 8
 
@@ -1676,7 +1676,7 @@ FocusScope {
                     anchors.rightMargin: 12
                     spacing: 8
                     Image {
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
                         sourceSize.width: 16
                         sourceSize.height: 16
                         Layout.preferredWidth: 16
@@ -1686,7 +1686,7 @@ FocusScope {
                     Text {
                         id: archivePausedText
                         text: qsTr("LNG_00754")
-                        color: "#cfd8dc"
+                        color: Theme.overlay.ink
                         font.bold: true
                         font.pixelSize: 12
                         elide: Text.ElideRight
@@ -1884,10 +1884,10 @@ FocusScope {
             
             visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse) && viewSettings.showChannelStatus && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
             
-            color: "#66121214"
+            color: "#99121212"
             border {
-                color: root.isQuickPlayback ? "#00f5d4" : (root.activeIsSubStream ? "#ff7a00" : "#00f5d4")
-                width: 1
+                color: Theme.overlay.edge
+                width: root.isQuickPlayback ? 1 : 0
             }
             radius: 4
             
@@ -1910,7 +1910,7 @@ FocusScope {
                         }
                         return quality + " | " + protocol;
                     }
-                    color: root.activeIsSubStream && !root.isQuickPlayback ? "#ff7a00" : "#00f5d4"
+                    color: Theme.overlay.ink
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1920,14 +1920,14 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: root.activeIsSubStream && !root.isQuickPlayback ? "#44ff7a00" : "#4400f5d4"
+                    color: Theme.overlay.edge
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 
                 Text {
                     visible: root.isQuickPlayback
                     text: root.quickPlaybackSpeed + "x"
-                    color: "#ff7a00"
+                    color: Theme.overlay.ink
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1938,7 +1938,7 @@ FocusScope {
                     visible: root.isQuickPlayback
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: "#44ff7a00"
+                    color: Theme.overlay.edge
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
@@ -1962,7 +1962,7 @@ FocusScope {
                         }
                         return fpsVal + " FPS";
                     }
-                    color: "#eeeeee"
+                    color: Theme.overlay.ink
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1972,14 +1972,14 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: root.activeIsSubStream && !root.isQuickPlayback ? "#44ff7a00" : "#4400f5d4"
+                    color: Theme.overlay.edge
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
                 }
                 
                 Text {
                     text: root.isDemoViewport ? (root.activeIsSubStream ? "420 kbps" : "1.85 Mbps") : bitrateTimer.bitrateText
-                    color: "#eeeeee"
+                    color: Theme.overlay.ink
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     }
@@ -1989,14 +1989,14 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: root.activeHwDecoding ? "#5522c55e" : "#4494a3b8"
+                    color: Theme.overlay.edge
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !root.isQuickPlayback && !root.isDemoViewport
                 }
 
                 Text {
                     text: root.activeHwDecoding ? "GPU" : "CPU"
-                    color: root.activeHwDecoding ? "#22c55e" : "#94a3b8"
+                    color: root.activeHwDecoding ? Theme.overlay.ok : Theme.overlay.muted
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -2021,10 +2021,10 @@ FocusScope {
                      && viewSettings.showDecodingDetails
                      && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
 
-            color: "#66121214"
+            color: "#99121212"
             border {
-                color: root.activeHwDecoding ? "#22c55e" : "#64748b"
-                width: 1
+                color: Theme.overlay.edge
+                width: 0
             }
             radius: 4
 
@@ -2049,7 +2049,7 @@ FocusScope {
                     }
                     return parts.join(" | ");
                 }
-                color: root.activeHwDecoding ? "#bbf7d0" : "#cbd5e1"
+                color: root.activeHwDecoding ? Theme.overlay.ok : Theme.overlay.ink
                 font {
                     pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     bold: true
@@ -2071,10 +2071,10 @@ FocusScope {
             
             visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse) && viewSettings.showCameraInfo && root.isHikvision && root.cameraNameInfo !== ""
             
-            color: "#66121214"
+            color: "#99121212"
             border {
-                color: "#ff7a00"
-                width: 1
+                color: Theme.overlay.edge
+                width: 0
             }
             radius: 4
             
@@ -2085,7 +2085,7 @@ FocusScope {
                 id: cameraInfoText
                 anchors.centerIn: parent
                 text: root.cameraNameInfo
-                color: "#eeeeee"
+                color: Theme.overlay.ink
                 font {
                     pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     bold: true
@@ -2244,8 +2244,8 @@ FocusScope {
             y: Math.min(zoomMouseArea.startY, zoomMouseArea.currentY)
             width: Math.abs(zoomMouseArea.startX - zoomMouseArea.currentX)
             height: Math.abs(zoomMouseArea.startY - zoomMouseArea.currentY)
-            color: "#3300f5d4" // translucent cyan
-            border.color: "#00f5d4" // solid cyan border
+            color: Theme.translucent(Theme.overlay.accent, 0.22) // translucent cyan
+            border.color: Theme.overlay.accent // solid cyan border
             border.width: 1
         }
 
@@ -2288,7 +2288,7 @@ FocusScope {
                     width: volumeRow.implicitWidth + 8
                     radius: 6
                     color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
-                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
+                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.overlay.line
                     border.width: 1
                     visible: root.isFullScreen && root.hasAudio
 
@@ -2310,7 +2310,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     radius: 4
-                                    color: muteMouseArea.pressed ? "#55ef4444" : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
+                                    color: muteMouseArea.pressed ? Theme.overlay.badTint : (muteMouseArea.containsMouse ? Theme.overlay.badTint : "transparent")
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                             }
@@ -2318,7 +2318,7 @@ FocusScope {
                             contentItem: Image {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.bad) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
                             }
 
                             MouseArea {
@@ -2369,18 +2369,18 @@ FocusScope {
                                 width: volumeSlider.availableWidth
                                 height: implicitHeight
                                 radius: 2
-                                color: "#1c242c"
+                                color: Theme.overlay.panel
 
                                 Rectangle {
                                     width: volumeSlider.visualPosition * parent.width
                                     height: parent.height
-                                    color: "#00f5d4"
+                                    color: Theme.overlay.accent
                                     radius: 2
                                     layer.enabled: true
                                     layer.effect: Glow {
                                         radius: 4
                                         samples: 8
-                                        color: "#00f5d4"
+                                        color: Theme.overlay.accent
                                         transparentBorder: true
                                     }
                                 }
@@ -2392,8 +2392,8 @@ FocusScope {
                                 implicitWidth: 12
                                 implicitHeight: 12
                                 radius: 6
-                                color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
-                                border.color: "#ffffff"
+                                color: volumeSlider.pressed ? Theme.overlay.warn : (sliderMouseArea.containsMouse ? Theme.overlay.warn : Theme.overlay.accent)
+                                border.color: Theme.overlay.edge
                                 border.width: volumeSlider.pressed ? 2 : 1
                             }
 
@@ -2423,7 +2423,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     radius: 4
-                                    color: maxVolMouseArea.pressed ? "#5500f5d4" : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
+                                    color: maxVolMouseArea.pressed ? Theme.overlay.hover : (maxVolMouseArea.containsMouse ? Theme.overlay.hover : "transparent")
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                             }
@@ -2431,7 +2431,7 @@ FocusScope {
                             contentItem: Image {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
                             }
 
                             MouseArea {
@@ -2464,7 +2464,7 @@ FocusScope {
                     width: actionBarRow.implicitWidth + 2
                     radius: 6
                     color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
-                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
+                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.overlay.line
                     border.width: 1
                     visible: root.source !== ""
 
@@ -2496,8 +2496,8 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     radius: 4
-                                    color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "#55ff7a00" :
-                                        (snapshotMouseAreaBtn.containsMouse ? "#38ff7a00" : "transparent")
+                                    color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.overlay.hover :
+                                        (snapshotMouseAreaBtn.containsMouse ? Theme.overlay.hover : "transparent")
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                                 Rectangle {
@@ -2510,7 +2510,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#ff7a00"
+                                    color: Theme.overlay.accent
                                 }
                             }
 
@@ -2518,8 +2518,8 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "%23ff7a00" :
-                                     (snapshotMouseAreaBtn.containsMouse ? "%23ff9f1c" : "%23e2e8f0")) +
+                                    ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.overlay.svg(Theme.overlay.accent) :
+                                     (snapshotMouseAreaBtn.containsMouse ? Theme.overlay.svg(Theme.overlay.warn) : Theme.overlay.svg(Theme.overlay.ink))) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
                             }
 
@@ -2544,7 +2544,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.overlay.edge
                             visible: playbackBadge.visible
                         }
 
@@ -2563,7 +2563,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     radius: 4
-                                    color: playbackMouseAreaBtn.pressed ? "#5538bdf8" : (playbackMouseAreaBtn.containsMouse ? "#3838bdf8" : "transparent")
+                                    color: playbackMouseAreaBtn.pressed ? Theme.overlay.hover : (playbackMouseAreaBtn.containsMouse ? Theme.overlay.hover : "transparent")
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                             }
@@ -2572,7 +2572,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    (playbackMouseAreaBtn.pressed ? "%237dd3fc" : (playbackMouseAreaBtn.containsMouse ? "%2338bdf8" : "%23e2e8f0")) +
+                                    (playbackMouseAreaBtn.pressed ? Theme.overlay.svg(Theme.overlay.accent) : (playbackMouseAreaBtn.containsMouse ? Theme.overlay.svg(Theme.overlay.accent) : Theme.overlay.svg(Theme.overlay.ink))) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='5 3 19 12 5 21 5 3'></polygon></svg>"
                             }
 
@@ -2608,7 +2608,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.overlay.edge
                             visible: quickPlaybackToggleBadge.visible
                         }
 
@@ -2628,8 +2628,8 @@ FocusScope {
                                     anchors.margins: 1
                                     radius: 4
                                     color: root.isQuickPlayback ?
-                                        ((quickPlaybackToggleMouseArea.pressed || quickPlaybackToggleMouseArea.containsMouse) ? "#5522c55e" : "#4022c55e") :
-                                        (quickPlaybackToggleMouseArea.pressed ? "#5522c55e" : (quickPlaybackToggleMouseArea.containsMouse ? "#3822c55e" : "transparent"))
+                                        ((quickPlaybackToggleMouseArea.pressed || quickPlaybackToggleMouseArea.containsMouse) ? Theme.overlay.okTint : Theme.overlay.okTint) :
+                                        (quickPlaybackToggleMouseArea.pressed ? Theme.overlay.okTint : (quickPlaybackToggleMouseArea.containsMouse ? Theme.overlay.okTint : "transparent"))
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                                 Rectangle {
@@ -2642,7 +2642,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#22c55e"
+                                    color: Theme.overlay.ok
                                 }
                             }
 
@@ -2650,7 +2650,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? "%234ade80" : "%23e2e8f0") +
+                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? Theme.overlay.svg(Theme.overlay.ok) : Theme.overlay.svg(Theme.overlay.ink)) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v6h6'></path><path d='M3 13a9 9 0 1 0 3-7.7L3 8'></path></svg>"
                             }
 
@@ -2675,7 +2675,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.overlay.edge
                             visible: oneToOneBadge.visible
                         }
 
@@ -2694,8 +2694,8 @@ FocusScope {
                                     anchors.margins: 1
                                     radius: 4
                                     color: root.isOneToOne ?
-                                        ((oneToOneMouseAreaBtn.pressed || oneToOneMouseAreaBtn.containsMouse) ? "#55a855f7" : "#40a855f7") :
-                                        (oneToOneMouseAreaBtn.pressed ? "#55a855f7" : (oneToOneMouseAreaBtn.containsMouse ? "#38a855f7" : "transparent"))
+                                        ((oneToOneMouseAreaBtn.pressed || oneToOneMouseAreaBtn.containsMouse) ? Theme.overlay.hover : Theme.overlay.select) :
+                                        (oneToOneMouseAreaBtn.pressed ? Theme.overlay.hover : (oneToOneMouseAreaBtn.containsMouse ? Theme.overlay.hover : "transparent"))
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                                 Rectangle {
@@ -2708,7 +2708,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#a855f7"
+                                    color: Theme.overlay.accent
                                 }
                             }
 
@@ -2716,8 +2716,8 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: (root.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c084fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23c084fc' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23c084fc' stroke='none'></circle></svg>" :
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23e2e8f0' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23e2e8f0' stroke='none'></circle></svg>"
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke='none'></circle></svg>" :
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke='none'></circle></svg>"
                             }
 
                             MouseArea {
@@ -2741,7 +2741,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.overlay.edge
                             visible: ptzBadge.visible
                         }
 
@@ -2760,8 +2760,8 @@ FocusScope {
                                     anchors.margins: 1
                                     radius: 4
                                     color: root.ptzMode ?
-                                        ((ptzMouseAreaBtn.pressed || ptzMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
-                                        (ptzMouseAreaBtn.pressed ? "#5500f5d4" : (ptzMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                        ((ptzMouseAreaBtn.pressed || ptzMouseAreaBtn.containsMouse) ? Theme.overlay.hover : Theme.overlay.select) :
+                                        (ptzMouseAreaBtn.pressed ? Theme.overlay.hover : (ptzMouseAreaBtn.containsMouse ? Theme.overlay.hover : "transparent"))
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                                 Rectangle {
@@ -2774,7 +2774,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#00f5d4"
+                                    color: Theme.overlay.accent
                                 }
                             }
 
@@ -2783,7 +2783,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? "%2300f5d4" : "%23e2e8f0") +
+                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? Theme.overlay.svg(Theme.overlay.accent) : Theme.overlay.svg(Theme.overlay.ink)) +
                                         "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>"
                             }
 
@@ -2810,7 +2810,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.overlay.edge
                             visible: zoomBadge.visible
                         }
 
@@ -2829,10 +2829,10 @@ FocusScope {
                                     anchors.margins: 1
                                     radius: 4
                                     color: root.isZoomed ?
-                                        (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? "#55ef4444" : "#38ef4444")) :
+                                        (zoomMouseAreaBtn.pressed ? Theme.overlay.badTint : (zoomMouseAreaBtn.containsMouse ? Theme.overlay.badTint : Theme.overlay.badTint)) :
                                         (root.isZoomSelectionMode ?
-                                            ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
-                                            (zoomMouseAreaBtn.pressed ? "#5500f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                            ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? Theme.overlay.hover : Theme.overlay.select) :
+                                            (zoomMouseAreaBtn.pressed ? Theme.overlay.hover : (zoomMouseAreaBtn.containsMouse ? Theme.overlay.hover : "transparent"))
                                         )
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
@@ -2846,7 +2846,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: root.isZoomed ? "#ef4444" : "#00f5d4"
+                                    color: root.isZoomed ? Theme.overlay.bad : Theme.overlay.accent
                                 }
                             }
 
@@ -2854,10 +2854,10 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: root.isZoomed ?
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.bad) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
                                     ((root.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
-                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
                                     )
                             }
 
@@ -2917,7 +2917,7 @@ FocusScope {
                 : Math.max(padMargin, (parent.height - scaledH) / 2)
             z: 50
 
-            readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
+            readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
 
             // Corner grip handle to drag the PTZ pad anywhere inside the viewport (double-click resets position)
             Rectangle {
@@ -2928,8 +2928,8 @@ FocusScope {
                 width: 20
                 height: 20
                 radius: 10
-                color: dragHandleArea.pressed ? "#5500f5d4" : (dragHandleArea.containsMouse ? "#3a4550" : "#cc121214")
-                border.color: dragHandleArea.pressed || dragHandleArea.containsMouse ? "#cc00f5d4" : "#802a3540"
+                color: dragHandleArea.pressed ? Theme.overlay.hover : (dragHandleArea.containsMouse ? Theme.overlay.hover : "#cc121214")
+                border.color: dragHandleArea.pressed || dragHandleArea.containsMouse ? Theme.overlay.accent : Theme.overlay.line
                 border.width: 1
 
                 Image {
@@ -2938,7 +2938,7 @@ FocusScope {
                     height: 12
                     sourceSize: Qt.size(24, 24)
                     source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" +
-                            ((dragHandleArea.pressed || dragHandleArea.containsMouse) ? "%2300f5d4" : "%23ffffff") +
+                            ((dragHandleArea.pressed || dragHandleArea.containsMouse) ? Theme.overlay.svg(Theme.overlay.accent) : Theme.overlay.svg(Theme.overlay.ink)) +
                             "'><circle cx='9' cy='6' r='1.7'></circle><circle cx='15' cy='6' r='1.7'></circle><circle cx='9' cy='12' r='1.7'></circle><circle cx='15' cy='12' r='1.7'></circle><circle cx='9' cy='18' r='1.7'></circle><circle cx='15' cy='18' r='1.7'></circle></svg>"
                 }
 
@@ -2989,8 +2989,8 @@ FocusScope {
                 width: 20
                 height: 20
                 radius: 10
-                color: closePadArea.pressed ? "#55ff3333" : (closePadArea.containsMouse ? "#3a4550" : "#cc121214")
-                border.color: closePadArea.pressed || closePadArea.containsMouse ? "#ccff3333" : "#802a3540"
+                color: closePadArea.pressed ? Theme.overlay.badTint : (closePadArea.containsMouse ? Theme.overlay.hover : "#cc121214")
+                border.color: closePadArea.pressed || closePadArea.containsMouse ? Theme.overlay.bad : Theme.overlay.line
                 border.width: 1
 
                 Image {
@@ -2999,7 +2999,7 @@ FocusScope {
                     height: 10
                     sourceSize: Qt.size(24, 24)
                     source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                            ((closePadArea.pressed || closePadArea.containsMouse) ? "%23ff3333" : "%23ffffff") +
+                            ((closePadArea.pressed || closePadArea.containsMouse) ? Theme.overlay.svg(Theme.overlay.bad) : Theme.overlay.svg(Theme.overlay.ink)) +
                             "' stroke-width='3' stroke-linecap='round'><line x1='5' y1='5' x2='19' y2='19'></line><line x1='19' y1='5' x2='5' y2='19'></line></svg>"
                 }
 
@@ -3033,7 +3033,7 @@ FocusScope {
                     anchors.fill: parent
                     radius: width / 2
                     color: "#88121214"
-                    border.color: "#802a3540"
+                    border.color: Theme.overlay.line
                     border.width: 1
                 }
 
@@ -3056,8 +3056,8 @@ FocusScope {
                         width: 44
                         height: 44
                         radius: width / 2
-                        color: padArea.pressed ? "#5500f5d4" : (padArea.containsMouse ? "#3a4550" : "transparent")
-                        border.color: padArea.pressed || padArea.containsMouse ? "#cc00f5d4" : "transparent"
+                        color: padArea.pressed ? Theme.overlay.hover : (padArea.containsMouse ? Theme.overlay.hover : "transparent")
+                        border.color: padArea.pressed || padArea.containsMouse ? Theme.overlay.accent : "transparent"
                         border.width: 1
                         opacity: diagonal ? 0.75 : 1.0
 
@@ -3092,14 +3092,14 @@ FocusScope {
                     width: 36
                     height: 36
                     radius: 18
-                    color: speedArea.containsMouse ? "#3a4550" : "#cc121214"
-                    border.color: "#cc8898a6"
+                    color: speedArea.containsMouse ? Theme.overlay.hover : "#cc121214"
+                    border.color: Theme.overlay.edge
                     border.width: 1
 
                     Text {
                         anchors.centerIn: parent
                         text: root.ptzSpeed
-                        color: "#00f5d4"
+                        color: Theme.overlay.ink
                         font.bold: true
                         font.pixelSize: 14
                     }
@@ -3141,14 +3141,14 @@ FocusScope {
                         width: 34
                         height: 28
                         radius: 14
-                        color: zoomPadArea.pressed ? "#5500f5d4" : (zoomPadArea.containsMouse ? "#3a4550" : "#cc121214")
-                        border.color: zoomPadArea.pressed || zoomPadArea.containsMouse ? "#cc00f5d4" : "#802a3540"
+                        color: zoomPadArea.pressed ? Theme.overlay.hover : (zoomPadArea.containsMouse ? Theme.overlay.hover : "#cc121214")
+                        border.color: zoomPadArea.pressed || zoomPadArea.containsMouse ? Theme.overlay.accent : Theme.overlay.line
                         border.width: 1
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData.label
-                            color: "#ffffff"
+                            color: Theme.overlay.ink
                             font.bold: true
                             font.pixelSize: 16
                         }
@@ -3181,14 +3181,14 @@ FocusScope {
                 height: demoPtzReadout.implicitHeight + 4
                 radius: 4
                 color: "#aa121214"
-                border.color: "#8000f5d4"
+                border.color: Theme.overlay.accent
                 border.width: 1
 
                 Text {
                     id: demoPtzReadout
                     anchors.centerIn: parent
                     text: "P:" + Math.round(root.demoPtzPan * 90) + "° T:" + Math.round(root.demoPtzTilt * 45) + "° " + root.demoPtzZoom.toFixed(1) + "x"
-                    color: "#00f5d4"
+                    color: Theme.overlay.ink
                     font.pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     font.bold: true
                 }
@@ -3204,7 +3204,7 @@ FocusScope {
                 bottom: parent.bottom
             }
             height: 46
-            color: root.isFullScreen ? "#801c242c" : "#661c242c"
+            color: root.isFullScreen ? Theme.translucent(Theme.overlay.panel, 0.5) : Theme.translucent(Theme.overlay.panel, 0.4)
             visible: root.isQuickPlayback
 
             MouseArea {
@@ -3297,7 +3297,7 @@ FocusScope {
                             if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
                                 var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
                                 var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
-                                ctx.fillStyle = "#ffe600";
+                                ctx.fillStyle = Theme.overlay.warn;
                                 for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
                                     var mSeg = root.quickPlaybackMotionSegments[mk];
                                     if (!mSeg) continue;
@@ -3322,7 +3322,7 @@ FocusScope {
                                 var d = new Date(mMs);
                                 var isFiveMin = (d.getMinutes() % 5 === 0);
                                 
-                                ctx.fillStyle = isFiveMin ? "#ffffff" : "rgba(255, 255, 255, 0.5)";
+                                ctx.fillStyle = isFiveMin ? Theme.overlay.ink : "rgba(255, 255, 255, 0.5)";
                                 var tickHeight = isFiveMin ? 6 : 3;
                                 ctx.fillRect(tx, height - tickHeight, 1, tickHeight);
                                 
@@ -3334,11 +3334,11 @@ FocusScope {
                                     ctx.font = "bold 9px sans-serif";
                                     
                                     // Black shadow/outline for extreme contrast on video background
-                                    ctx.fillStyle = "#000000";
+                                    ctx.fillStyle = Theme.overlay.side;
                                     ctx.fillText(timeStr, tx - 12 + 1, height - 8 + 1);
                                     
                                     // White foreground text
-                                    ctx.fillStyle = "#ffffff";
+                                    ctx.fillStyle = Theme.overlay.ink;
                                     ctx.fillText(timeStr, tx - 12, height - 8);
                                 }
                             }
@@ -3364,7 +3364,7 @@ FocusScope {
                     Rectangle {
                         width: qpSlider.visualPosition * parent.width
                         height: parent.height
-                        color: "#00f5d4"
+                        color: Theme.overlay.accent
                         opacity: 0.1
                     }
                 }
@@ -3392,12 +3392,13 @@ FocusScope {
                 spacing: 8
 
                 CctvButton {
+                    colors: Theme.overlay
                     id: qpPlayPauseBtn
                     focusPolicy: Qt.NoFocus
                     isMini: true
                     isTransparent: true
                     iconSource: {
-                        var colorStr = "%23ffffff";
+                        var colorStr = Theme.overlay.svg(Theme.overlay.ink);
                         if (root.isQuickPlaybackPaused) {
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><polygon points='8 5 19 12 8 19 8 5'></polygon></svg>";
                         } else {
@@ -3425,7 +3426,7 @@ FocusScope {
                 Text {
                     id: qpTimeDisplay
                     Layout.minimumWidth: 100
-                    color: "#ffffff"
+                    color: Theme.overlay.ink
                     font.pixelSize: 11
                     font.bold: true
                     visible: parent.width > 250
@@ -3439,6 +3440,7 @@ FocusScope {
                 Item { Layout.fillWidth: true }
 
                 CctvButton {
+                    colors: Theme.overlay
                     id: qpSpeedBtn
                     focusPolicy: Qt.NoFocus
                     text: root.quickPlaybackSpeed + "x"
@@ -3459,17 +3461,18 @@ FocusScope {
                 }
 
                 CctvButton {
+                    colors: Theme.overlay
                     id: qpCloseBtn
                     focusPolicy: Qt.NoFocus
                     isMini: true
                     isTransparent: false
-                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
+                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.overlay.svg(Theme.overlay.ink) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
                     background: Rectangle {
                         color: qpCloseBtn.pressed
                             ? "rgba(185, 28, 28, 0.95)"
                             : (qpCloseBtn.hovered ? "rgba(239, 68, 68, 0.95)" : "rgba(220, 38, 38, 0.78)")
                         radius: height / 2
-                        border.color: qpCloseBtn.hovered ? "#ff9494" : "#ff5c5c"
+                        border.color: qpCloseBtn.hovered ? Theme.overlay.bad : Theme.overlay.bad
                         border.width: 1
                     }
                     onClicked: {

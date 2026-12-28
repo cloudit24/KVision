@@ -306,19 +306,17 @@ I layout consentono di organizzare la disposizione delle telecamere sullo scherm
 
 ### Pulsanti della barra superiore (barra degli strumenti superiore)
 La barra degli strumenti scorrevole superiore fornisce un set completo di pulsanti di navigazione e di controllo delle applicazioni:
-1. **Chiudi finestra (pulsante rosso ✕)**: chiude la finestra attiva. Per evitare clic accidentali, intercetta l'evento di chiusura e richiede una finestra di dialogo per confermare l'uscita dall'applicazione.
-2. **Pulsante Aggiungi**: controlla il comportamento di occultamento automatico della barra degli strumenti superiore. Quando il perno è rivolto verticalmente (stato bloccato), la barra è bloccata in posizione e rimane permanentemente visibile. Quando il perno viene ruotato di -45 gradi (stato non bloccato), la barra scorre automaticamente verso l'alto fuori dalla vista quando il mouse lascia la sua area.
-3. **Schermo intero (icona delle frecce verdi)**: passa istantaneamente la finestra attiva alla modalità a schermo intero e viceversa. In modalità a schermo intero, le frecce puntano verso l'interno (comprimi), mentre in modalità finestra puntano verso l'esterno (espandi).
-4. **Riduci a icona (icona di minimizzazione ciano)**: riduce a icona la finestra dell'applicazione sulla barra delle applicazioni. Il ripristino riporta la finestra al suo esatto stato precedente (ad esempio ingrandita o a schermo intero).
-5. **⚙️ OPZIONI (OPCJE)**: attiva/disattiva la finestra delle opzioni di configurazione. Se la finestra è già aperta, facendo clic su questo pulsante la si chiude.
-6. **📺 NUOVA FINESTRA (ORA OKNO)**: apre un nuovo `Auxiliary Window` indipendente e completamente configurabile, perfetto per espandere i layout della fotocamera su più configurazioni di monitor.
-7. **ARCHIVIO**: apre un `PlaybackWindow` vuoto (lettore di registrazioni) con timeline e calendario attivi, consentendo la selezione manuale del canale dello streaming e della telecamera da qualsiasi NVR configurato tramite l'elenco della barra laterale.
-8. **ISTRUZIONI (INSTRUKCJA)**: apre questa finestra del manuale, caricando la documentazione utente completa in inglese o polacco a seconda della locale attiva.
-9. **📊 Interruttore STATS (STATYSTYKI)**: attiva/disattiva l'interruttore per far scorrere fuori il pannello di monitoraggio delle statistiche di sistema dal bordo sinistro dello schermo.
-10. **Interruttore di blocco della griglia (lucchetto)**: interruttore che, quando attivato (evidenziato in arancione brillante), disabilita le azioni di ridimensionamento della griglia sui pulsanti della griglia adiacenti, proteggendo il layout della telecamera attiva da modifiche accidentali.
-11. **Selettori delle dimensioni della griglia (da 1x1 a 9x9)**: una fila di nove pulsanti che ti consente di definire istantaneamente la struttura di righe e colonne del tuo viewport (da una visualizzazione 1x1 di una singola telecamera fino a 81 feed di telecamere simultanei in un layout 9x9). La dimensione attualmente attiva viene evidenziata in arancione brillante.
-12. **Altre opzioni (menu Hamburger con tre righe)**: pulsante che apre la casella degli strumenti `Layout & Grid Tools` scorrevole per la regolazione avanzata della griglia, le regolazioni della geometria e le opzioni di debug (dettagliate di seguito).
-13. **Pulsanti di preimpostazione/visualizzazione**: pulsanti visualizzati dinamicamente sul lato destro della barra degli strumenti che rappresentano i layout preimpostati configurati e visibili (ad esempio *📹 NVR*, *Visualizzazione 1*, ecc.). Facendo clic su un pulsante si cambia immediatamente la griglia. La vista attiva viene evidenziata in turchese chiaro brillante.
+* {ICON:quit} **Chiudi finestra**: richiede conferma e chiude la finestra o l'applicazione attiva.
+* {ICON:pin} **Barra bloccata**: blocca la barra superiore in uno stato espanso o abilita la compressione automatica.
+* {ICON:fullscreen} **Schermo intero**: attiva la modalità a schermo intero della finestra attiva.
+* {ICON:minimize} **Riduci a icona**: riduce a icona la finestra dell'applicazione sulla barra delle applicazioni del sistema.
+* {ICON:options} **Opzioni**: Apre o chiude la finestra delle opzioni di configurazione (impostazioni e registratori).
+* {ICON:new_window} **Nuova finestra**: apre una nuova finestra ausiliaria indipendente per i flussi della telecamera.
+* {ICON:archive} **Archivio**: apre la finestra di archivio delle registrazioni di riproduzione (timeline e calendario).
+* {ICON:instructions} **Istruzioni**: apre il manuale utente e la finestra di assistenza tecnica.
+* {ICON:stats} **Statistiche**: attiva/disattiva il pannello scorrevole delle statistiche del sistema (CPU, RAM, GPU, Rete).
+* {ICON:lock} **Blocco griglia**: disabilita le regolazioni della divisione della griglia per proteggere il layout attivo.
+* {ICON:hamburger} **Altre opzioni**: apre la casella degli strumenti scorrevole per dimensioni di divisione, rapporti e unione di celle avanzati.
 
 ### Personalizzazione e rapporti avanzati della griglia (strumenti di layout e griglia)
 L'apertura del menu Hamburger (Altre opzioni) fa apparire una casella degli strumenti di layout specializzata. Per attivare i suoi controlli:

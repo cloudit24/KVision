@@ -306,19 +306,17 @@ Met lay-outs kunt u de plaatsing van camera's op het scherm organiseren. Op het 
 
 ### Knoppen op de bovenste balk (bovenste werkbalk)
 De bovenste schuifwerkbalk biedt een uitgebreide set navigatie- en applicatiebedieningsknoppen:
-1. **Venster sluiten (rode knop ✕)**: Sluit het actieve venster. Om onbedoelde klikken te voorkomen, onderschept het de afsluitende gebeurtenis en wordt u in een dialoogvenster gevraagd om het afsluiten van de toepassing te bevestigen.
-2. **Pin-knop**: regelt het automatisch verbergen van de bovenste werkbalk. Wanneer de pin verticaal wijst (vastgezette toestand), wordt de balk vergrendeld en blijft deze permanent zichtbaar. Wanneer de pin -45 graden wordt gedraaid (niet-vastgezette toestand), schuift de balk automatisch naar boven uit het zicht wanneer de muis zijn gebied verlaat.
-3. **Volledig scherm (pictogram met groene pijlen)**: schakelt het actieve venster onmiddellijk over naar de modus Volledig scherm en terug. In de modus Volledig scherm wijzen de pijlen naar binnen (samenvouwen), en in de venstermodus wijzen ze naar buiten (uitvouwen).
-4. **Minimaliseren (cyaan minimalisatiepictogram)**: Minimaliseert het toepassingsvenster tot de taakbalk. Als u het herstelt, keert het venster terug naar de exacte vorige staat (bijvoorbeeld gemaximaliseerd of volledig scherm).
-5. **⚙️ OPTIES (OPCJE)**: Schakelt het venster met configuratieopties in of uit. Als het venster al geopend is, wordt het door op deze knop te klikken gesloten.
-6. **📺 NIEUW VENSTER (NU OKNO)**: Opent een nieuwe, onafhankelijke en volledig configureerbare `Auxiliary Window`, perfect voor het uitbreiden van uw camera-indelingen over meerdere monitoropstellingen.
-7. **ARCHIEF**: Opent een lege `PlaybackWindow` (opnamespeler) met actieve tijdlijn en kalender, waardoor handmatige stream- en camerakanaalselecties mogelijk zijn vanaf elke geconfigureerde NVR via de zijbalklijst.
-8. **INSTRUCTIES (INSTRUKCJA)**: Opent dit handleidingvenster en laadt de volledige gebruikersdocumentatie in het Engels of Pools, afhankelijk van uw actieve landinstelling.
-9. **📊 STATS (STATYSTYKI)-schakelaar**: tuimelschakelaar om het controlepaneel voor systeemstatistieken vanaf de linkerrand van het scherm naar buiten te schuiven.
-10. **Grid Lock-schakelaar (hangslot)**: schakelaar die, wanneer ingeschakeld (gemarkeerd in fel oranje), acties voor het wijzigen van de rastergrootte op de aangrenzende rasterknoppen uitschakelt, waardoor uw actieve camera-indeling wordt beschermd tegen onbedoelde wijzigingen.
-11. **Kiezers voor rastergrootte (van 1x1 tot 9x9)**: een rij van negen knoppen waarmee u direct de rij- en kolomstructuur van uw viewport kunt definiëren (van een 1x1-weergave van een enkele camera tot 81 gelijktijdige camerafeeds in een 9x9-indeling). Het momenteel actieve formaat wordt fel oranje gemarkeerd.
-12. **Meer opties (Hamburgermenu met drie regels)**: knop die de glijdende `Layout & Grid Tools`-toolbox opent voor geavanceerde rasterafstemming, geometrie-aanpassingen en foutopsporingsopties (hieronder gedetailleerd beschreven).
-13. **Voorinstellingen/weergaveknoppen**: dynamisch weergegeven knoppen aan de rechterkant van de werkbalk die uw geconfigureerde en zichtbare vooraf ingestelde lay-outs vertegenwoordigen (bijv. *📹 NVR*, *View 1*, enz.). Als u op een knop klikt, wordt het raster onmiddellijk gewijzigd. De actieve weergave wordt benadrukt in helder lichtturkoois.
+* {ICON:quit} **Venster sluiten**: vraagt ​​om bevestiging en sluit het actieve venster of de actieve toepassing.
+* {ICON:pin} **Pin Bar**: Vergrendelt de bovenste balk in uitgevouwen toestand of maakt automatisch samenvouwen mogelijk.
+* {ICON:fullscreen} **Volledig scherm**: schakelt het actieve venster over naar de modus Volledig scherm.
+* {ICON:minimize} **Minimaliseren**: Minimaliseert het toepassingsvenster tot de systeemtaakbalk.
+* {ICON:options} **Opties**: Opent of sluit het venster met configuratieopties (instellingen en recorders).
+* {ICON:new_window} **Nieuw venster**: Opent een nieuw, onafhankelijk hulpvenster voor camerastreams.
+* {ICON:archive} **Archief**: Opent het archiefvenster voor afspeelopnamen (tijdlijn en kalender).
+* {ICON:instructions} **Instructies**: Opent deze gebruikershandleiding en het venster voor technische assistentie.
+* {ICON:stats} **Statistieken**: Schakelt het glijdende paneel met systeemstatistieken in of uit (CPU, RAM, GPU, Net).
+* {ICON:lock} **Rastervergrendeling**: schakelt aanpassingen van de rasterverdeling uit om uw actieve lay-out te beschermen.
+* {ICON:hamburger} **Meer opties**: Opent de schuifwerkset voor geavanceerde deelgroottes, verhoudingen en het samenvoegen van cellen.
 
 ### Geavanceerde rasteraanpassing en -verhoudingen (lay-out- en rasterhulpmiddelen)
 Als u het Hamburger-menu (Meer opties) opent, verschijnt een gespecialiseerde lay-outtoolbox. Om de bedieningselementen te activeren:

@@ -306,19 +306,17 @@ Los diseños le permiten organizar la disposición de las cámaras en la pantall
 
 ### Botones de la barra superior (barra de herramientas superior)
 La barra de herramientas deslizante superior proporciona un conjunto completo de botones de navegación y control de aplicaciones:
-1. **Cerrar ventana (botón rojo ✕)**: cierra la ventana activa. Para evitar clics accidentales, intercepta el evento de cierre y le solicita con un cuadro de diálogo que confirme la salida de la aplicación.
-2. **Botón Fijar**: controla el comportamiento de ocultación automática de la barra de herramientas superior. Cuando el pasador apunta verticalmente (estado fijado), la barra queda bloqueada en su lugar y permanece permanentemente visible. Cuando el pin se gira -45 grados (estado sin fijar), la barra se desliza automáticamente hacia arriba fuera de la vista cuando el mouse abandona su área.
-3. **Pantalla completa (icono de flechas verdes):** cambia instantáneamente la ventana activa al modo de pantalla completa y viceversa. En el modo de pantalla completa, las flechas apuntan hacia adentro (contraer) y en el modo de ventana, apuntan hacia afuera (expandir).
-4. **Minimizar (icono de minimización cian)**: Minimiza la ventana de la aplicación a la barra de tareas. Restaurarla devuelve la ventana a su estado anterior exacto (por ejemplo, maximizada o en pantalla completa).
-5. **⚙️ OPCIONES (OPCJE)**: alterna la ventana de opciones de configuración. Si la ventana ya está abierta, al hacer clic en este botón se cierra.
-6. **📺 NUEVA VENTANA (AHORA OKNO):** abre un `Auxiliary Window` nuevo, independiente y totalmente configurable, perfecto para expandir los diseños de su cámara en múltiples configuraciones de monitor.
-7. **ARCHIVO**: abre un `PlaybackWindow` (reproductor de grabaciones) vacío con una línea de tiempo y un calendario activos, lo que permite seleccionar transmisiones manuales y canales de cámara desde cualquier NVR configurado a través de la lista de la barra lateral.
-8. **INSTRUCCIONES (INSTRUKCJA)**: Abre esta ventana de manual, cargando la documentación de usuario completa en inglés o polaco dependiendo de su configuración regional activa.
-9. **📊 Interruptor de ESTADÍSTICAS (STATYSTYKI):**: cambie el interruptor para deslizar hacia afuera el panel de monitoreo de Estadísticas del sistema desde el borde izquierdo de la pantalla.
-10. **Interruptor de bloqueo de cuadrícula (candado):**: interruptor que, cuando está activado (resaltado en naranja brillante), desactiva las acciones de cambio de tamaño de la cuadrícula en los botones de la cuadrícula adyacentes, protegiendo el diseño de su cámara activa de cambios accidentales.
-11. **Selectores de tamaño de cuadrícula (de 1x1 a 9x9):**: una fila de nueve botones que le permite definir instantáneamente la estructura de filas y columnas de su ventana gráfica (desde una vista 1x1 de una sola cámara hasta 81 transmisiones de cámara simultáneas en un diseño de 9x9). El tamaño actualmente activo se resalta en naranja brillante.
-12. **Más opciones (menú hamburguesa con tres líneas)**: botón que abre la caja de herramientas deslizante `Layout & Grid Tools` para ajuste avanzado de la cuadrícula, ajustes de geometría y opciones de depuración (detalladas a continuación).
-13. **Botones preestablecidos/ver**: botones renderizados dinámicamente en el lado derecho de la barra de herramientas que representan sus diseños preestablecidos configurados y visibles (por ejemplo, *📹 NVR*, *Ver 1*, etc.). Al hacer clic en un botón se cambia inmediatamente la cuadrícula. La vista activa resalta con una luz brillante de color turquesa.
+* {ICON:quit} **Cerrar ventana**: solicita confirmación y cierra la ventana o aplicación activa.
+* {ICON:pin} **Pin Bar**: bloquea la barra superior en un estado expandido o habilita el colapso automático.
+* {ICON:fullscreen} **Pantalla completa**: cambia la ventana activa al modo de pantalla completa.
+* {ICON:minimize} **Minimizar**: Minimiza la ventana de la aplicación a la barra de tareas del sistema.
+* {ICON:options} **Opciones**: Abre o cierra la ventana de opciones de configuración (configuraciones y grabadores).
+* {ICON:new_window} **Nueva ventana**: abre una ventana auxiliar nueva e independiente para las transmisiones de la cámara.
+* {ICON:archive} **Archivo**: abre la ventana de archivo de grabaciones de reproducción (línea de tiempo y calendario).
+* {ICON:instructions} **Instrucciones**: Abre este manual de usuario y la ventana de asistencia técnica.
+* {ICON:stats} **Estadísticas**: alterna el panel deslizante de estadísticas del sistema (CPU, RAM, GPU, Net).
+* {ICON:lock} **Bloqueo de cuadrícula**: deshabilita los ajustes de división de la cuadrícula para proteger su diseño activo.
+* {ICON:hamburger} **Más opciones**: abre la caja de herramientas deslizante para tamaños de división avanzados, proporciones y combinación de celdas.
 
 ### Personalización y proporciones avanzadas de cuadrícula (herramientas de diseño y cuadrícula)
 Al abrir el menú Hamburguesa (Más opciones), aparece una caja de herramientas de diseño especializada. Para activar sus controles:

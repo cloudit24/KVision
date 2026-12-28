@@ -306,19 +306,17 @@ Mit Layouts können Sie die Anordnung der Kameras auf dem Bildschirm organisiere
 
 ### Schaltflächen der oberen Leiste (obere Symbolleiste)
 Die obere verschiebbare Symbolleiste bietet einen umfassenden Satz an Navigations- und Anwendungssteuerungsschaltflächen:
-1. **Fenster schließen (rote ✕-Schaltfläche)**: Schließt das aktive Fenster. Um versehentliche Klicks zu verhindern, fängt es das Schließereignis ab und fordert Sie in einem Dialogfeld auf, das Beenden der Anwendung zu bestätigen.
-2. **Pin-Schaltfläche**: Steuert das automatische Ausblenden der oberen Symbolleiste. Wenn der Stift senkrecht zeigt (gepinnter Zustand), ist die Leiste arretiert und bleibt dauerhaft sichtbar. Wenn der Pin um -45 Grad gedreht wird (nicht fixierter Zustand), verschiebt sich die Leiste automatisch nach oben aus dem Sichtfeld, wenn die Maus ihren Bereich verlässt.
-3. **Vollbild (Symbol mit grünen Pfeilen)**: Schaltet das aktive Fenster sofort in den Vollbildmodus und zurück. Im Vollbildmodus zeigen die Pfeile nach innen (verkleinern), im Fenstermodus nach außen (erweitern).
-4. **Minimieren (Cyan-Minimierungssymbol)**: Minimiert das Anwendungsfenster auf die Taskleiste. Durch die Wiederherstellung wird das Fenster wieder in seinen genauen vorherigen Zustand zurückversetzt (z. B. maximiert oder Vollbild).
-5. **⚙️ OPTIONEN (OPCJE)**: Schaltet das Fenster mit den Konfigurationsoptionen um. Wenn das Fenster bereits geöffnet ist, wird es durch Klicken auf diese Schaltfläche geschlossen.
-6. **📺 NEUES FENSTER (JETZT OK NEIN)**: Öffnet einen neuen, unabhängigen und vollständig konfigurierbaren `Auxiliary Window`, der sich perfekt zum Erweitern Ihrer Kameralayouts auf mehrere Monitorkonfigurationen eignet.
-7. **ARCHIV**: Öffnet einen leeren `PlaybackWindow` (Aufzeichnungsplayer) mit aktiver Zeitleiste und Kalender und ermöglicht die manuelle Auswahl von Streams und Kamerakanälen von jedem konfigurierten NVR über die Seitenleistenliste.
-8. **ANWEISUNGEN (INSTRUKCJA)**: Öffnet dieses Handbuchfenster und lädt die vollständige Benutzerdokumentation in Englisch oder Polnisch, abhängig von Ihrem aktiven Gebietsschema.
-9. **📊 STATYS (STATYSTYKI)-Schalter**: Kippschalter, um das Systemstatistik-Überwachungsfeld vom linken Bildschirmrand herauszuschieben.
-10. **Rastersperrschalter (Vorhängeschloss):**: Wenn dieser Schalter eingeschaltet ist (in leuchtendem Orange hervorgehoben), werden Aktionen zur Größenänderung des Rasters auf den angrenzenden Rasterschaltflächen deaktiviert und so Ihr aktives Kameralayout vor versehentlichen Änderungen geschützt.
-11. **Rastergrößenauswahl (von 1x1 bis 9x9):**: Eine Reihe von neun Schaltflächen, mit denen Sie sofort die Zeilen- und Spaltenstruktur Ihres Ansichtsfensters definieren können (von einer 1x1-Ansicht mit einer einzelnen Kamera bis zu 81 gleichzeitigen Kamera-Feeds in einem 9x9-Layout). Die aktuell aktive Größe wird in leuchtendem Orange hervorgehoben.
-12. **Weitere Optionen (Hamburger-Menü mit drei Zeilen)**: Schaltfläche zum Öffnen der verschiebbaren `Layout & Grid Tools`-Toolbox für erweiterte Rasteroptimierung, Geometrieanpassungen und Debugging-Optionen (siehe unten).
-13. **Voreinstellungs-/Ansichtsschaltflächen**: Dynamisch gerenderte Schaltflächen auf der rechten Seite der Symbolleiste, die Ihre konfigurierten und sichtbaren voreingestellten Layouts darstellen (z. B. *📹 NVR*, *Ansicht 1* usw.). Durch Klicken auf eine Schaltfläche wird das Raster sofort umgeschaltet. Der aktive Blick wird in hellem Hell-Türkis hervorgehoben.
+* {ICON:quit} **Fenster schließen**: Fordert zur Bestätigung auf und schließt das aktive Fenster oder die aktive Anwendung.
+* {ICON:pin} **Leiste anheften**: Sperrt die obere Leiste im erweiterten Zustand oder ermöglicht das automatische Reduzieren.
+* {ICON:fullscreen} **Vollbild**: Schaltet das aktive Fenster in den Vollbildmodus.
+* {ICON:minimize} **Minimieren**: Minimiert das Anwendungsfenster auf die System-Taskleiste.
+* {ICON:options} **Optionen**: Öffnet oder schließt das Fenster mit den Konfigurationsoptionen (Einstellungen und Rekorder).
+* {ICON:new_window} **Neues Fenster**: Öffnet ein neues, unabhängiges Hilfsfenster für Kamerastreams.
+* {ICON:archive} **Archiv**: Öffnet das Archivfenster der Wiedergabeaufzeichnungen (Zeitleiste und Kalender).
+* {ICON:instructions} **Anweisungen**: Öffnet dieses Benutzerhandbuch und das Fenster für technische Hilfe.
+* {ICON:stats} **Statistik**: Schaltet das verschiebbare Systemstatistikfenster um (CPU, RAM, GPU, Netz).
+* {ICON:lock} **Rastersperre**: Deaktiviert Anpassungen der Rasterteilung, um Ihr aktives Layout zu schützen.
+* {ICON:hamburger} **Weitere Optionen**: Öffnet die verschiebbare Toolbox für erweiterte Unterteilungsgrößen, Verhältnisse und Zellenzusammenführung.
 
 ### Erweiterte Rasteranpassung und -verhältnisse (Layout- und Rastertools)
 Wenn Sie das Hamburger-Menü (Weitere Optionen) öffnen, wird eine spezielle Layout-Toolbox angezeigt. So aktivieren Sie die Steuerelemente:

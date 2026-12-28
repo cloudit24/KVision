@@ -113,7 +113,7 @@
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Jätä tyhjäksi oletuksena (Arkanista/KVision)</translation>
+            <translation>Jätä tyhjäksi oletuksena (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -1482,6 +1482,34 @@
         <message>
             <source>LNG_00826</source>
             <translation>BETA-ominaisuus – ei ehkä toimi odotetulla tavalla tai ei toimi ollenkaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00313</source>
+            <translation>Tallentimet</translation>
+        </message>
+        <message>
+            <source>LNG_S0122</source>
+            <translation>Lisää tallennin</translation>
+        </message>
+        <message>
+            <source>LNG_S0123</source>
+            <translation>Muokkaa tallenninta</translation>
+        </message>
+        <message>
+            <source>LNG_S0124</source>
+            <translation>Portit ja etäkäyttö</translation>
+        </message>
+        <message>
+            <source>LNG_S0125</source>
+            <translation>Tarvitaan vain, kun suoratoiston salaus on päällä. Se on tallentimen Platform Access -sivun vahvistuskoodi.</translation>
+        </message>
+        <message>
+            <source>LNG_S0126</source>
+            <translation>Näytä</translation>
+        </message>
+        <message>
+            <source>LNG_S0127</source>
+            <translation>Piilota</translation>
         </message>
     </context>
     <context>
@@ -2920,7 +2948,7 @@
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Oletus: Arkanista/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation>
+            <translation>Oletus: cloudit24/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -3149,6 +3177,46 @@
         <message>
             <source>LNG_00944</source>
             <translation>Videon dekoodaus asettelun mukaan</translation>
+        </message>
+        <message>
+            <source>LNG_00021</source>
+            <translation>Lataa</translation>
+        </message>
+        <message>
+            <source>LNG_S0100</source>
+            <translation>Tallenteet</translation>
+        </message>
+        <message>
+            <source>LNG_S0101</source>
+            <translation>Etsi kamera</translation>
+        </message>
+        <message>
+            <source>LNG_S0102</source>
+            <translation>Lataa tämän näkymän kameroiden tallenteita</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Lisää</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Asettelutyökalut</translation>
+        </message>
+        <message>
+            <source>LNG_S0105</source>
+            <translation>Ruudukon koko</translation>
+        </message>
+        <message>
+            <source>LNG_S0137</source>
+            <translation>Näkymä %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0138</source>
+            <translation>Uusi ikkuna</translation>
+        </message>
+        <message>
+            <source>LNG_S0142</source>
+            <translation>Sulje KVision</translation>
         </message>
     <message><source>LNG_00954</source><translation>Käytä kaikkiin asetteluihin</translation></message><message><source>LNG_01016</source><translation>Ikkunat ja sijoitus</translation></message><message><source>LNG_01017</source><translation>Avaa lisäikkuna</translation></message><message><source>LNG_01018</source><translation>Sulje ikkuna</translation></message><message><source>LNG_01019</source><translation>Suljetaanko lisäikkuna #%1?</translation></message><message><source>LNG_01020</source><translation>Tunnista monitorit</translation></message><message><source>LNG_01021</source><translation>Palautetaanko ikkunoiden asennot oletusarvoihin?</translation></message><message><source>LNG_01022</source><translation>Diagnostiikka ja lokit</translation></message><message><source>LNG_01023</source><translation>Lataa diagnostiikkaloki</translation></message><message><source>LNG_01024</source><translation>Ei lokitiedostoa vielä</translation></message><message><source>LNG_01025</source><translation>Tarkastusloki</translation></message><message><source>LNG_01026</source><translation>Kaikki</translation></message><message><source>LNG_01027</source><translation>Kirjautumiset</translation></message><message><source>LNG_01028</source><translation>Toiminnot</translation></message><message><source>LNG_01029</source><translation>Estetty</translation></message><message><source>LNG_01030</source><translation>Järjestelmä</translation></message><message><source>LNG_01031</source><translation>Haku...</translation></message><message><source>LNG_01032</source><translation>Päivitä</translation></message><message><source>LNG_01033</source><translation>Varmuuskopiot</translation></message><message><source>LNG_01034</source><translation>Hallitse varmuuskopioita</translation></message><message><source>LNG_01035</source><translation>Luo varmuuskopio nyt</translation></message><message><source>LNG_01036</source><translation>Palauttaa</translation></message><message><source>LNG_01037</source><translation>Lataa (ei salasanoja)</translation></message><message><source>LNG_01038</source><translation>Lataa täysi (salasanoilla)</translation></message><message><source>LNG_01039</source><translation>Turvallisuushuomautus: Määritysten varmuuskopiot sisältävät tallennettuja NVR-, kamera- ja WebUI-salasanoja.</translation></message><message><source>LNG_01040</source><translation>Lataukset on poistettu käytöstä tavallisessa HTTP-tilassa. Ota HTTPS käyttöön ladataksesi varmuuskopiotiedostot.</translation></message><message><source>LNG_01041</source><translation>Palauta asetusten varmuuskopio</translation></message><message><source>LNG_01042</source><translation>Aktiiviset asetukset varmuuskopioidaan automaattisesti ennen tämän tiedoston palauttamista. Kaikki nykyiset asetukset korvataan.</translation></message><message><source>LNG_01043</source><translation>Jatka lopulliseen vahvistukseen</translation></message><message><source>LNG_01044</source><translation>Oletko varma, että tiedät mitä teet? Tämä korvaa aktiivisen KVision-kokoonpanosi seuraavasti:</translation></message><message><source>LNG_01045</source><translation>Kyllä, palauta varmuuskopio nyt</translation></message><message><source>LNG_01046</source><translation>Peruuttaa</translation></message><message><source>LNG_01047</source><translation>Varoitus: Tämä tiedosto sisältää selkeitä salasanoja, suoratoistoavaimia ja WebUI-tunnistetietoja. Lataa vain luotetulla laitteella ja poista se, kun olet valmis. Jatkaa?</translation></message><message><source>LNG_01048</source><translation>Varmuuskopioita ei vielä löytynyt.</translation></message><message><source>LNG_01049</source><translation>Piilota merkit</translation></message><message><source>LNG_01050</source><translation>Näytä merkit</translation></message><message><source>LNG_01051</source><translation>Kutista kaikki</translation></message><message><source>LNG_01052</source><translation>Laajenna kaikki</translation></message><message><source>LNG_01053</source><translation>Palvelun varmuuskopio</translation></message><message><source>LNG_01054</source><translation>Automaattinen (.bak)</translation></message><message><source>LNG_01055</source><translation>Tarkastusmerkintöjä ei löytynyt.</translation></message><message><source>LNG_01056</source><translation>Tallentimia ei ole vielä tarkistettu.</translation></message><message><source>LNG_01057</source><translation>Varmuuskopio luotu: %1</translation></message><message><source>LNG_01058</source><translation>Varmuuskopio palautettu: %1 (turvavarmuuskopio: %2)</translation></message><message><source>LNG_01059</source><translation>Säilytys: %1 päivää</translation></message><message><source>LNG_01060</source><translation>Toiminto epäonnistui</translation></message><message><source>LNG_01061</source><translation>Käynnistä KVision uudelleen automaattisesti palautuksen jälkeen</translation></message><message><source>LNG_01062</source><translation>NVR</translation></message><message><source>LNG_01063</source><translation>Tilastot</translation></message><message><source>LNG_01067</source><translation>Sovelluksen käyttöaika</translation></message><message><source>LNG_01068</source><translation>Järjestelmän käyttöaika</translation></message><message><source>LNG_01069</source><translation>Aika</translation></message><message><source>LNG_01070</source><translation>Tyyppi</translation></message><message><source>LNG_01071</source><translation>IP</translation></message><message><source>LNG_01072</source><translation>Käyttäjä</translation></message><message><source>LNG_01073</source><translation>Toiminta</translation></message><message><source>LNG_01074</source><translation>Yksityiskohta</translation></message></context>
     <context>
@@ -5831,7 +5899,7 @@
         </message>
         <message>
             <source>LNG_00838</source>
-            <translation>Vain CPU (oletus)</translation>
+            <translation>Vain CPU</translation>
         </message>
         <message>
             <source>LNG_00839</source>
@@ -6012,7 +6080,7 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         </message>
         <message>
             <source>LNG_00894</source>
-            <translation>Oletus: Arkanista/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation>
+            <translation>Oletus: cloudit24/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation>
         </message>
         <message>
             <source>LNG_00895</source>
@@ -6100,7 +6168,7 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         </message>
         <message>
             <source>LNG_00923</source>
-            <translation>Jätä tyhjäksi oletuksena (Arkanista/KVision)</translation>
+            <translation>Jätä tyhjäksi oletuksena (cloudit24/KVision)</translation>
         </message>
         <message>
             <source>LNG_00924</source>
@@ -6125,6 +6193,42 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         <message>
             <source>LNG_00949</source>
             <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapausristiriita, integroitu GPU /proc/&lt;pid&gt;/fdinfo tilastojen lukeminen, oletusarvoinen NVR-asettelun nimeäminen verkkopaneelissa ja Layout &amp; Grid Tools -työkaluissa, Asetukset-sivupalkin version kääre ja ikkunan koon pysyvyys koko näytössä / maksimoi siirtymät.</translation>
+        </message>
+        <message>
+            <source>LNG_S0104</source>
+            <translation>Asettelutyökalut</translation>
+        </message>
+        <message>
+            <source>LNG_S0110</source>
+            <translation>Teema</translation>
+        </message>
+        <message>
+            <source>LNG_S0111</source>
+            <translation>Tumma</translation>
+        </message>
+        <message>
+            <source>LNG_S0112</source>
+            <translation>Vaalea</translation>
+        </message>
+        <message>
+            <source>LNG_S0116</source>
+            <translation>Takaisin livenäkymään</translation>
+        </message>
+        <message>
+            <source>LNG_S0128</source>
+            <translation>Tekijät</translation>
+        </message>
+        <message>
+            <source>LNG_S0129</source>
+            <translation>KVision (Station), tekijä %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0130</source>
+            <translation>Perustuu KVisioniin, tekijä %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0131</source>
+            <translation>Se perustuu CCTV Vieweriin, tekijä %1</translation>
         </message>
     <message><source>LNG_00950</source><translation>Automaattinen VRAM/RAM-turvasuoja ennen GPU-paikkojen varaamista (NVML, Linux sysf, Windows DXGI ja iGPU RAM) – jättää jäljellä olevat kamerat turvallisesti suorittimeen, kun muisti on vähissä hidastamatta verkon latautumista.</translation></message><message><source>LNG_00951</source><translation>Pysymätön suora CPU/GPU-asettelun vaihto ja automaattinen korttipaikkojen tasapainottaminen: ruudut ilman vapaata paikkaa tai VRAM-muistitilaa pysyvät CPU:ssa ilman yhteyttä uudelleen, kun taas GPU-paikan rajan muuttaminen päivittää välittömästi odottavat CPU-kamerat tai vapauttaa ylimääräiset GPU-virrat.</translation></message><message><source>LNG_00952</source><translation>Pienempi VRAM-käyttö GPU-virtaa kohden (tiukempi laitteistokehysjono), automaattinen 30 sekunnin varausvikakatkaisija ja VRAM-rajan ilmaisin asetuksissa ja Web Remote Control -paneelissa.</translation></message><message><source>LNG_00953</source><translation>Hanki automaattisesti uudelleen Linux Keep Awake / Prevent Screen Blanking D-Bus-estäjät, jos työpöydän näytönsäästäjä tai virranhallintapalvelu käynnistyy myöhään kirjautumisen yhteydessä tai käynnistyy uudelleen.</translation></message><message><source>LNG_00955</source><translation>Näkymän toimintapalkin taustan läpinäkyvyys</translation></message><message><source>LNG_00956</source><translation>Ohjaa yhtenäisen toiminto- ja äänenvoimakkuuspalkin peittävyyttä live-näkymässä ja arkistointinäkymässä (0% = kiinteä, 100% = läpinäkyvä).</translation></message><message><source>LNG_00957</source><translation>Suorituskykyprofiili (heikko laitteisto)</translation></message><message><source>LNG_00958</source><translation>Normaali (täysi)</translation></message><message><source>LNG_00959</source><translation>Eco (Smooth)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (avainkehykset)</translation></message><message><source>LNG_00961</source><translation>Toimii CPU/GPU-dekoodauksesta riippumatta ja koskee vain ruudukkoruutuja. Kameran avaaminen koko näytössä, 1:1-kuvasuhteessa tai pikatoistossa palauttaa automaattisesti täyden kuvanlaadun ja kuvanopeuden. Eco käyttää konfiguroitavaa FPS-suojaa, poistaa tasoituksen, skaalaa yli 960 pikseliä leveät streamit ja ohittaa B-kehykset (säästää enimmäkseen GPU/kompositorikuormituksen; CCTV-alivirrat ilman B-kehyksiä purkaa silti jokaisen P-kehyksen). Ultra-Eco purkaa avainkehykset vain gridissä, joissa on enemmän kuin 4 kameraa (jopa 80-90 % vähemmän prosessoria ja pienempi VRAM).</translation></message><message><source>LNG_00962</source><translation>Keskeytä videon dekoodaus ja renderöinti, kun ikkuna on pienennetty</translation></message><message><source>LNG_00963</source><translation>Pätee itsenäisesti ikkunakohtaisesti (pää- tai apuikkuna). Pitää RTSP-virrat kytkettynä ja keskeyttää videon dekoodauksen ja renderöinnin, kunnes ikkuna palautetaan.</translation></message><message><source>LNG_00964</source><translation>Työaseman nimi</translation></message><message><source>LNG_00965</source><translation>Näkyy verkkokaukosäätimen otsikossa. Jätä tyhjäksi, jos haluat käyttää tämän tietokoneen isäntänimeä (%1).</translation></message><message><source>LNG_00966</source><translation>IP-pääsyn valvonta (sallitut / estolistat)</translation></message><message><source>LNG_00967</source><translation>Yhteydet, jotka eivät vastaa mitään sallimissääntöä, estetään oletuksena ennen TLS-kättelyä. Estolista on aina etusijalla sallimissääntöihin nähden. Muokattavissa vain työpöytäsovelluksesta.</translation></message><message><source>LNG_00968</source><translation>Salli yksityiset/paikalliset verkot (LAN, RFC 1918, link-local, ULA)</translation></message><message><source>LNG_00969</source><translation>Salli aina localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Sallitut IP-osoitteet / CIDR / alueet (yksi per rivi, # kommentti)</translation></message><message><source>LNG_00971</source><translation>Estetyt IP-osoitteet / CIDR / alueet (korkein prioriteetti)</translation></message><message><source>LNG_00972</source><translation>Käytä IP-sääntöjä</translation></message><message><source>LNG_00973</source><translation>IP-käyttösääntöjä sovelletaan.</translation></message><message><source>LNG_00974</source><translation>Virheelliset IP/CIDR-merkinnät: %1</translation></message><message><source>LNG_00975</source><translation>Varoitus: sallittujen luettelo sisältää julkisia tai jokerimerkkialueita (esim. 0.0.0.0/0). Varmista, että HTTPS ja vahva salasana ovat käytössä.</translation></message><message><source>LNG_00976</source><translation>Testaa IP-osoite</translation></message><message><source>LNG_00977</source><translation>Sallittu (%1)</translation></message><message><source>LNG_00978</source><translation>Estetty (%1)</translation></message><message><source>LNG_00979</source><translation>Äskettäin estyneet yhteydet</translation></message><message><source>LNG_00980</source><translation>+ Salli</translation></message><message><source>LNG_00981</source><translation>Selkeä</translation></message><message><source>LNG_00989</source><translation>Grid FPS -rajoitus (Eco)</translation></message><message><source>LNG_00990</source><translation>Etäkäytön tarkastusloki</translation></message><message><source>LNG_00991</source><translation>Pysyvä etäkirjautumisten, estettyjen yhteyksien ja etävalikkotoimintojen historia (säilytys: %1 päivää). Vain luku -näkymä.</translation></message><message><source>LNG_00996</source><translation>Hae IP-osoitetta, käyttäjää, toimintoa...</translation></message><message><source>LNG_00997</source><translation>Päivitä</translation></message><message><source>LNG_00998</source><translation>Mikään valvontaloki ei vastaa nykyistä suodatinta.</translation></message><message><source>LNG_00999</source><translation>Näytetään %1/%2 merkintää</translation></message><message><source>LNG_00992</source><translation>Kaikki</translation></message><message><source>LNG_00993</source><translation>Kirjautumiset</translation></message><message><source>LNG_00994</source><translation>Toiminnot</translation></message><message><source>LNG_00995</source><translation>Estetty</translation></message><message><source>LNG_01000</source><translation>Valinnainen laitteisto (GPU) -videon dekoodaus (oletusarvoisesti pois päältä) globaaleilla, asettelukohtaisilla ja lisäikkunoilla, automaattisella VRAM/RAM-turvasuojalla, sujuvalla suoralla suorittimen/grafiikkasuorittimen vaihdolla, dynaamisella korttipaikan tasapainotuksella ja yksityiskohtaisilla dekoodausmerkeillä (paras heikompiin suorittimiin, joissa on oma GPU).</translation></message><message><source>LNG_01001</source><translation>Sisäänrakennettu HTTPS LAN -verkkokaukosäädinpaneeli (oletusarvoisesti pois päältä), jossa on ikkunakohtaiset osiot pää- ja lisänäytöille, reaaliaikainen ruudukon esikatselu tilauskuvakaappauksella, reaaliaikaiset tilastokaaviot, näyttö ja hiiren kakkospainikkeen valikon vaihdot, konfiguraatioiden vienti/tuonti, työaseman nimi, muistetut lomakeasetukset ja suojattu mukautettu päivityskanava.</translation></message><message><source>LNG_01002</source><translation>Etäkäytön suojaus: vain työpöydälle Oletus-Estä IP/CIDR-sallilista ja estolista (LAN ja paikallinen isäntä sallittu oletuksena) live-IP-testerillä ja äskettäin estettyjen luettelolla sekä jatkuva 30 päivän tarkastusloki etäkirjautumisista, estetyistä yrityksistä ja toiminnoista, jotka näkyvät vain luku -tilassa asetuksissa (säilytys muokattavissa vain KVision.confissa).</translation></message><message><source>LNG_01003</source><translation>Suorituskykyprofiilit heikompaan laitteistoon (Normaali, Eco, konfiguroitava 5/8/10/12/15 FPS ruudukkorajoitus, älykäs skaalaus yli 960 pikseliä ja pois käytöstä tasoitus, ja Ultra-Eco-avainkehykset vain ruudukoille yli 4 kameralla) sekä todellinen ikkunakohtainen tauko videon dekoodauksessa ja renderöinnissa (Wayland11, Wayland minimoituna).</translation></message><message><source>LNG_01004</source><translation>Yhdistetyt segmentoidut toimintopalkit reaaliaikaisissa kuvaporteissa, arkiston toisto ja tallentimien luettelo muokattavalla läpinäkyvyydellä, uudelleen suunniteltu Layout Groups -editori, jossa on live-yläpalkin esikatselu ja vedä ja pudota, erilliset Dekoodaus- ja laatu- ja Kaukosäädin-välilehdet, globaali automaattinen/pää/alivirtakytkin ja kaksiriviset CPU/GPU/VRAM-kaaviot.</translation></message><message><source>LNG_01005</source><translation>Linux Keep Awake / Prevent Screen Blanking -palveluiden automaattinen palautus myöhäisen käynnistyksen tai uudelleenkäynnistyksen yhteydessä, sekä korjaukset kielenvaihdon jumiutumiseen/kaatumisten, IP-käyttösäännön pysyvyyteen, toiston jatkamiseen minimoinnin poistamisen jälkeen, etäuudelleenkäynnistysristiriidat, oletusarvoisen NVR-asettelun nimeäminen, version rivittäminen ja ikkunakoon pysyminen.</translation></message><message><source>LNG_01010</source><translation>Lisätty päätön SSH / konsoliohjaus Web Remote Control -paneelille (kvisionin etätila, asennus, käyttöönotto, poisto, konfigurointi) live-synkronointi asetuksiin ja offline KVision.conf -varaus.</translation></message><message><source>LNG_01011</source><translation>Lisätty kvision version ja kvision status komennot (joissa --running ja --json) tarkistaaksesi käynnissä olevan KVision-version, PID:n, käytettävyyden ja WebUI-URL-osoitteet ilman työpöytänäyttöä.</translation></message><message><source>LNG_01012</source><translation>Laiskasti ladattu Hikvision libPlayCtrl.so Linuxissa, joten päättömät CLI-ulostulot ja JSON-putket pysyvät puhtaina ilman libSuperRender.so:n XOpenDisplay-kohinaa (GUI-käynnistys lämmittää edelleen PlayM4:n taustalla).</translation></message><message><source>LNG_01006</source><translation>Muista ikkunoiden sijainnit, näytöt ja avoimet ikkunat uudelleenkäynnistyksen jälkeen</translation></message><message><source>LNG_01007</source><translation>Palauttaa näyttöjen pää- ja lisäikkunat (koko näytön, suurennetut tai ikkunalliset). Huomautus: Linux Waylandissa kohdenäyttö ja ikkunan koko palautetaan, kun taas muiden kuin koko näytön ikkunoiden tarkat alimonitorin koordinaatit riippuvat kompositorista.</translation></message><message><source>LNG_01008</source><translation>Palauta ikkunoiden paikat oletusarvoihin</translation></message><message><source>LNG_01009</source><translation>Ikkunoiden paikat palautetaan oletusarvoihin</translation></message><message><source>LNG_01013</source><translation>Muista ladattu näkymä apuikkunoissa uudelleenkäynnistyksen jälkeen</translation></message><message><source>LNG_01014</source><translation>Palauttaa automaattisesti viimeksi valitun kameran asettelun jokaiseen lisäikkunaan, kun se avataan uudelleen tai uudelleenkäynnistyksen jälkeen.</translation></message><message><source>LNG_01015</source><translation>Monien alustojen usean näytön ikkunoiden sijoittelu ja lisäpalautus: muistaa pää- ja lisäikkunoiden näytöt, koot, tilat (koko näytön, maksimoitu tai ikkunallinen – mukaan lukien Linux Waylandin usean näytön tuki), avoimet apuikkunat ja ladatut näkymät apuikkunoissa uudelleenkäynnistyksen jälkeen sekä Asetukset-kytkimet ja Palauta ikkunan asennot oletusarvoihin.</translation></message><message><source>LNG_01064</source><translation>Lisätty WebUI-varmuuskopioiden hallinta (havaitsee systemd-varmuuskopiointipalvelutiedostot ja .bak-tiedostot), jossa on paikallinen luonti/palautus, automaattinen palautusta edeltävä turvavarmuuskopiointi, kaksinkertainen vahvistus ja vain HTTPS-puhdistettu (ei salasanoja) tai täysi lataus.</translation></message><message><source>LNG_01065</source><translation>Lisätty WebUI NVR -tilan valvonta, jossa on hälytysten mykistys, dynaaminen diagnostiikkalokin vaihto ja lataus sekä vain luku -tilassa oleva tarkastuslokin katseluohjelma.</translation></message><message><source>LNG_01066</source><translation>Lisätty WebUI-apuikkunan avaaminen/sulkeminen, näytön tunnistuspeitto, ikkunan sijoitteluasetukset, näkymän tunnuksen kirjasinkoon hallinta, ruudukon esikatselumerkin piilottaminen, kokoontaitettavat osiot ja johdonmukaiset vain HTTPS:n vienti-/tuontisuojaukset.</translation></message><message><source>LNG_01075</source><translation>Korjattu hiljaiset Unix SIGPIPE -kaatumiset avattaessa lisäikkunoita WebUI:sta, vahvistetusta konfiguraatioiden tarkkailusta, apuprosessin käynnistyksestä/purkamisesta ja diagnostisten lokien mutex-käsittelystä</translation></message><message><source>LNG_01076</source><translation>Parannettu useiden alustojen ensisijainen näyttö (Windows, X11, macOS, KDE Plasma &amp; GNOME Wayland) ja nollausikkunan sijainnit siirtävät kaikki avoimet ikkunat takaisin ensisijaiseen näyttöön</translation></message><message><source>LNG_01077</source><translation>Korjattu WebUI-varmuuskopion palautus/tuonnin NVR-säilytys, vain HTTPS-asetusten tuonti, PowerShell 5.1 TLS -sukupolvi Windowsissa, salasanan poistamisen reunatapaukset ja IP ACL -jäsennys</translation></message><message><source>LNG_01078</source><translation>Laajensi ja lokalisoi WebUI-tarkastuslokitaulukon ilman aika-/IP-sarakkeiden käärimistä, korjasi Eco/Auto-GPU-kynnykset ja QmlAVDecoder-jatka synkronoinnin sekä korjasi asetteluryhmien oletusarvoisesti kutistettu-tunnisteen.</translation></message><message><source>LNG_01079</source><translation>Noin</translation></message><message><source>LNG_01080</source><translation>Monikäyttöinen NVR- ja IP-kameravideonhallintajärjestelmä</translation></message><message><source>LNG_01081</source><translation>Tekijä &amp; Tekijät</translation></message><message><source>LNG_01082</source><translation>KVisionin kirjoittaja: Arkanista</translation></message><message><source>LNG_01083</source><translation>Arkanista loi kaiken KVisionissa alkuperäisen CCTV Viewerin lisäksi tekoälyllä.</translation></message><message><source>LNG_01084</source><translation>Perustuu CCTV Vieweriin — alkuperäinen kirjoittaja: Evgeny S. Maksimov</translation></message><message><source>LNG_01085</source><translation>Projekti ja tuki</translation></message><message><source>LNG_01086</source><translation>Jos KVision on mielestäsi hyödyllinen, voit vierailla GitHub-arkistossa tai tukea jatkuvaa kehitystä Buy Me a Coffeen kautta.</translation></message><message><source>LNG_01087</source><translation>GitHub-arkisto</translation></message><message><source>LNG_01088</source><translation>Osta minulle kahvia</translation></message><message><source>LNG_01089</source><translation>Hyödyllisiä arkiston komentosarjoja</translation></message><message><source>LNG_01090</source><translation>Aputyökalut ja skriptit saatavilla KVision GitHub -varastossa (tools/):</translation></message><message><source>LNG_01091</source><translation>Itseasentava Linux SSH -ohjain (käynnistys, pysäytys, uudelleenkäynnistys, tila, päivitys) KVisionin hallintaan valitun käyttäjän Wayland/X11-istunnossa.</translation></message><message><source>LNG_01092</source><translation>Paikallinen simuloitu Hikvision NVR (HTTP ISAPI + RTSP) offline-suoratoistoon, arkistointiin ja porttien diagnostiikkaan.</translation></message><message><source>LNG_01093</source><translation>Automaattinen rakennus- ja asennusskripti Ubuntu- ja Debian-pohjaisille Linux-jakeluille.</translation></message><message><source>LNG_01094</source><translation>Automaattiset paketin rakennuskomentosarjat Archille (.pkg.tar.zst), Debian/Ubuntu (.deb), Fedora/EL9 (.rpm), AppImage ja Flatpak.</translation></message><message><source>LNG_01095</source><translation>Kopioida</translation></message><message><source>LNG_01096</source><translation>Kopioitu</translation></message></context>
     <context>
@@ -6951,6 +7055,162 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         <message>
             <source>LNG_00505</source>
             <translation>Levy täynnä (korvaus pois käytöstä)</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuDriverInstaller</name>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0032</source>
+            <translation>Install graphics driver</translation>
+        </message>
+        <message>
+            <source>LNG_S0033</source>
+            <translation>Installing driver…</translation>
+        </message>
+        <message>
+            <source>LNG_S0034</source>
+            <translation>Driver setup finished. Restart the computer to use it.</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderCard</name>
+        <message>
+            <source>LNG_00081</source>
+            <translation>Näytä NVR-kameroiden luettelo</translation>
+        </message>
+        <message>
+            <source>LNG_00082</source>
+            <translation>Avaa NVR-kirjautumissivu selaimessa</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Pikkukuvat: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Palauta NVR-asettelu</translation>
+        </message>
+        <message>
+            <source>LNG_S0103</source>
+            <translation>Lisää</translation>
+        </message>
+        <message>
+            <source>LNG_S0113</source>
+            <translation>Yhdistetty</translation>
+        </message>
+        <message>
+            <source>LNG_S0114</source>
+            <translation>Ei yhteyttä</translation>
+        </message>
+        <message>
+            <source>LNG_S0115</source>
+            <translation>Vaatii huomiota</translation>
+        </message>
+        <message>
+            <source>LNG_S0117</source>
+            <translation>Purettu suoratoistoavaimellasi</translation>
+        </message>
+        <message>
+            <source>LNG_S0118</source>
+            <translation>%1 kameraa</translation>
+        </message>
+        <message>
+            <source>LNG_S0119</source>
+            <translation>Avaa kamerat</translation>
+        </message>
+        <message>
+            <source>LNG_S0120</source>
+            <translation>Muokkaa</translation>
+        </message>
+        <message>
+            <source>LNG_S0121</source>
+            <translation>Näytä kaikki %1</translation>
+        </message>
+        <message>
+            <source>LNG_S0134</source>
+            <translation>Siirrä ylös</translation>
+        </message>
+        <message>
+            <source>LNG_S0135</source>
+            <translation>Siirrä alas</translation>
+        </message>
+        <message>
+            <source>LNG_S0136</source>
+            <translation>Poista tallennin</translation>
+        </message>
+        <message>
+            <source>LNG_S0140</source>
+            <translation>Ota kameran liikutus (PTZ) käyttöön</translation>
+        </message>
+        <message>
+            <source>LNG_S0141</source>
+            <translation>Poista kameran liikutus (PTZ) käytöstä</translation>
+        </message>
+    </context>
+    <context>
+        <name>RemotePortStatus</name>
+        <message>
+            <source>LNG_S0061</source>
+            <translation>If this computer has a firewall, open the port in it yourself.</translation>
+        </message>
+        <message>
+            <source>LNG_S0062</source>
+            <translation>Changing the firewall. Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0063</source>
+            <translation>Firewall updated.</translation>
+        </message>
+        <message>
+            <source>LNG_S0064</source>
+            <translation>The firewall was not changed. Run this command in a terminal:</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdateButton</name>
+        <message>
+            <source>LNG_S0001</source>
+            <translation>Check for updates</translation>
+        </message>
+        <message>
+            <source>LNG_S0002</source>
+            <translation>Install update</translation>
+        </message>
+        <message>
+            <source>LNG_S0003</source>
+            <translation>Downloading…</translation>
+        </message>
+        <message>
+            <source>LNG_S0004</source>
+            <translation>Installing…</translation>
+        </message>
+        <message>
+            <source>LNG_S0005</source>
+            <translation>Restart KVision</translation>
+        </message>
+        <message>
+            <source>LNG_S0006</source>
+            <translation>Checking…</translation>
+        </message>
+        <message>
+            <source>LNG_S0007</source>
+            <translation>Enter this computer's password if asked.</translation>
+        </message>
+        <message>
+            <source>LNG_S0008</source>
+            <translation>The installation failed. Run this command in a terminal:</translation>
+        </message>
+        <message>
+            <source>LNG_S0009</source>
+            <translation>You have the newest version.</translation>
+        </message>
+        <message>
+            <source>LNG_S0010</source>
+            <translation>Could not check for updates.</translation>
         </message>
     </context>
 </TS>

@@ -306,19 +306,17 @@ Os layouts permitem organizar a disposição das câmeras na tela. Na aba **Pres
 
 ### Botões da barra superior (barra de ferramentas superior)
 A barra de ferramentas deslizante superior fornece um conjunto abrangente de botões de navegação e controle de aplicativos:
-1. **Fechar janela (botão vermelho ✕)**: fecha a janela ativa. Para evitar cliques acidentais, ele intercepta o evento de fechamento e exibe uma caixa de diálogo para confirmar a saída do aplicativo.
-2. **Botão Fixar**: Controla o comportamento de ocultação automática da barra de ferramentas superior. Quando o pino está apontando verticalmente (estado fixado), a barra fica travada no lugar e permanece permanentemente visível. Quando o pino é girado em -45 graus (estado não fixado), a barra desliza automaticamente para cima, fora de vista, quando o mouse sai de sua área.
-3. **Tela inteira (ícone de setas verdes)**: alterna instantaneamente a janela ativa para o modo de tela cheia e vice-versa. No modo de tela cheia, as setas apontam para dentro (recolher) e no modo de janela, apontam para fora (expandir).
-4. **Minimizar (ícone de minimização ciano)**: Minimiza a janela do aplicativo na barra de tarefas. Restaurá-lo retorna a janela ao seu estado anterior exato (por exemplo, maximizado ou tela cheia).
-5. **⚙️ OPÇÕES (OPCJE)**: Alterna a janela de opções de configuração. Se a janela já estiver aberta, clicar neste botão a fecha.
-6. **📺 NOVA JANELA (AGORA OK NÃO)**: Abre um `Auxiliary Window` novo, independente e totalmente configurável, perfeito para expandir os layouts de sua câmera em várias configurações de monitor.
-7. **ARQUIVO**: Abre um `PlaybackWindow` vazio (reprodutor de gravações) com linha do tempo e calendário ativos, permitindo seleção manual de transmissão e canais de câmera de qualquer NVR configurado por meio da lista da barra lateral.
-8. **INSTRUÇÕES (INSTRUKCJA)**: Abre a janela deste manual, carregando a documentação completa do usuário em inglês ou polonês, dependendo da sua localidade ativa.
-9. **📊 Chave STATS (STATYSTYKI)**: alterne a chave para deslizar o painel de monitoramento de estatísticas do sistema a partir da borda esquerda da tela.
-10. **Chave de bloqueio de grade (cadeado)**: Chave que, quando ligada (destacada em laranja brilhante), desativa ações de redimensionamento de grade nos botões de grade adjacentes, protegendo o layout da câmera ativa contra alterações acidentais.
-11. **Seletores de tamanho de grade (de 1x1 a 9x9)**: uma linha de nove botões que permite definir instantaneamente a estrutura de linha e coluna de sua janela de visualização (desde uma visualização 1x1 de uma única câmera até 81 feeds de câmera simultâneos em um layout 9x9). O tamanho atualmente ativo é destacado em laranja brilhante.
-12. **Mais opções (menu hambúrguer com três linhas)**: botão que abre a caixa de ferramentas deslizante `Layout & Grid Tools` para ajuste avançado de grade, ajustes de geometria e opções de depuração (detalhadas abaixo).
-13. **Botões de predefinição/visualização**: botões renderizados dinamicamente no lado direito da barra de ferramentas que representam seus layouts predefinidos configurados e visíveis (por exemplo, *达NVR*, *Visualizar 1*, etc.). Clicar em um botão muda imediatamente a grade. A visualização ativa é destacada em turquesa claro brilhante.
+* {ICON:quit} **Fechar janela**: solicita confirmação e fecha a janela ou aplicativo ativo.
+* {ICON:pin} **Pin Bar**: bloqueia a barra superior em um estado expandido ou permite o recolhimento automático.
+* {ICON:fullscreen} **Tela cheia**: alterna a janela ativa para o modo de tela cheia.
+* {ICON:minimize} **Minimizar**: Minimiza a janela do aplicativo na barra de tarefas do sistema.
+* {ICON:options} **Opções**: Abre ou fecha a janela de opções de configuração (configurações e gravadores).
+* {ICON:new_window} **Nova Janela**: Abre uma nova janela auxiliar independente para transmissões de câmeras.
+* {ICON:archive} **Arquivar**: Abre a janela de arquivo de gravações de reprodução (linha do tempo e calendário).
+* {ICON:instructions} **Instruções**: Abre este manual do usuário e a janela de assistência técnica.
+* {ICON:stats} **Estatísticas**: Alterna o painel deslizante de estatísticas do sistema (CPU, RAM, GPU, Net).
+* {ICON:lock} **Grid Lock**: desativa os ajustes de divisão da grade para proteger seu layout ativo.
+* {ICON:hamburger} **Mais opções**: abre a caixa de ferramentas deslizante para tamanhos avançados de divisão, proporções e mesclagem de células.
 
 ### Personalização e proporções avançadas de grade (ferramentas de layout e grade)
 Abrir o menu Hambúrguer (Mais opções) abre uma caixa de ferramentas de layout especializada. Para ativar seus controles:

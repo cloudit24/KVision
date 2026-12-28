@@ -94,14 +94,14 @@ Dialog {
     }
 
     background: Rectangle {
-        color: "#1c242c"
-        border.color: "#2a3540"
+        color: Theme.panel
+        border.color: Theme.line
         border.width: 1
         radius: 8
     }
 
     header: Rectangle {
-        color: "#0f151b"
+        color: Theme.field
         height: 42
         implicitHeight: 42
         radius: 8
@@ -110,21 +110,21 @@ Dialog {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 4
-            color: "#0f151b"
+            color: Theme.field
         }
 
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
         }
 
         Text {
             anchors.fill: parent
             anchors.leftMargin: 16
             text: renameDialog.title
-            color: "#00f5d4"
+            color: Theme.ink
             font.bold: true
             font.pixelSize: 13
             verticalAlignment: Text.AlignVCenter
@@ -136,8 +136,8 @@ Dialog {
 
         Text {
             text: (renameDialog.recorderName ? (renameDialog.recorderName + "  •  ") : "") + qsTr("LNG_00064").arg(renameDialog.channelId)
-            color: "#cfd8dc"
-            font.pixelSize: 12
+            color: Theme.ink
+            font.pixelSize: 13
             font.bold: true
             elide: Text.ElideRight
             Layout.fillWidth: true
@@ -145,8 +145,8 @@ Dialog {
 
         Text {
             text: qsTr("LNG_00063").arg(renameDialog.originalName ? renameDialog.originalName : qsTr("LNG_00062"))
-            color: "#8898a6"
-            font.pixelSize: 11
+            color: Theme.muted
+            font.pixelSize: 13
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
@@ -156,14 +156,14 @@ Dialog {
             Layout.fillWidth: true
             Layout.preferredHeight: 36
             placeholderText: qsTr("LNG_00061")
-            placeholderTextColor: "#5a6b7c"
-            color: "white"
+            placeholderTextColor: Theme.muted
+            color: Theme.ink
             font.pixelSize: 13
             selectByMouse: true
             background: Rectangle {
-                color: "#0f151b"
+                color: Theme.field
                 radius: 6
-                border.color: customNameField.activeFocus ? "#ff7a00" : "#2a3540"
+                border.color: customNameField.activeFocus ? Theme.accent : Theme.line
                 border.width: 1
             }
             Keys.onReturnPressed: saveBtn.clicked()
@@ -173,8 +173,8 @@ Dialog {
 
     footer: Rectangle {
         implicitHeight: 48
-        color: "#0f151b"
-        border.color: "#2a3540"
+        color: Theme.field
+        border.color: Theme.line
         border.width: 1
         radius: 8
 
@@ -185,7 +185,7 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 4
-            color: "#0f151b"
+            color: Theme.field
         }
 
         RowLayout {
@@ -202,15 +202,15 @@ Dialog {
                 Layout.minimumWidth: 84
                 contentItem: Text {
                     text: resetBtn.text
-                    color: "#ff7a00"
+                    color: Theme.ink
                     font.bold: true
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: resetBtn.pressed ? "#2a3540" : (resetBtn.hovered ? "#3a4550" : "#222c36")
+                    color: resetBtn.pressed ? Theme.hover : (resetBtn.hovered ? Theme.hover : Theme.panel)
                     radius: 4
-                    border.color: "#ff7a00"
+                    border.color: Theme.accent
                     border.width: 1
                 }
                 onClicked: {
@@ -232,14 +232,14 @@ Dialog {
                 contentItem: Text {
                     text: cancelBtn.text
                     font.bold: true
-                    color: cancelBtn.pressed ? "#8898a6" : "white"
+                    color: cancelBtn.pressed ? Theme.muted : Theme.ink
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: cancelBtn.pressed ? "#2a3540" : (cancelBtn.hovered ? "#3a4550" : "#222c36")
+                    color: cancelBtn.pressed ? Theme.hover : (cancelBtn.hovered ? Theme.hover : Theme.panel)
                     radius: 4
-                    border.color: "#2a3540"
+                    border.color: Theme.line
                 }
                 onClicked: renameDialog.reject()
             }
@@ -254,12 +254,12 @@ Dialog {
                 contentItem: Text {
                     text: saveBtn.text
                     font.bold: true
-                    color: "#121214"
+                    color: Theme.accentInk
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: saveBtn.pressed ? "#00ccb0" : (saveBtn.hovered ? "#00ffd8" : "#00f5d4")
+                    color: saveBtn.pressed ? Theme.accentHover : (saveBtn.hovered ? Theme.accentHover : Theme.accent)
                     radius: 4
                 }
                 onClicked: {

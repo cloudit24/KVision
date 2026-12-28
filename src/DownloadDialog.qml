@@ -308,18 +308,18 @@ Dialog {
     }
 
     background: Rectangle {
-        color: "#1c242c"
-        border.color: "#2a3540"
+        color: Theme.panel
+        border.color: Theme.line
         border.width: 1
         radius: 8
     }
 
     header: Rectangle {
-        color: "#0f151b"
+        color: Theme.field
         height: 48
         implicitHeight: 48
         radius: 8
-        border.color: "#2a3540"
+        border.color: Theme.line
         border.width: 1
 
         Rectangle {
@@ -329,14 +329,14 @@ Dialog {
             anchors.leftMargin: 1
             anchors.rightMargin: 1
             height: 8
-            color: "#0f151b"
+            color: Theme.field
         }
 
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
         }
 
         RowLayout {
@@ -349,8 +349,8 @@ Dialog {
                 width: 28
                 height: 28
                 radius: 6
-                color: "#1f00f5d4"
-                border.color: "#5900f5d4"
+                color: Theme.select
+                border.color: Theme.accent
                 border.width: 1
                 Layout.alignment: Qt.AlignVCenter
 
@@ -359,7 +359,7 @@ Dialog {
                     width: 14
                     height: 14
                     sourceSize: Qt.size(14, 14)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ink) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                 }
             }
 
@@ -370,7 +370,7 @@ Dialog {
 
                 Text {
                     text: qsTr("LNG_00034")
-                    color: "#00f5d4"
+                    color: Theme.ink
                     font.pixelSize: 13
                     font.bold: true
                     elide: Text.ElideRight
@@ -379,8 +379,8 @@ Dialog {
 
                 Text {
                     text: qsTr("LNG_00727")
-                    color: "#8898a6"
-                    font.pixelSize: 10
+                    color: Theme.muted
+                    font.pixelSize: 13
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -392,7 +392,7 @@ Dialog {
                 isMini: true
                 isTransparent: true
                 iconSource: {
-                    var colorStr = hovered ? "%23ff5c5c" : "%238898a6";
+                    var colorStr = hovered ? Theme.svg(Theme.bad) : Theme.svg(Theme.muted);
                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
                 }
                 onClicked: downloadDialog.close()
@@ -418,8 +418,8 @@ Dialog {
         anchors.centerIn: parent
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         background: Rectangle { 
-            color: "#151d24"
-            border.color: "#00f5d4"
+            color: Theme.panel
+            border.color: Theme.accent
             border.width: 1
             radius: 6
         }
@@ -463,7 +463,7 @@ Dialog {
             
             Text {
                 text: calendarPopup.monthNames[calendarPopup.viewMonth] + " " + calendarPopup.viewYear
-                color: "white"
+                color: Theme.ink
                 font.bold: true
                 font.pixelSize: 18
                 Layout.fillWidth: true
@@ -480,7 +480,7 @@ Dialog {
                 Repeater {
                     model: [QT_TR_NOOP("LNG_00172"), QT_TR_NOOP("LNG_00171"), QT_TR_NOOP("LNG_00170"), QT_TR_NOOP("LNG_00169"), QT_TR_NOOP("LNG_00168"), QT_TR_NOOP("LNG_00167"), QT_TR_NOOP("LNG_00166")]
                     Text { 
-                        text: qsTr(modelData); color: "#8898a6"; font.bold: true; 
+                        text: qsTr(modelData); color: Theme.muted; font.bold: true; 
                         horizontalAlignment: Text.AlignHCenter; 
                         Layout.preferredWidth: 36 
                     }
@@ -496,7 +496,7 @@ Dialog {
                         color: {
                             if (modelData === 0) return "transparent"
                             var isCurrent = (calendarPopup.viewYear === targetDate.getFullYear() && calendarPopup.viewMonth === targetDate.getMonth() && modelData === targetDate.getDate())
-                            if (isCurrent) return "#33ffffff"
+                            if (isCurrent) return Theme.select
                             return "transparent"
                         }
                         border.width: 0
@@ -505,7 +505,7 @@ Dialog {
                         Text {
                             text: modelData > 0 ? modelData : ""
                             anchors.centerIn: parent
-                            color: "white"
+                            color: Theme.ink
                         }
                         
                         MouseArea {
@@ -539,7 +539,7 @@ Dialog {
                     text: ""
                     isSmall: true
                     iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%238898a6"
+                        var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.muted)
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'></polyline></svg>"
                     }
                     onClicked: {
@@ -560,7 +560,7 @@ Dialog {
                     text: ""
                     isSmall: true
                     iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%238898a6"
+                        var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.muted)
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'></polyline></svg>"
                     }
                     onClicked: {
@@ -590,8 +590,8 @@ Dialog {
         anchors.centerIn: parent
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         background: Rectangle { 
-            color: "#151d24"
-            border.color: "#2a3540"
+            color: Theme.panel
+            border.color: Theme.line
             border.width: 1
             radius: 6
             MouseArea {
@@ -699,7 +699,7 @@ Dialog {
 
             Text {
                 text: qsTr("LNG_00039")
-                color: "white"
+                color: Theme.ink
                 font.bold: true
                 font.pixelSize: 16
                 Layout.fillWidth: true
@@ -718,15 +718,15 @@ Dialog {
                     spacing: 4
                     Text {
                         text: qsTr("LNG_00038")
-                        color: timePickerPopup.activeColumn === 0 ? timePickerPopup.palette.highlight : "#8898a6"
+                        color: timePickerPopup.activeColumn === 0 ? Theme.accent : Theme.edge
                         font.bold: true
                         Layout.alignment: Qt.AlignHCenter
                     }
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        color: timePickerPopup.palette.base
-                        border.color: timePickerPopup.activeColumn === 0 ? timePickerPopup.palette.highlight : "#2a3540"
+                        color: Theme.field
+                        border.color: timePickerPopup.activeColumn === 0 ? Theme.accent : Theme.hover
                         border.width: timePickerPopup.activeColumn === 0 ? 1.5 : 1
                         radius: Compact.radius
                         clip: true
@@ -745,7 +745,7 @@ Dialog {
                                 contentItem: Rectangle {
                                     implicitWidth: 8
                                     radius: 4
-                                    color: hourScrollBar.pressed ? "#00f5d4" : (hourScrollBar.hovered ? "#8800f5d4" : "#4d5e6d")
+                                    color: hourScrollBar.pressed ? Theme.accentHover : (hourScrollBar.hovered ? Theme.accentHover : Theme.hover)
                                     Behavior on color {
                                         ColorAnimation { duration: 150 }
                                     }
@@ -758,13 +758,13 @@ Dialog {
                             delegate: Rectangle {
                                 width: parent.width
                                 height: 30
-                                color: timePickerPopup.selectedHour === index ? "#1400f5d4" : "transparent"
-                                border.color: timePickerPopup.selectedHour === index ? "#4400f5d4" : "transparent"
+                                color: timePickerPopup.selectedHour === index ? Theme.select : "transparent"
+                                border.color: timePickerPopup.selectedHour === index ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: Compact.radius
                                 Text {
                                     text: index < 10 ? "0" + index : index.toString()
-                                    color: timePickerPopup.selectedHour === index ? "#00f5d4" : "#8898a6"
+                                    color: timePickerPopup.selectedHour === index ? Theme.accent : Theme.muted
                                     font.bold: timePickerPopup.selectedHour === index
                                     anchors.centerIn: parent
                                 }
@@ -789,15 +789,15 @@ Dialog {
                     spacing: 4
                     Text {
                         text: qsTr("LNG_00037")
-                        color: timePickerPopup.activeColumn === 1 ? timePickerPopup.palette.highlight : "#8898a6"
+                        color: timePickerPopup.activeColumn === 1 ? Theme.accent : Theme.edge
                         font.bold: true
                         Layout.alignment: Qt.AlignHCenter
                     }
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        color: timePickerPopup.palette.base
-                        border.color: timePickerPopup.activeColumn === 1 ? timePickerPopup.palette.highlight : "#2a3540"
+                        color: Theme.field
+                        border.color: timePickerPopup.activeColumn === 1 ? Theme.accent : Theme.hover
                         border.width: timePickerPopup.activeColumn === 1 ? 1.5 : 1
                         radius: Compact.radius
                         clip: true
@@ -816,7 +816,7 @@ Dialog {
                                 contentItem: Rectangle {
                                     implicitWidth: 8
                                     radius: 4
-                                    color: minuteScrollBar.pressed ? "#00f5d4" : (minuteScrollBar.hovered ? "#8800f5d4" : "#4d5e6d")
+                                    color: minuteScrollBar.pressed ? Theme.accentHover : (minuteScrollBar.hovered ? Theme.accentHover : Theme.hover)
                                     Behavior on color {
                                         ColorAnimation { duration: 150 }
                                     }
@@ -829,13 +829,13 @@ Dialog {
                             delegate: Rectangle {
                                 width: parent.width
                                 height: 30
-                                color: timePickerPopup.selectedMinute === index ? "#1400f5d4" : "transparent"
-                                border.color: timePickerPopup.selectedMinute === index ? "#4400f5d4" : "transparent"
+                                color: timePickerPopup.selectedMinute === index ? Theme.select : "transparent"
+                                border.color: timePickerPopup.selectedMinute === index ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: Compact.radius
                                 Text {
                                     text: index < 10 ? "0" + index : index.toString()
-                                    color: timePickerPopup.selectedMinute === index ? "#00f5d4" : "#8898a6"
+                                    color: timePickerPopup.selectedMinute === index ? Theme.accent : Theme.muted
                                     font.bold: timePickerPopup.selectedMinute === index
                                     anchors.centerIn: parent
                                 }
@@ -860,15 +860,15 @@ Dialog {
                     spacing: 4
                     Text {
                         text: qsTr("LNG_00036")
-                        color: timePickerPopup.activeColumn === 2 ? timePickerPopup.palette.highlight : "#8898a6"
+                        color: timePickerPopup.activeColumn === 2 ? Theme.accent : Theme.edge
                         font.bold: true
                         Layout.alignment: Qt.AlignHCenter
                     }
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        color: timePickerPopup.palette.base
-                        border.color: timePickerPopup.activeColumn === 2 ? timePickerPopup.palette.highlight : "#2a3540"
+                        color: Theme.field
+                        border.color: timePickerPopup.activeColumn === 2 ? Theme.accent : Theme.hover
                         border.width: timePickerPopup.activeColumn === 2 ? 1.5 : 1
                         radius: Compact.radius
                         clip: true
@@ -887,7 +887,7 @@ Dialog {
                                 contentItem: Rectangle {
                                     implicitWidth: 8
                                     radius: 4
-                                    color: secondScrollBar.pressed ? "#00f5d4" : (secondScrollBar.hovered ? "#8800f5d4" : "#4d5e6d")
+                                    color: secondScrollBar.pressed ? Theme.accentHover : (secondScrollBar.hovered ? Theme.accentHover : Theme.hover)
                                     Behavior on color {
                                         ColorAnimation { duration: 150 }
                                     }
@@ -900,13 +900,13 @@ Dialog {
                             delegate: Rectangle {
                                 width: parent.width
                                 height: 30
-                                color: timePickerPopup.selectedSecond === index ? "#1400f5d4" : "transparent"
-                                border.color: timePickerPopup.selectedSecond === index ? "#4400f5d4" : "transparent"
+                                color: timePickerPopup.selectedSecond === index ? Theme.select : "transparent"
+                                border.color: timePickerPopup.selectedSecond === index ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: Compact.radius
                                 Text {
                                     text: index < 10 ? "0" + index : index.toString()
-                                    color: timePickerPopup.selectedSecond === index ? "#00f5d4" : "#8898a6"
+                                    color: timePickerPopup.selectedSecond === index ? Theme.accent : Theme.muted
                                     font.bold: timePickerPopup.selectedSecond === index
                                     anchors.centerIn: parent
                                 }
@@ -951,8 +951,8 @@ Dialog {
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: timeCardCol.implicitHeight + 20
-                color: "#0f151b"
-                border.color: "#2a3540"
+                color: Theme.field
+                border.color: Theme.line
                 border.width: 1
                 radius: 6
 
@@ -974,14 +974,14 @@ Dialog {
                             width: 3
                             height: 14
                             radius: 1.5
-                            color: "#00f5d4"
+                            color: Theme.accent
                             Layout.alignment: Qt.AlignVCenter
                         }
 
                         Text {
                             text: qsTr("LNG_00728").toUpperCase()
-                            color: "#00f5d4"
-                            font.pixelSize: 11
+                            color: Theme.ink
+                            font.pixelSize: 13
                             font.bold: true
                             Layout.alignment: Qt.AlignVCenter
                         }
@@ -1009,8 +1009,8 @@ Dialog {
                             implicitHeight: 24
                             implicitWidth: durationRow.implicitWidth + 16
                             radius: 12
-                            color: "#24ff7a00"
-                            border.color: "#66ff7a00"
+                            color: Theme.select
+                            border.color: Theme.accent
                             border.width: 1
                             Layout.alignment: Qt.AlignVCenter
 
@@ -1023,13 +1023,13 @@ Dialog {
                                     width: 11
                                     height: 11
                                     sourceSize: Qt.size(11, 11)
-                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffab5c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
+                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ink) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
                                 }
 
                                 Text {
                                     text: qsTr("LNG_00729") + " " + downloadDialog.durationDisplayText
-                                    color: "#ffab5c"
-                                    font.pixelSize: 11
+                                    color: Theme.ink
+                                    font.pixelSize: 13
                                     font.bold: true
                                 }
                             }
@@ -1044,8 +1044,8 @@ Dialog {
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: startSubCol.implicitHeight + 20
-                            color: "#1c242c"
-                            border.color: "#2a3540"
+                            color: Theme.panel
+                            border.color: Theme.line
                             border.width: 1
                             radius: 6
 
@@ -1065,13 +1065,13 @@ Dialog {
                                         width: 7
                                         height: 7
                                         radius: 3.5
-                                        color: "#00f5d4"
+                                        color: Theme.accent
                                         Layout.alignment: Qt.AlignVCenter
                                     }
                                     Text {
                                         text: qsTr("LNG_00033")
-                                        color: "#c9d6e2"
-                                        font.pixelSize: 11
+                                        color: Theme.ink
+                                        font.pixelSize: 13
                                         font.bold: true
                                     }
                                 }
@@ -1087,11 +1087,11 @@ Dialog {
                                             id: startDateField
                                             Layout.fillWidth: true
                                             implicitHeight: 30
-                                            color: "#ffffff"
-                                            font.pixelSize: 12
+                                            color: Theme.ink
+                                            font.pixelSize: 13
                                             selectByMouse: true
-                                            palette.highlight: "#00f5d4"
-                                            palette.highlightedText: "#000000"
+                                            palette.highlight: Theme.accent
+                                            palette.highlightedText: Theme.accentInk
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1115,9 +1115,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.field
                                                 radius: Compact.radius
-                                                border.color: startDateField.hasError ? "#ff3333" : (startDateField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.color: startDateField.hasError ? Theme.bad : (startDateField.activeFocus ? Theme.accent : Theme.line)
                                                 border.width: startDateField.activeFocus || startDateField.hasError ? 2 : 1
                                             }
 
@@ -1128,22 +1128,22 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
-                                                    border.color: "#ff3333"
+                                                    color: Theme.badTint
+                                                    border.color: Theme.bad
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: startDateFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.ink
                                                     font.bold: true
-                                                    font.pixelSize: 11
+                                                    font.pixelSize: 13
                                                     wrapMode: Text.Wrap
                                                 }
                                             }
                                         }
                                         CctvButton {
                                             iconSource: {
-                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.ink)
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
                                             }
                                             isSmall: true
@@ -1170,11 +1170,11 @@ Dialog {
                                             id: startTimeField
                                             Layout.fillWidth: true
                                             implicitHeight: 30
-                                            color: "#ffffff"
-                                            font.pixelSize: 12
+                                            color: Theme.ink
+                                            font.pixelSize: 13
                                             selectByMouse: true
-                                            palette.highlight: "#00f5d4"
-                                            palette.highlightedText: "#000000"
+                                            palette.highlight: Theme.accent
+                                            palette.highlightedText: Theme.accentInk
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1198,9 +1198,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.field
                                                 radius: Compact.radius
-                                                border.color: startTimeField.hasError ? "#ff3333" : (startTimeField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.color: startTimeField.hasError ? Theme.bad : (startTimeField.activeFocus ? Theme.accent : Theme.line)
                                                 border.width: startTimeField.activeFocus || startTimeField.hasError ? 2 : 1
                                             }
 
@@ -1211,22 +1211,22 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
-                                                    border.color: "#ff3333"
+                                                    color: Theme.badTint
+                                                    border.color: Theme.bad
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: startTimeFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.ink
                                                     font.bold: true
-                                                    font.pixelSize: 11
+                                                    font.pixelSize: 13
                                                     wrapMode: Text.Wrap
                                                 }
                                             }
                                         }
                                         CctvButton {
                                             iconSource: {
-                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.ink)
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
                                             }
                                             isSmall: true
@@ -1246,8 +1246,8 @@ Dialog {
                             width: 28
                             height: 28
                             radius: 14
-                            color: "#1c242c"
-                            border.color: "#2a3540"
+                            color: Theme.panel
+                            border.color: Theme.line
                             border.width: 1
                             Layout.alignment: Qt.AlignVCenter
 
@@ -1256,7 +1256,7 @@ Dialog {
                                 width: 14
                                 height: 14
                                 sourceSize: Qt.size(14, 14)
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='12' x2='19' y2='12'></line><polyline points='12 5 19 12 12 19'></polyline></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ink) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='12' x2='19' y2='12'></line><polyline points='12 5 19 12 12 19'></polyline></svg>"
                             }
                         }
 
@@ -1264,8 +1264,8 @@ Dialog {
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: endSubCol.implicitHeight + 20
-                            color: "#1c242c"
-                            border.color: "#2a3540"
+                            color: Theme.panel
+                            border.color: Theme.line
                             border.width: 1
                             radius: 6
 
@@ -1285,13 +1285,13 @@ Dialog {
                                         width: 7
                                         height: 7
                                         radius: 3.5
-                                        color: "#ff7a00"
+                                        color: Theme.accent
                                         Layout.alignment: Qt.AlignVCenter
                                     }
                                     Text {
                                         text: qsTr("LNG_00032")
-                                        color: "#c9d6e2"
-                                        font.pixelSize: 11
+                                        color: Theme.ink
+                                        font.pixelSize: 13
                                         font.bold: true
                                     }
                                 }
@@ -1307,11 +1307,11 @@ Dialog {
                                             id: endDateField
                                             Layout.fillWidth: true
                                             implicitHeight: 30
-                                            color: "#ffffff"
-                                            font.pixelSize: 12
+                                            color: Theme.ink
+                                            font.pixelSize: 13
                                             selectByMouse: true
-                                            palette.highlight: "#00f5d4"
-                                            palette.highlightedText: "#000000"
+                                            palette.highlight: Theme.accent
+                                            palette.highlightedText: Theme.accentInk
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1335,9 +1335,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.field
                                                 radius: Compact.radius
-                                                border.color: endDateField.hasError ? "#ff3333" : (endDateField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.color: endDateField.hasError ? Theme.bad : (endDateField.activeFocus ? Theme.accent : Theme.line)
                                                 border.width: endDateField.activeFocus || endDateField.hasError ? 2 : 1
                                             }
 
@@ -1348,22 +1348,22 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
-                                                    border.color: "#ff3333"
+                                                    color: Theme.badTint
+                                                    border.color: Theme.bad
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: endDateFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.ink
                                                     font.bold: true
-                                                    font.pixelSize: 11
+                                                    font.pixelSize: 13
                                                     wrapMode: Text.Wrap
                                                 }
                                             }
                                         }
                                         CctvButton {
                                             iconSource: {
-                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.ink)
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
                                             }
                                             isSmall: true
@@ -1390,11 +1390,11 @@ Dialog {
                                             id: endTimeField
                                             Layout.fillWidth: true
                                             implicitHeight: 30
-                                            color: "#ffffff"
-                                            font.pixelSize: 12
+                                            color: Theme.ink
+                                            font.pixelSize: 13
                                             selectByMouse: true
-                                            palette.highlight: "#00f5d4"
-                                            palette.highlightedText: "#000000"
+                                            palette.highlight: Theme.accent
+                                            palette.highlightedText: Theme.accentInk
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1418,9 +1418,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.field
                                                 radius: Compact.radius
-                                                border.color: endTimeField.hasError ? "#ff3333" : (endTimeField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.color: endTimeField.hasError ? Theme.bad : (endTimeField.activeFocus ? Theme.accent : Theme.line)
                                                 border.width: endTimeField.activeFocus || endTimeField.hasError ? 2 : 1
                                             }
 
@@ -1431,22 +1431,22 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
-                                                    border.color: "#ff3333"
+                                                    color: Theme.badTint
+                                                    border.color: Theme.bad
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: endTimeFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.ink
                                                     font.bold: true
-                                                    font.pixelSize: 11
+                                                    font.pixelSize: 13
                                                     wrapMode: Text.Wrap
                                                 }
                                             }
                                         }
                                         CctvButton {
                                             iconSource: {
-                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.ink)
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
                                             }
                                             isSmall: true
@@ -1468,8 +1468,8 @@ Dialog {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: "#0f151b"
-                border.color: "#2a3540"
+                color: Theme.field
+                border.color: Theme.line
                 border.width: 1
                 radius: 6
 
@@ -1486,14 +1486,14 @@ Dialog {
                             width: 3
                             height: 14
                             radius: 1.5
-                            color: "#00f5d4"
+                            color: Theme.accent
                             Layout.alignment: Qt.AlignVCenter
                         }
 
                         Text {
                             text: qsTr("LNG_00730").toUpperCase()
-                            color: "#00f5d4"
-                            font.pixelSize: 11
+                            color: Theme.ink
+                            font.pixelSize: 13
                             font.bold: true
                             Layout.alignment: Qt.AlignVCenter
                         }
@@ -1502,15 +1502,15 @@ Dialog {
                             implicitHeight: 20
                             implicitWidth: selectedBadgeText.implicitWidth + 14
                             radius: 10
-                            color: "#2400f5d4"
+                            color: Theme.select
                             Layout.alignment: Qt.AlignVCenter
 
                             Text {
                                 id: selectedBadgeText
                                 anchors.centerIn: parent
                                 text: qsTr("LNG_00733").arg(downloadDialog.enabledCount).arg(downloadModel.count)
-                                color: "#00f5d4"
-                                font.pixelSize: 11
+                                color: Theme.ink
+                                font.pixelSize: 13
                                 font.bold: true
                             }
                         }
@@ -1558,9 +1558,9 @@ Dialog {
                                     id: camCard
                                     Layout.fillWidth: true
                                     implicitHeight: cardInnerCol.implicitHeight + 20
-                                    color: model.downloadEnabled ? "#1c242c" : "#161d24"
+                                    color: model.downloadEnabled ? Theme.hover : Theme.panel
                                     opacity: model.downloadEnabled ? 1.0 : 0.55
-                                    border.color: "#2a3540"
+                                    border.color: Theme.line
                                     border.width: 1
                                     radius: 6
                                     clip: true
@@ -1628,7 +1628,7 @@ Dialog {
                                         anchors.bottomMargin: 8
                                         width: 4
                                         radius: 2
-                                        color: model.slotColor || "#00f5d4"
+                                        color: model.slotColor || Theme.accent
                                     }
 
                                     ColumnLayout {
@@ -1667,8 +1667,8 @@ Dialog {
 
                                                 Text {
                                                     text: model.cameraName
-                                                    color: "#ffffff"
-                                                    font.pixelSize: 12
+                                                    color: Theme.ink
+                                                    font.pixelSize: 13
                                                     font.bold: true
                                                     elide: Text.ElideRight
                                                     Layout.fillWidth: true
@@ -1681,13 +1681,13 @@ Dialog {
                                                         width: 6
                                                         height: 6
                                                         radius: 3
-                                                        color: model.slotColor || "#00f5d4"
+                                                        color: model.slotColor || Theme.accent
                                                         Layout.alignment: Qt.AlignVCenter
                                                     }
                                                     Text {
                                                         text: (model.recorderName ? (model.recorderName + " · ") : "") + "CH " + model.channelId
-                                                        color: "#7d8fa0"
-                                                        font.pixelSize: 10
+                                                        color: Theme.muted
+                                                        font.pixelSize: 13
                                                         elide: Text.ElideRight
                                                         Layout.fillWidth: true
                                                     }
@@ -1699,12 +1699,12 @@ Dialog {
                                                 Layout.fillWidth: true
                                                 Layout.minimumWidth: 180
                                                 implicitHeight: 30
-                                                color: "#dbe5ee"
-                                                font.pixelSize: 11
+                                                color: Theme.ink
+                                                font.pixelSize: 13
                                                 enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
                                                 selectByMouse: true
-                                                palette.highlight: "#00f5d4"
-                                                palette.highlightedText: "#000000"
+                                                palette.highlight: Theme.accent
+                                                palette.highlightedText: Theme.accentInk
                                                 onTextEdited: model.savePath = text
 
                                                 Binding {
@@ -1715,9 +1715,9 @@ Dialog {
                                                 }
 
                                                 background: Rectangle {
-                                                    color: "#0b1016"
+                                                    color: Theme.field
                                                     radius: Compact.radius
-                                                    border.color: savePathInput.activeFocus ? "#00f5d4" : "#2a3744"
+                                                    border.color: savePathInput.activeFocus ? Theme.accent : Theme.line
                                                     border.width: savePathInput.activeFocus ? 1.5 : 1
                                                 }
                                             }
@@ -1730,7 +1730,7 @@ Dialog {
                                                 Layout.maximumWidth: 32
                                                 enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
                                                 iconSource: {
-                                                    var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                    var colorStr = hovered ? Theme.svg(Theme.accent) : Theme.svg(Theme.ink)
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path></svg>"
                                                 }
                                                 onClicked: {
@@ -1746,7 +1746,7 @@ Dialog {
                                         Rectangle {
                                             Layout.fillWidth: true
                                             height: 1
-                                            color: "#22303d"
+                                            color: Theme.panel
                                             visible: model.isDownloading || model.statusText !== ""
                                         }
 
@@ -1760,15 +1760,15 @@ Dialog {
                                                 Layout.fillWidth: true
                                                 Text {
                                                     text: model.statusText
-                                                    color: "#c9d6e2"
-                                                    font.pixelSize: 11
+                                                    color: Theme.ink
+                                                    font.pixelSize: 13
                                                     elide: Text.ElideRight
                                                     Layout.fillWidth: true
                                                 }
                                                 Text {
                                                     text: model.progress + "%"
-                                                    color: model.slotColor || "#00f5d4"
-                                                    font.pixelSize: 11
+                                                    color: model.slotColor || Theme.ink
+                                                    font.pixelSize: 13
                                                     font.bold: true
                                                 }
                                             }
@@ -1784,7 +1784,7 @@ Dialog {
                                                 background: Rectangle {
                                                     implicitWidth: 200
                                                     implicitHeight: 7
-                                                    color: "#0b1016"
+                                                    color: Theme.field
                                                     radius: 3.5
                                                 }
                                                 contentItem: Item {
@@ -1794,7 +1794,7 @@ Dialog {
                                                         width: bar.visualPosition * parent.width
                                                         height: parent.height
                                                         radius: 3.5
-                                                        color: model.slotColor || "#00f5d4"
+                                                        color: model.slotColor || Theme.accent
                                                     }
                                                 }
                                             }
@@ -1811,8 +1811,8 @@ Dialog {
                                                 implicitHeight: 18
                                                 implicitWidth: statusPillLabel.implicitWidth + 12
                                                 radius: 9
-                                                color: model.downloadSuccess ? "#262ecc71" : "#29ff3b30"
-                                                border.color: model.downloadSuccess ? "#662ecc71" : "#73ff3b30"
+                                                color: model.downloadSuccess ? Theme.okTint : Theme.badTint
+                                                border.color: model.downloadSuccess ? Theme.ok : Theme.bad
                                                 border.width: 1
                                                 Layout.alignment: Qt.AlignVCenter
 
@@ -1820,16 +1820,16 @@ Dialog {
                                                     id: statusPillLabel
                                                     anchors.centerIn: parent
                                                     text: model.downloadSuccess ? "OK" : "!"
-                                                    color: model.downloadSuccess ? "#2ecc71" : "#ff6b6b"
-                                                    font.pixelSize: 10
+                                                    color: model.downloadSuccess ? Theme.ok : Theme.bad
+                                                    font.pixelSize: 13
                                                     font.bold: true
                                                 }
                                             }
 
                                             Text {
                                                 text: model.statusText
-                                                color: model.downloadSuccess ? "#2ecc71" : (model.downloadFailed ? "#ff6b6b" : "#9fb2c3")
-                                                font.pixelSize: 11
+                                                color: model.downloadSuccess ? Theme.ok : (model.downloadFailed ? Theme.bad : Theme.muted)
+                                                font.pixelSize: 13
                                                 font.bold: !!model.downloadSuccess || !!model.downloadFailed
                                                 elide: Text.ElideRight
                                                 Layout.fillWidth: true
@@ -1882,8 +1882,8 @@ Dialog {
 
     footer: Rectangle {
         implicitHeight: 50
-        color: "#0f151b"
-        border.color: "#2a3540"
+        color: Theme.field
+        border.color: Theme.line
         border.width: 1
         radius: 8
 
@@ -1893,14 +1893,14 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 8
-            color: "#0f151b"
+            color: Theme.field
         }
 
         Rectangle {
             anchors.top: parent.top
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.hover
         }
 
         RowLayout {
@@ -1913,7 +1913,7 @@ Dialog {
                 width: 15
                 height: 15
                 sourceSize: Qt.size(15, 15)
-                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path></svg>"
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ink) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path></svg>"
                 Layout.alignment: Qt.AlignVCenter
             }
 
@@ -1921,8 +1921,8 @@ Dialog {
                 text: downloadDialog.enabledCount > 0
                       ? qsTr("LNG_00733").arg(downloadDialog.enabledCount).arg(downloadModel.count)
                       : qsTr("LNG_00734")
-                color: "#8898a6"
-                font.pixelSize: 11
+                color: Theme.muted
+                font.pixelSize: 13
                 elide: Text.ElideRight
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
@@ -1940,17 +1940,17 @@ Dialog {
                 text: downloadDialog.isAnyDownloading() ? qsTr("LNG_00022") : qsTr("LNG_00021")
                 isPrimary: !downloadDialog.isAnyDownloading()
                 iconSource: downloadDialog.isAnyDownloading()
-                    ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='1'></rect></svg>"
-                    : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
+                    ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.accentInk) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='1'></rect></svg>"
+                    : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.accentInk) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                 enabled: downloadDialog.isAnyDownloading() || downloadDialog.isAnyEnabled()
                 background: Rectangle {
                     color: downloadDialog.isAnyDownloading()
-                        ? (primaryActionBtn.pressed ? "#a71d1d" : (primaryActionBtn.hovered ? "#e03131" : "#c92a2a"))
-                        : (primaryActionBtn.pressed ? "#d66600" : (primaryActionBtn.hovered ? "#ff8c00" : "#ff7a00"))
+                        ? (primaryActionBtn.pressed ? Theme.badTint : (primaryActionBtn.hovered ? Theme.bad : Theme.bad))
+                        : (primaryActionBtn.pressed ? Theme.accentHover : (primaryActionBtn.hovered ? Theme.warn : Theme.accent))
                     radius: primaryActionBtn.cornerRadius >= 0 ? primaryActionBtn.cornerRadius : height / 2
                     border.color: downloadDialog.isAnyDownloading()
-                        ? (primaryActionBtn.hovered ? "#ff8787" : "#ff5c5c")
-                        : (primaryActionBtn.hovered ? "#ff9e00" : "#ff7a00")
+                        ? (primaryActionBtn.hovered ? Theme.bad : Theme.bad)
+                        : (primaryActionBtn.hovered ? Theme.warn : Theme.accent)
                     border.width: 1
                     opacity: primaryActionBtn.enabled ? 1.0 : 0.45
                 }

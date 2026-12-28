@@ -144,8 +144,6 @@ public:
     QString codecDisplayName() const;
     double estimatedVramMB() const { return m_estimatedVramKB.load(std::memory_order_relaxed) / 1024.0; }
 
-    static bool decodedWithin(bool hardware, int64_t ms);
-
     // True when any stream delivered a GPU-decoded (or CPU-decoded) frame in the last "ms" milliseconds
     static bool decodedWithin(bool hardware, int64_t ms);
 

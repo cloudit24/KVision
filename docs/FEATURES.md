@@ -65,7 +65,8 @@
 ## 🛠️ Global Application Settings & UI
 * **Auto-Collapsing Top Bar & Adjustable Transparency**: The top options toolbar automatically collapses when the mouse leaves its boundary to maximize video workspace. This behavior is toggleable in Settings or directly using the pin icon on the top bar, and the top bar background transparency can be tuned (`0%–100%`) in **Interface Settings**.
 * **View Groups & Collapsible Top Bar Organization**: Organize custom views and NVR grid buttons into named collapsible groups in **Settings → Layout Groups**, reorder buttons and groups cleanly via drag-and-drop, insert line-break separators (`↵`) between expanded rows, pin open or default-collapse individual groups directly from their title bar, and keep the active inner view subtitle visible right on collapsed group pills.
-* **Top Bar Controls**: Compact layout controls on the top bar: fullscreen button (with green visual state), window minimize button (with cyan/blue icon), grid locking switch, options, and a hamburger menu for advanced options.
+* **Top Bar Controls**: Recordings, find camera, download, statistics, recorder status and settings, plus a **More** menu with a new window, layout tools, the manual and the grid size. Pin, full screen, minimize and close sit at the right end.
+* **Dark and Light Theme**: Switch in the settings window; it applies to every window at once. Video and the recordings window always stay dark.
 * **Close Confirmation**: Intercepts both system window close buttons and exit button actions, requesting a Polish/English confirmation before quitting.
 * **Custom Layout Presets**: Create custom layout presets with configurable row and column counts (e.g., 2x2, 3x3, 4x4).
 * **Global Shortcuts**: Complete control via keyboard hotkeys:

@@ -306,19 +306,17 @@ Asettelujen avulla voit järjestää kameroiden sijoittelun näytölle. **Esiase
 
 ### Yläpalkin painikkeet (ylätyökalupalkki)
 Ylhäällä oleva liukuva työkalupalkki tarjoaa kattavan joukon navigointi- ja sovellusten ohjauspainikkeita:
-1. **Sulje ikkuna (punainen ✕-painike)**: Sulkee aktiivisen ikkunan. Vahingon napsautuksen estämiseksi se sieppaa sulkemistapahtuman ja kehottaa sinua vahvistamaan sovelluksesta poistumisen valintaikkunassa.
-2. **Kiinnityspainike**: Ohjaa ylätyökalupalkin automaattista piilottamista. Kun tappi osoittaa pystysuoraan (kiinnitetty tila), palkki lukittuu paikalleen ja pysyy jatkuvasti näkyvissä. Kun nastaa käännetään -45 astetta (kiinnittämätön tila), palkki liukuu automaattisesti ylöspäin pois näkyvistä, kun hiiri poistuu alueelta.
-3. **Koko näyttö (vihreä nuolikuvake)**: vaihtaa aktiivisen ikkunan välittömästi koko näytön tilaan ja takaisin. Koko näytön tilassa nuolet osoittavat sisäänpäin (tiivistää), ja ikkunatilassa ne osoittavat ulospäin (laajenna).
-4. **Minimoi (syaanin pienennyskuvake)**: Pienennä sovellusikkunan tehtäväpalkkiin. Sen palauttaminen palauttaa ikkunan tarkalleen edelliseen tilaan (esim. maksimoitu tai koko näyttö).
-5. **⚙️ ASETUKSET (OPCJE)**: Vaihtaa asetusten ikkunan. Jos ikkuna on jo auki, tämän painikkeen napsauttaminen sulkee sen.
-6. **📺 UUSI IKKUNA (NYT OKNO)**: Avaa uuden, itsenäisen ja täysin konfiguroitavan `Auxiliary Window`, joka on täydellinen kamera-asettelujen laajentamiseen useiden näyttöasetusten välillä.
-7. **ARKISTO**: Avaa tyhjän `PlaybackWindow` (tallennussoittimen), jossa on aktiivinen aikajana ja kalenteri, mikä mahdollistaa manuaalisen suoratoiston ja kamerakanavan valinnan mistä tahansa määritetystä NVR:stä sivupalkkiluettelon kautta.
-8. **OHJEET (INSTRUKCJA)**: Avaa tämän käsikirja-ikkunan ja lataa täydelliset käyttöoppaat englanniksi tai puolaksi aktiivisen maa-asetuksen mukaan.
-9. **📊 STATS (STATYSTYKI) -kytkin**: Liu'uta System Statistics -valvontapaneeli ulos näytön vasemmasta reunasta vaihtokytkimellä.
-10. **Ruudukon lukituskytkin (riippulukko)**: Kytkin, joka, kun se on PÄÄLLÄ (korostettu kirkkaan oranssilla), poistaa käytöstä viereisten ruudukon painikkeiden ruudukon koon muutostoiminnot ja suojaa aktiivisen kameran asettelua vahingossa tapahtuvilta muutoksilta.
-11. **Ruudukon koon valitsimet (1x1 - 9x9)**: yhdeksän painikkeen rivi, jonka avulla voit määrittää välittömästi näkymän rivi- ja sarakerakenteen (yhdestä kameran 1x1-näkymästä 81 samanaikaiseen kameran syöttöön 9x9-asettelussa). Tällä hetkellä aktiivinen koko korostuu kirkkaan oranssilla.
-12. **Lisävaihtoehtoja (Hampurilaisvalikko kolmella rivillä)**: Painike, joka avaa liukuvan `Layout & Grid Tools`-työkalulaatikon ruudukon edistyneille virityksille, geometrian säädöille ja virheenkorjausvaihtoehdoille (yksityiskohtaiset tiedot alla).
-13. **Esiasetus-/Näytä-painikkeet**: Työkalupalkin oikealla puolella olevat dynaamisesti renderoidut painikkeet, jotka edustavat määritettyjä ja näkyviä esiaseteltuja asettelujasi (esim. *📹 NVR*, *Näytä 1* jne.). Painikkeen napsauttaminen vaihtaa ruudukkoa välittömästi. Aktiivinen näkymä korostuu kirkkaan vaalean turkoosin värisenä.
+* {ICON:quit} **Sulje ikkuna**: pyytää vahvistusta ja sulkee aktiivisen ikkunan tai sovelluksen.
+* {ICON:pin} **Kiinnityspalkki**: Lukitsee yläpalkin laajennettuun tilaan tai ottaa käyttöön automaattisen tiivistyksen.
+* {ICON:fullscreen} **Koko näyttö**: Vaihtaa aktiivisen ikkunan koko näytön tilaan.
+* {ICON:minimize} **Pienennä**: Pienentää sovellusikkunan järjestelmän tehtäväpalkkiin.
+* {ICON:options} **Asetukset**: Avaa tai sulkee asetusten ikkunan (asetukset ja tallentimet).
+* {ICON:new_window} **Uusi ikkuna**: Avaa uuden, itsenäisen lisäikkunan kameravirroille.
+* {ICON:archive} **Arkisto**: Avaa toistotallenteiden arkistoikkunan (aikajana ja kalenteri).
+* {ICON:instructions} **Ohjeet**: Avaa tämän käyttöoppaan ja teknisen tuen ikkunan.
+* {ICON:stats} **Tilastot**: Vaihtaa liukuvaa järjestelmätilastopaneelia (CPU, RAM, GPU, Net).
+* {ICON:lock} **Ruudukon lukitus**: Poistaa käytöstä ruudukon jaon säädöt aktiivisen asettelun suojaamiseksi.
+* {ICON:hamburger} **Lisää vaihtoehtoja**: Avaa liukuvan työkalulaatikon lisäjakokokoja, -suhteita ja solujen yhdistämistä varten.
 
 ### Kehittynyt ruudukon mukauttaminen ja suhteet (asettelu- ja ruudukkotyökalut)
 Hampurilainen (More Options) -valikon avaaminen tuo esiin erikoisen asettelutyökalulaatikon. Voit aktivoida sen säätimet seuraavasti:
