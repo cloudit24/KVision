@@ -11,7 +11,6 @@
   <a href="https://github.com/cloudit24/KVision/releases/tag/v3.2.0-station.2"><img src="https://img.shields.io/badge/release-3.2.0--station.2-00c8b4.svg" alt="Release 3.2.0-station.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64-555.svg" alt="Platform: Linux x86_64">
-  <a href="https://buymeacoffee.com/arkanis"><img src="https://img.shields.io/badge/Buy%20Arkanista%20a%20Coffee-Donate-yellow.svg?logo=buy-me-a-coffee&logoColor=black" alt="Buy Arkanista a coffee"></a>
 </p>
 
 <p align="center">
@@ -35,12 +34,6 @@
 KVision (Station) is a maintained edition of [KVision VMS](https://github.com/Arkanista/KVision) by Arkanista. It began with one gap: when **Stream Encryption** is on, a Hikvision recorder sends scrambled video to ordinary RTSP players. This edition accepts the recorder's stream key and shows the picture. It also turns a Linux PC into a dedicated camera screen with one command.
 
 It includes everything in KVision 3.2.0 and installs over an existing KVision, keeping its settings. KVision 3.3 and later are not merged yet.
-
-### Buy the author a coffee
-
-[**Arkanista**](https://github.com/Arkanista) is the author of KVision, and this edition exists because Arkanista shared it freely. If KVision is useful to you, please buy the author a coffee. Donations go directly to Arkanista, not to this edition.
-
-<a href="https://buymeacoffee.com/arkanis"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Arkanista a coffee" height="42"></a>
 
 ## What this edition adds
 
