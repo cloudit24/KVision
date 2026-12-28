@@ -31,9 +31,9 @@ KVision (Station) is a maintained edition of [KVision VMS](https://github.com/Ar
 
 It includes everything in KVision 3.2.0 and installs over an existing KVision, keeping its settings. KVision 3.3 and later are not merged yet.
 
-### Thank you, Arkanista
+### Buy the author a coffee
 
-This edition exists because [Arkanista](https://github.com/Arkanista) built KVision and shared it freely. If you find it useful, please support the original author. Donations go directly to Arkanista, not to this edition.
+[**Arkanista**](https://github.com/Arkanista) is the author of KVision, and this edition exists because Arkanista shared it freely. If KVision is useful to you, please buy the author a coffee. Donations go directly to Arkanista, not to this edition.
 
 <a href="https://buymeacoffee.com/arkanis"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Arkanista a coffee" height="42"></a>
 
@@ -175,7 +175,7 @@ Screenshots are from the original KVision project.
 | Project | Author | Role |
 |---|---|---|
 | [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) | Evgeny S. Maksimov ([@iEvgeny](https://github.com/iEvgeny)) | The original application |
-| [KVision VMS](https://github.com/Arkanista/KVision) | [Arkanista](https://github.com/Arkanista) | Hikvision integration, playback and most features |
+| [KVision VMS](https://github.com/Arkanista/KVision) | [Arkanista](https://github.com/Arkanista) | Author of KVision: Hikvision integration, playback and most features |
 | **KVision (Station)** | [cloudit24](https://github.com/cloudit24) | This edition |
 | [NoCapOS](https://github.com/shatheitguy/nocapos) | Sharqan Ahamed ([@shatheitguy](https://github.com/shatheitguy)) | Supported operating system |
 
