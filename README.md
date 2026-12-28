@@ -25,6 +25,11 @@
 
 <p align="center"><a href="images/screenshot_main_grid.png"><img src="images/screenshot_main_grid.png" width="820" alt="KVision live view with a 3x3 camera grid"></a></p>
 
+> [!IMPORTANT]
+> **Important Disclaimer & User Information**
+> * **Original author:** KVision is a fork and modification of the original [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) created by **Evgeny S. Maksimov** ([@iEvgeny](https://github.com/iEvgeny)).
+> * **KVision author:** [**Arkanista**](https://github.com/Arkanista) created [KVision VMS](https://github.com/Arkanista/KVision) from it. This edition is a fork of KVision.
+
 ## About
 
 KVision (Station) is a maintained edition of [KVision VMS](https://github.com/Arkanista/KVision) by Arkanista. It began with one gap: when **Stream Encryption** is on, a Hikvision recorder sends scrambled video to ordinary RTSP players. This edition accepts the recorder's stream key and shows the picture. It also turns a Linux PC into a dedicated camera screen with one command.
@@ -174,7 +179,7 @@ Screenshots are from the original KVision project.
 
 | Project | Author | Role |
 |---|---|---|
-| [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) | Evgeny S. Maksimov ([@iEvgeny](https://github.com/iEvgeny)) | The original application |
+| [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) | Evgeny S. Maksimov ([@iEvgeny](https://github.com/iEvgeny)) | Author of the original application |
 | [KVision VMS](https://github.com/Arkanista/KVision) | [Arkanista](https://github.com/Arkanista) | Author of KVision: Hikvision integration, playback and most features |
 | **KVision (Station)** | [cloudit24](https://github.com/cloudit24) | This edition |
 | [NoCapOS](https://github.com/shatheitguy/nocapos) | Sharqan Ahamed ([@shatheitguy](https://github.com/shatheitguy)) | Supported operating system |
