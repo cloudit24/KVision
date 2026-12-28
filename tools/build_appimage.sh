@@ -165,7 +165,8 @@ if [ -z "${QMAKE:-}" ]; then
 fi
 
 # Find Hikvision SDK directory inside AppDir (e.g. usr/lib/x86_64-linux-gnu/kvision)
-HIK_SDK_APPDIR="$(find "$APPDIR/usr" -type d -name kvision -print -quit || true)"
+# (usr/share/kvision holds the installer script, not the SDK)
+HIK_SDK_APPDIR="$(find "$APPDIR/usr/lib" -type d -name kvision -print -quit || true)"
 if [ -n "$HIK_SDK_APPDIR" ]; then
     if [ -f "$HIK_SDK_APPDIR/hik-openssl/libssl.so.1.1" ]; then
         patchelf --set-rpath "\$ORIGIN" "$HIK_SDK_APPDIR/hik-openssl/libssl.so.1.1"
@@ -203,7 +204,7 @@ fi
 export QML_SOURCES_PATHS="$(pwd)/src"
 export VERSION="$APP_VERSION"
 export OUTPUT="KVision-${APP_VERSION}-${ARCH}.AppImage"
-export UPDATE_INFORMATION="${UPDATE_INFORMATION:-gh-releases-zsync|Arkanista|KVision|latest|KVision-*-${ARCH}.AppImage.zsync}"
+export UPDATE_INFORMATION="${UPDATE_INFORMATION:-gh-releases-zsync|cloudit24|KVision|linux-latest|KVision-*-${ARCH}.AppImage.zsync}"
 
 DESKTOP_FILE="$APPDIR/usr/share/applications/kvision.desktop"
 ICON_FILE="$APPDIR/usr/share/icons/hicolor/256x256/apps/kvision.png"

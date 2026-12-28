@@ -6,7 +6,7 @@ Release:        1%{?dist}
 Summary:        KVision - NVR and IP camera viewing application
 
 License:        GPL-3.0-or-later
-URL:            https://github.com/Arkanista/KVision
+URL:            https://github.com/cloudit24/KVision
 Source0:        %{name}-%{version}.tar.gz
 
 Requires:       qt5-qtbase
@@ -40,6 +40,8 @@ DESTDIR=%{buildroot} cmake --install build
 %files
 %{_bindir}/kvision
 %{_libdir}/kvision/
+%{_prefix}/lib/systemd/user/nocap-session.target.d/
+%{_datadir}/kvision/
 /usr/share/applications/kvision.desktop
 /usr/share/icons/hicolor/128x128/apps/kvision.png
 /usr/share/icons/hicolor/256x256/apps/kvision.png
