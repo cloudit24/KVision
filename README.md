@@ -406,6 +406,12 @@ curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.2.0-station
 
 After installing, it asks whether to set the PC up as a **camera station**. Answering yes installs the video-decoding (VA-API) driver for an Intel, AMD or NVIDIA graphics card (the NVIDIA driver itself through `ubuntu-drivers` on Ubuntu), turns on automatic login for your user (GDM, LightDM, SDDM, or greetd on NoCapOS; the old file is backed up first) and opens KVision full screen at login. Skip the question with `sh -s -- --station` or `sh -s -- --no-station`. Automatic login means anyone at the PC gets your desktop without a password.
 
+**NoCapOS:** the same command works on every 64-bit PC install. NoCapOS from its ISO or USB stick is a read-only system without `apt`, so there the script installs KVision as a Flatpak, which stays through restarts and system updates. The first install also downloads the KDE runtime from Flathub (several hundred MB). In the Flatpak version:
+
+* Update by running the install command of the newer release; the in-app update button is not available.
+* Start at login is set by the installer's camera-station question, not in the settings.
+* For remote control, open the port with the same command ending in `| sh -s -- --open-port 8787` (use your own port).
+
 The script is [`tools/install_deb.sh`](tools/install_deb.sh); set `KVISION_RELEASE_URL` to install from a different release.
 
 If **Stream Encryption** is enabled on the recorder (*Configuration → Network → Advanced Settings → Platform Access → Hik-Connect*), RTSP clients only receive scrambled video. To view it in KVision:

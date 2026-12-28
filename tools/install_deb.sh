@@ -1,6 +1,6 @@
 #!/bin/sh
 # ==============================================================================
-# KVision (Station) - one-line installer for the pre-built .deb packages
+# KVision (Station) - one-line installer for the pre-built packages
 #
 #   curl -fsSL <release-url>/install.sh | sh                    (asks about camera station)
 #   curl -fsSL <release-url>/install.sh | sh -s -- --station    (camera station, no question)
@@ -10,6 +10,8 @@
 #
 # 1. Picks the package that matches this Debian / Ubuntu release, downloads it
 #    from the release and installs it with apt (dependencies included).
+#    NoCapOS installed from its ISO is a read-only system without apt: there it
+#    installs the Flatpak from the same release, which survives restarts and updates.
 # 2. Optionally sets the PC up as a camera station: GPU video-decode driver,
 #    automatic login for this user, and KVision full screen at login.
 #
@@ -25,6 +27,9 @@ say()  { printf '[*] %s\n' "$*"; }
 ok()   { printf '[+] %s\n' "$*"; }
 warn() { printf '[!] %s\n' "$*" >&2; }
 die()  { printf '[-] %s\n' "$*" >&2; exit 1; }
+
+FLATPAK_ID=io.github.arkanista.KVision
+FLATHUB_URL=https://dl.flathub.org/repo/flathub.flatpakrepo
 
 STATION=ask
 GPU_ONLY=no
@@ -67,7 +72,7 @@ for arg in "$@"; do
         --station)    STATION=yes ;;
         --no-station) STATION=no ;;
         --gpu-driver) GPU_ONLY=yes ;;
-        -h|--help)    sed -n '2,19p' "$0" 2>/dev/null || true; exit 0 ;;
+        -h|--help)    sed -n '2,21p' "$0" 2>/dev/null || true; exit 0 ;;
         *) die "Unknown option: $arg (use --station, --no-station or --gpu-driver)" ;;
     esac
 done
@@ -76,6 +81,10 @@ done
 # 1. Install KVision
 # ------------------------------------------------------------------------------
 [ "$(uname -s)" = "Linux" ] || die "KVision packages are for Linux only."
+
+# NoCapOS puts this file in its system images only (ISO, USB stick), not in installs on top of Debian.
+IMAGE_OS=no
+[ -f /usr/lib/nocapos/image-os ] && IMAGE_OS=yes
 
 ARCH="$(dpkg --print-architecture 2>/dev/null || true)"
 [ -n "$ARCH" ] || die "This installer needs a Debian or Ubuntu based system (dpkg not found)."
@@ -87,6 +96,7 @@ ARCH="$(dpkg --print-architecture 2>/dev/null || true)"
 # Ubuntu derivatives (Linux Mint, Pop!_OS, Zorin, ...) report their Ubuntu base
 # through UBUNTU_CODENAME; Debian derivatives through VERSION_CODENAME.
 CODENAME="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
+if [ "$IMAGE_OS" = no ]; then
 case "$CODENAME" in
     jammy)    LABEL=ubuntu22.04 ;;
     noble)    LABEL=ubuntu24.04 ;;
@@ -96,6 +106,7 @@ case "$CODENAME" in
     trixie)   LABEL=debian13 ;;
     *) die "No package for ${PRETTY_NAME:-this system} (codename '${CODENAME:-unknown}'). Supported: Debian 12/13, Ubuntu 22.04/24.04/26.04/26.10 and their derivatives." ;;
 esac
+fi
 IS_UBUNTU=no
 if [ "${ID:-}" = "ubuntu" ] || printf '%s' "${ID_LIKE:-}" | grep -qw ubuntu || [ -n "${UBUNTU_CODENAME:-}" ]; then
     IS_UBUNTU=yes
@@ -117,8 +128,18 @@ else
     [ "$TARGET_USER" = "root" ] && TARGET_USER=""
 fi
 
+if [ "$GPU_ONLY" = yes ] && [ "$IMAGE_OS" = yes ]; then
+    ok "Nothing to install: on this system the graphics driver comes with KVision's Flatpak runtime."
+    exit 0
+fi
+
 if [ "$GPU_ONLY" = no ]; then
-FILE="kvision_${PKG_VERSION}_${LABEL}_amd64.deb"
+if [ "$IMAGE_OS" = yes ]; then
+    command -v flatpak >/dev/null 2>&1 || die "Flatpak is missing on this NoCapOS system."
+    FILE="KVision-${PKG_VERSION%-*}-x86_64.flatpak"
+else
+    FILE="kvision_${PKG_VERSION}_${LABEL}_amd64.deb"
+fi
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 chmod 755 "$TMP"
@@ -133,6 +154,14 @@ else
 fi
 chmod 644 "$TMP/$FILE"
 
+if [ "$IMAGE_OS" = yes ]; then
+    say "Installing KVision (Station) as a Flatpak (you may be asked for your password)."
+    say "The first time this also downloads the KDE runtime, several hundred MB, so it can take a while..."
+    $SUDO flatpak remote-add --if-not-exists --system flathub "$FLATHUB_URL" || die "Could not add Flathub."
+    $SUDO flatpak install -y --noninteractive --system --reinstall "$TMP/$FILE" || die "Flatpak could not install KVision."
+    START_COMMAND="flatpak run $FLATPAK_ID"
+    ICON="$FLATPAK_ID"
+else
 if [ "$IS_UBUNTU" = yes ] && ! apt-cache policy 2>/dev/null | grep -q '/universe'; then
     say "Enabling the Ubuntu 'universe' component (Qt 5 modules live there)..."
     $SUDO add-apt-repository -y universe >/dev/null 2>&1 || true
@@ -141,6 +170,9 @@ fi
 say "Installing KVision (Station) and its dependencies (you may be asked for your password)..."
 $SUDO apt-get update -qq
 $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y "$TMP/$FILE"
+START_COMMAND=kvision
+ICON=kvision
+fi
 ok "KVision (Station) installed."
 
 # ------------------------------------------------------------------------------
@@ -150,7 +182,7 @@ if [ "$STATION" = ask ]; then
     # Read the answer from the terminal: stdin is the script itself under `curl | sh`.
     if (exec </dev/tty) 2>/dev/null; then
         printf '\nSet this PC up as a camera station?\n'
-        printf '  - install the video-decoding driver for your graphics card\n'
+        [ "$IMAGE_OS" = yes ] || printf '  - install the video-decoding driver for your graphics card\n'
         printf '  - log in automatically as %s after a restart or power cut\n' "${TARGET_USER:-<no user>}"
         printf '  - open KVision full screen at login\n'
         printf 'Answer [y/N]: '
@@ -163,7 +195,7 @@ if [ "$STATION" = ask ]; then
 fi
 
 if [ "$STATION" != yes ]; then
-    say "Done. Start KVision from your application menu or run: kvision"
+    say "Done. Start KVision from your application menu or run: $START_COMMAND"
     exit 0
 fi
 fi # GPU_ONLY = no
@@ -194,6 +226,7 @@ apt_first() {
     warn "None of these packages is available: $*"
 }
 
+if [ "$IMAGE_OS" = no ]; then
 # --- 2a. GPU video-decode driver (KVision decodes on the GPU through VA-API or CUDA) ---
 if [ -n "${KVISION_LSPCI_FILE:-}" ]; then
     PCI="$(cat "$KVISION_LSPCI_FILE")"
@@ -244,6 +277,7 @@ if [ "$HAS_NVIDIA" = yes ]; then
 fi
 # shellcheck disable=SC2086
 apt_try $GPU_PKGS
+fi # IMAGE_OS = no
 
 if [ "$GPU_ONLY" = yes ]; then
     if [ "$REBOOT_NEEDED" = yes ]; then
@@ -324,12 +358,23 @@ else
     esac
 
     if [ -n "$USER_HOME" ] && [ -d "$USER_HOME" ]; then
+        # Written as that user, so nothing in the home folder ends up owned by root.
+        as_user() {
+            if [ "$(id -un)" = "$TARGET_USER" ]; then "$@"; else runuser -u "$TARGET_USER" -- "$@"; fi
+        }
         AUTOSTART_DIR="$USER_HOME/.config/autostart"
-        $SUDO mkdir -p "$AUTOSTART_DIR"
+        as_user mkdir -p "$AUTOSTART_DIR"
+        [ "$IMAGE_OS" = yes ] && EXEC="$START_COMMAND" || EXEC=/usr/bin/kvision
         # Same entry the app writes for Settings -> Camera station -> Start at login.
-        printf '[Desktop Entry]\nType=Application\nName=KVision (Station)\nComment=Open KVision (Station) full screen at login\nExec=/usr/bin/kvision --full-screen\nIcon=kvision\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=5\n' \
-            | $SUDO tee "$AUTOSTART_DIR/kvision.desktop" >/dev/null
-        $SUDO chown -R "$TARGET_USER:" "$USER_HOME/.config/autostart" 2>/dev/null || true
+        printf '[Desktop Entry]\nType=Application\nName=KVision (Station)\nComment=Open KVision (Station) full screen at login\nExec=%s --full-screen\nIcon=%s\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=5\n' "$EXEC" "$ICON" \
+            | as_user tee "$AUTOSTART_DIR/kvision.desktop" >/dev/null
+        if [ "$IMAGE_OS" = yes ]; then
+            # The .deb puts this NoCapOS login fix in /usr/lib/systemd/user; here only the home folder is kept.
+            DROPIN_DIR="$USER_HOME/.config/systemd/user/nocap-session.target.d"
+            as_user mkdir -p "$DROPIN_DIR"
+            as_user tee "$DROPIN_DIR/kvision.conf" >/dev/null \
+                < "$(flatpak info --system --show-location "$FLATPAK_ID")/files/lib/systemd/user/nocap-session.target.d/kvision.conf"
+        fi
         ok "KVision will open full screen when $TARGET_USER logs in."
     fi
 
@@ -340,5 +385,5 @@ fi
 if [ "$REBOOT_NEEDED" = yes ]; then
     ok "Camera station ready. Restart the PC to load the new graphics driver."
 else
-    ok "Camera station ready. It takes effect at the next restart; you can also start KVision now with: kvision"
+    ok "Camera station ready. It takes effect at the next restart; you can also start KVision now with: $START_COMMAND"
 fi
