@@ -1,4 +1,7 @@
 #include <algorithm>
+#include <memory>
+#include <QDateTime>
+#include <QSet>
 #include <QRandomGenerator>
 #include <QFile>
 #include <QDir>
@@ -8,6 +11,8 @@
 #include <QLocale>
 #include <QFileDialog>
 #include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QThread>
 #include <QDesktopServices>
 #include <QApplication>
 #include <QGuiApplication>
@@ -22,10 +27,16 @@
 #include <QPen>
 #include <QFontMetrics>
 #include <QPolygonF>
+#include <QPointer>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include "context.h"
 #include "demomode.h"
+// After Qt headers: qmlavhwoutput.h pulls in X11 headers on Linux.
+#include "qmlavhwoutput.h"
+#ifdef Bool
+#undef Bool
+#endif
 
 Context::Context(QObject *parent) : QObject(parent)
 {
@@ -36,11 +47,28 @@ Context::~Context()
 {
     m_instances.removeOne(this);
     if (m_instances.isEmpty()) {
-        for (QProcess *process : m_childProcesses) {
-            if (process->state() != QProcess::NotRunning) {
-                process->terminate();
-                process->waitForFinished(1000);
+        m_isShuttingDown = true;
+        const QList<QProcess *> children = m_childProcesses;
+        m_childProcesses.clear();
+        m_childIds.clear();
+        for (QProcess *process : children) {
+            if (!process) {
+                continue;
             }
+            process->disconnect();
+            if (process->state() != QProcess::NotRunning) {
+                if (!process->waitForFinished(400)) {
+#ifndef _WIN32
+                    process->terminate();
+                    process->waitForFinished(800);
+#endif
+                    if (process->state() != QProcess::NotRunning) {
+                        process->kill();
+                        process->waitForFinished(1000);
+                    }
+                }
+            }
+            delete process;
         }
         delete m_config;
         m_config = nullptr;
@@ -198,6 +226,7 @@ void Context::init()
 
     // Ensure the config file exists so we can watch it
     QString configPath = m_config->fileName();
+    QmlAVHWDevice::setSharedScope(configPath, m_isAuxiliary ? m_auxiliaryId : 0);
     QFile file(configPath);
     if (!file.exists()) {
         QFileInfo fileInfo(configPath);
@@ -216,8 +245,25 @@ void Context::init()
             m_watcher->addPath(configDir);
         }
 
-        auto handleConfigChanged = [configPath](const QString &path) {
-            Q_UNUSED(path);
+        struct WatchedConfigState {
+            qint64 mtimeMs = -1;
+            qint64 size = -1;
+        };
+        const QFileInfo initialFi(configPath);
+        auto state = std::make_shared<WatchedConfigState>();
+        if (initialFi.exists()) {
+            state->mtimeMs = initialFi.lastModified().toMSecsSinceEpoch();
+            state->size = initialFi.size();
+        }
+
+        auto notifyConfigChanged = [configPath, state](const QFileInfo &fi) {
+            if (fi.exists()) {
+                state->mtimeMs = fi.lastModified().toMSecsSinceEpoch();
+                state->size = fi.size();
+            } else {
+                state->mtimeMs = -1;
+                state->size = -1;
+            }
             // Force reload settings file cache
             QSettings settings(configPath, QSettings::IniFormat);
             settings.sync();
@@ -225,8 +271,22 @@ void Context::init()
             scheduleConfigFileChanged(configPath);
         };
 
-        QObject::connect(m_watcher, &QFileSystemWatcher::fileChanged, handleConfigChanged);
-        QObject::connect(m_watcher, &QFileSystemWatcher::directoryChanged, handleConfigChanged);
+        QObject::connect(m_watcher, &QFileSystemWatcher::fileChanged, [configPath, notifyConfigChanged](const QString &path) {
+            Q_UNUSED(path);
+            notifyConfigChanged(QFileInfo(configPath));
+        });
+        QObject::connect(m_watcher, &QFileSystemWatcher::directoryChanged, [configPath, state, notifyConfigChanged](const QString &path) {
+            Q_UNUSED(path);
+            const bool watchDropped = !m_watcher || !m_watcher->files().contains(configPath);
+            const QFileInfo fi(configPath);
+            const bool exists = fi.exists();
+            const qint64 mtimeMs = exists ? fi.lastModified().toMSecsSinceEpoch() : -1;
+            const qint64 sz = exists ? fi.size() : -1;
+            if (!watchDropped && mtimeMs == state->mtimeMs && sz == state->size) {
+                return;
+            }
+            notifyConfigChanged(fi);
+        });
     }
 
     if (m_commandLineParser.isSet(presetOption)) {
@@ -256,14 +316,101 @@ void Context::parseCommandLineOptions(const QList<QCommandLineOption> &options)
     }
 }
 
-void Context::startAuxiliaryProcess()
+void Context::persistOpenAuxiliaryIds()
+{
+    if (m_isAuxiliary) {
+        return;
+    }
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    QList<int> ids = m_childIds.values();
+    std::sort(ids.begin(), ids.end());
+    ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+    QStringList parts;
+    for (int id : ids) {
+        if (id >= 1 && id <= 3) {
+            parts.append(QString::number(id));
+        }
+    }
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.setValue(QStringLiteral("openAuxiliaryIds"), parts.join(QLatin1Char(',')));
+    settings.sync();
+}
+
+QVariantList Context::savedOpenAuxiliaryIds() const
+{
+    QVariantList result;
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.sync();
+    const QString raw = settings.value(QStringLiteral("openAuxiliaryIds"), QString()).toString();
+    QList<int> ids;
+    const QStringList parts = raw.split(QLatin1Char(','), Qt::SkipEmptyParts);
+    for (const QString &p : parts) {
+        bool ok = false;
+        const int id = p.trimmed().toInt(&ok);
+        if (ok && id >= 1 && id <= 3 && !ids.contains(id)) {
+            ids.append(id);
+        }
+    }
+    std::sort(ids.begin(), ids.end());
+    for (int id : ids) {
+        result.append(id);
+    }
+    return result;
+}
+
+void Context::clearSavedOpenAuxiliaryIds()
+{
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.remove(QStringLiteral("openAuxiliaryIds"));
+    settings.sync();
+}
+
+void Context::prepareForExitOrRestart()
+{
+    m_isShuttingDown = true;
+    persistOpenAuxiliaryIds();
+}
+
+void Context::startAuxiliaryProcess(int requestedId)
 {
     QString exePath = QCoreApplication::applicationFilePath();
+#ifndef _WIN32
+    const QString appImagePath = qEnvironmentVariable("APPIMAGE");
+    if (!appImagePath.isEmpty() && QFileInfo::exists(appImagePath)) {
+        exePath = appImagePath;
+    }
+#endif
     QString mainConfigPath = m_config ? m_config->fileName() : QSettings().fileName();
 
+    QSet<int> usedIds;
+    for (int id : m_childIds.values()) {
+        if (id > 0) {
+            usedIds.insert(id);
+        }
+    }
+    const QVariantList runningWins = QmlAVHWDevice::activeWindows();
+    for (const QVariant &v : runningWins) {
+        const QVariantMap entry = v.toMap();
+        if (entry.value(QStringLiteral("isAuxiliary")).toBool()) {
+            const int id = entry.value(QStringLiteral("auxId")).toInt();
+            if (id > 0) {
+                usedIds.insert(id);
+            }
+        }
+    }
+
     int nextId = 1;
-    while (m_childIds.values().contains(nextId)) {
-        nextId++;
+    if (requestedId >= 1 && requestedId <= 3) {
+        if (usedIds.contains(requestedId)) {
+            return;
+        }
+        nextId = requestedId;
+    } else {
+        while (usedIds.contains(nextId)) {
+            nextId++;
+        }
     }
 
     QProcess *process = new QProcess();
@@ -273,19 +420,63 @@ void Context::startAuxiliaryProcess()
     }
     arguments << "-c" << mainConfigPath << "--auxiliary" << "--auxiliary-id" << QString::number(nextId);
 
-    connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), 
-            [process](int exitCode, QProcess::ExitStatus exitStatus) {
-        Q_UNUSED(exitCode);
-        Q_UNUSED(exitStatus);
+    auto cleaned = std::make_shared<bool>(false);
+    auto cleanupProcess = [process, cleaned]() {
+        if (*cleaned) {
+            return;
+        }
+        *cleaned = true;
         m_childIds.remove(process);
         m_childProcesses.removeOne(process);
+        if (!m_isShuttingDown) {
+            persistOpenAuxiliaryIds();
+        }
         process->deleteLater();
+    };
+
+    connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+            [cleanupProcess](int exitCode, QProcess::ExitStatus exitStatus) {
+        Q_UNUSED(exitCode);
+        Q_UNUSED(exitStatus);
+        cleanupProcess();
+    });
+    connect(process, &QProcess::errorOccurred,
+            [cleanupProcess](QProcess::ProcessError err) {
+        if (err == QProcess::FailedToStart) {
+            cleanupProcess();
+        }
     });
 
     m_childIds[process] = nextId;
     m_childProcesses.append(process);
+    if (!m_isShuttingDown) {
+        persistOpenAuxiliaryIds();
+    }
     process->setProcessChannelMode(QProcess::ForwardedChannels);
     process->start(exePath, arguments);
+}
+
+void Context::reportActiveLayout(int layoutIndex, const QString &layoutName, bool fullScreen) const
+{
+    QmlAVHWDevice::updateWindowLayout(layoutIndex, layoutName, fullScreen);
+}
+
+QVariantList Context::activeWindows() const
+{
+    return QmlAVHWDevice::activeWindows();
+}
+
+static bool s_restartRequested = false;
+
+void Context::restartApplication() const
+{
+    s_restartRequested = true;
+    QCoreApplication::quit();
+}
+
+bool Context::restartRequested()
+{
+    return s_restartRequested;
 }
 
 void Context::scheduleConfigFileChanged(const QString &configPath)
@@ -360,6 +551,11 @@ QVariant Context::readSetting(const QString &category, const QString &key, const
         return val.toInt();
     } else if (defaultValue.type() == QVariant::Double) {
         return val.toDouble();
+    } else if (defaultValue.type() == QVariant::String) {
+        if (val.type() == QVariant::StringList) {
+            return val.toStringList().join(QStringLiteral(", "));
+        }
+        return val.toString();
     }
     return val;
 }
@@ -465,6 +661,9 @@ void Context::setLanguage(const QString &lang)
     if (normalizedLang.isEmpty()) {
         normalizedLang = QStringLiteral("system");
     }
+    if (m_language == normalizedLang && (m_translator || m_fallbackTranslator)) {
+        return;
+    }
     m_language = normalizedLang;
 
     installLanguageTranslators(getTransFileForLang(normalizedLang));
@@ -472,10 +671,16 @@ void Context::setLanguage(const QString &lang)
     QSettings settings(m_config ? m_config->fileName() : QSettings().fileName(), QSettings::IniFormat);
     settings.setValue("language", normalizedLang);
 
-    if (m_engine) {
-        m_engine->retranslate();
-    }
-    emit languageChanged();
+    QPointer<QQmlEngine> enginePtr(m_engine);
+    QPointer<Context> selfPtr(this);
+    QTimer::singleShot(60, QCoreApplication::instance(), [enginePtr, selfPtr]() {
+        if (enginePtr) {
+            enginePtr->retranslate();
+        }
+        if (selfPtr) {
+            emit selfPtr->languageChanged();
+        }
+    });
 }
 
 QString Context::getLanguage() const
@@ -770,6 +975,56 @@ bool Context::exportSettings(const QString &targetFilePath)
     return (dst.status() == QSettings::NoError) && QFileInfo::exists(dstPath);
 }
 
+namespace {
+
+bool stageReadableIniCopy(const QString &sourcePath,
+                          QTemporaryDir &tmpDir,
+                          QString *outStagedPath,
+                          QString *outError = nullptr)
+{
+    if (!tmpDir.isValid()) {
+        if (outError) {
+            *outError = QStringLiteral("Could not create temporary staging directory.");
+        }
+        return false;
+    }
+    QFile inFile(sourcePath);
+    if (!inFile.open(QIODevice::ReadOnly)) {
+        if (outError) {
+            *outError = QStringLiteral("Could not open source file for reading: %1").arg(inFile.errorString());
+        }
+        return false;
+    }
+    QByteArray raw = inFile.readAll();
+    inFile.close();
+    if (raw.startsWith("\xEF\xBB\xBF")) {
+        raw.remove(0, 3);
+    }
+    if (raw.trimmed().isEmpty()) {
+        if (outError) {
+            *outError = QStringLiteral("Source configuration file is empty.");
+        }
+        return false;
+    }
+    const QString stagedPath = tmpDir.filePath(QStringLiteral("source.conf"));
+    QFile outFile(stagedPath);
+    if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate)
+        || outFile.write(raw) != raw.size()) {
+        if (outError) {
+            *outError = QStringLiteral("Could not write staged configuration copy: %1").arg(outFile.errorString());
+        }
+        return false;
+    }
+    outFile.flush();
+    outFile.close();
+    if (outStagedPath) {
+        *outStagedPath = stagedPath;
+    }
+    return true;
+}
+
+} // namespace
+
 QVariantMap Context::peekImportConfigPaths(const QString &sourceFilePath) const
 {
     QVariantMap result;
@@ -779,10 +1034,20 @@ QVariantMap Context::peekImportConfigPaths(const QString &sourceFilePath) const
     if (srcPath.isEmpty() || !QFileInfo::exists(srcPath))
         return result;
 
-    QSettings src(srcPath, QSettings::IniFormat);
-    src.sync();
-    if (src.status() != QSettings::NoError || src.allKeys().isEmpty())
+    QTemporaryDir tmpDir;
+    QString stagedPath, stageErr;
+    if (!stageReadableIniCopy(srcPath, tmpDir, &stagedPath, &stageErr)) {
+        qWarning() << "[Context] peekImportConfigPaths staging failed:" << srcPath << stageErr;
         return result;
+    }
+
+    QSettings src(stagedPath, QSettings::IniFormat);
+    src.sync();
+    if (src.status() != QSettings::NoError || src.allKeys().isEmpty()) {
+        qWarning() << "[Context] peekImportConfigPaths parse failed:"
+                   << srcPath << "status=" << src.status() << "keys=" << src.allKeys().size();
+        return result;
+    }
 
     const QString rawSnapshot = src.value(QStringLiteral("snapshotPath")).toString().trimmed();
     const QString rawVideo = src.value(QStringLiteral("videoPath")).toString().trimmed();
@@ -806,17 +1071,46 @@ bool Context::importSettings(const QString &sourceFilePath,
                              const QString &overrideVideoPath)
 {
     QString srcPath = urlToLocalFile(sourceFilePath);
-    if (srcPath.isEmpty() || !QFileInfo::exists(srcPath))
+    if (srcPath.isEmpty() || !QFileInfo::exists(srcPath)) {
+        qWarning() << "[Context] importSettings source missing:" << srcPath;
         return false;
+    }
 
-    QSettings src(srcPath, QSettings::IniFormat);
-    src.sync();
-    if (src.status() != QSettings::NoError)
+    QTemporaryDir tmpDir;
+    QString stagedPath, stageErr;
+    if (!stageReadableIniCopy(srcPath, tmpDir, &stagedPath, &stageErr)) {
+        qWarning() << "[Context] importSettings staging failed:" << srcPath << stageErr;
         return false;
+    }
 
-    const QStringList keys = src.allKeys();
-    if (keys.isEmpty())
-        return false;
+    QList<QPair<QString, QVariant>> entries;
+    QString rawSnapshotPath;
+    QString rawVideoPath;
+    QString rawDownloadTempPath;
+    QString rawCertPath;
+    QString rawKeyPath;
+    {
+        QSettings src(stagedPath, QSettings::IniFormat);
+        src.sync();
+        if (src.status() != QSettings::NoError) {
+            qWarning() << "[Context] importSettings parse failed:" << srcPath << "status=" << src.status();
+            return false;
+        }
+        const QStringList keys = src.allKeys();
+        if (keys.isEmpty()) {
+            qWarning() << "[Context] importSettings source has no keys:" << srcPath;
+            return false;
+        }
+        rawSnapshotPath = src.value(QStringLiteral("snapshotPath")).toString();
+        rawVideoPath = src.value(QStringLiteral("videoPath")).toString();
+        rawDownloadTempPath = src.value(QStringLiteral("downloadTempPath")).toString().trimmed();
+        rawCertPath = src.value(QStringLiteral("RemoteControl/certPath")).toString().trimmed();
+        rawKeyPath = src.value(QStringLiteral("RemoteControl/keyPath")).toString().trimmed();
+        entries.reserve(keys.size());
+        for (const QString &key : keys) {
+            entries.append(qMakePair(key, src.value(key)));
+        }
+    }
 
     QString dstPath = m_config ? m_config->fileName() : QSettings().fileName();
     QFileInfo dstInfo(dstPath);
@@ -847,27 +1141,67 @@ bool Context::importSettings(const QString &sourceFilePath,
     };
 
     const QString finalSnapshotPath = resolveFinalPath(
-        overrideSnapshotPath, src.value(QStringLiteral("snapshotPath")).toString(), defaultPicturesPath());
+        overrideSnapshotPath, rawSnapshotPath, defaultPicturesPath());
     const QString finalVideoPath = resolveFinalPath(
-        overrideVideoPath, src.value(QStringLiteral("videoPath")).toString(), defaultMoviesPath());
+        overrideVideoPath, rawVideoPath, defaultMoviesPath());
 
-    QSettings dst(dstPath, QSettings::IniFormat);
-    for (const QString &key : keys) {
-        // Preserve the currently open optionsWindow (legacy SidebarWindow QSettings category) geometry/visibility
-        if (key.startsWith(QStringLiteral("SidebarWindow/"))) {
-            continue;
+    const bool clearDownloadTempPath = !rawDownloadTempPath.isEmpty()
+        && !isUsableDirectoryPath(rawDownloadTempPath);
+    const bool certInvalid = !rawCertPath.isEmpty()
+        && (!isValidPlatformPath(urlToLocalFile(rawCertPath))
+            || !QFileInfo::exists(urlToLocalFile(rawCertPath)));
+    const bool keyInvalid = !rawKeyPath.isEmpty()
+        && (!isValidPlatformPath(urlToLocalFile(rawKeyPath))
+            || !QFileInfo::exists(urlToLocalFile(rawKeyPath)));
+    const bool clearRemoteCertPair = certInvalid || keyInvalid;
+
+    auto lastStatus = QSettings::NoError;
+    const int maxAttempts = 5;
+    for (int attempt = 1; attempt <= maxAttempts; ++attempt) {
+        QSettings dst(dstPath, QSettings::IniFormat);
+        for (const auto &entry : entries) {
+            const QString &key = entry.first;
+            // Preserve the currently open optionsWindow (legacy SidebarWindow QSettings category) geometry/visibility
+            if (key.startsWith(QStringLiteral("SidebarWindow/"))) {
+                continue;
+            }
+            if (key == QLatin1String("snapshotPath") || key == QLatin1String("videoPath")) {
+                continue;
+            }
+            if (clearDownloadTempPath
+                && (key == QLatin1String("downloadTempPath") || key == QLatin1String("downloadTempMode"))) {
+                continue;
+            }
+            if (clearRemoteCertPair
+                && (key == QLatin1String("RemoteControl/certPath") || key == QLatin1String("RemoteControl/keyPath"))) {
+                continue;
+            }
+            dst.setValue(key, entry.second);
         }
-        if (key == QStringLiteral("snapshotPath") || key == QStringLiteral("videoPath")) {
-            continue;
+        dst.setValue(QStringLiteral("snapshotPath"), finalSnapshotPath);
+        dst.setValue(QStringLiteral("videoPath"), finalVideoPath);
+        if (clearDownloadTempPath) {
+            dst.setValue(QStringLiteral("downloadTempPath"), QString());
+            dst.setValue(QStringLiteral("downloadTempMode"), QStringLiteral("default"));
         }
-        dst.setValue(key, src.value(key));
+        if (clearRemoteCertPair) {
+            dst.setValue(QStringLiteral("RemoteControl/certPath"), QString());
+            dst.setValue(QStringLiteral("RemoteControl/keyPath"), QString());
+        }
+        dst.sync();
+        lastStatus = dst.status();
+        if (lastStatus == QSettings::NoError || lastStatus != QSettings::AccessError) {
+            break;
+        }
+        qWarning() << "[Context] importSettings dst.sync() AccessError on attempt" << attempt
+                   << "of" << maxAttempts << "for" << dstPath << "- retrying...";
+        QThread::msleep(static_cast<unsigned long>(50 * attempt));
     }
-    dst.setValue(QStringLiteral("snapshotPath"), finalSnapshotPath);
-    dst.setValue(QStringLiteral("videoPath"), finalVideoPath);
-    dst.sync();
 
-    if (dst.status() != QSettings::NoError)
+    if (lastStatus != QSettings::NoError) {
+        qWarning() << "[Context] importSettings failed to write" << dstPath << "status=" << lastStatus;
         return false;
+    }
 
     scheduleConfigFileChanged(dstPath);
 
@@ -885,6 +1219,30 @@ QString Context::readLocalFile(const QString &filePath) const
         return QString();
     }
     return QString::fromUtf8(file.readAll());
+}
+
+void Context::setDiagnosticLoggingCallback(std::function<void(bool)> cb)
+{
+    m_diagLogCallback = std::move(cb);
+}
+
+void Context::setDiagnosticLoggingEnabled(bool enabled)
+{
+    if (m_diagLogCallback) {
+        m_diagLogCallback(enabled);
+    }
+}
+
+QVariantMap Context::diagnosticLogInfo() const
+{
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    const QString logPath = QDir(QFileInfo(cfgPath).absolutePath()).filePath(QStringLiteral("log/kvision_diagnostic.log"));
+    const QFileInfo fi(logPath);
+    return QVariantMap{
+        { QStringLiteral("exists"), fi.exists() && fi.isFile() },
+        { QStringLiteral("path"), logPath },
+        { QStringLiteral("sizeBytes"), static_cast<qint64>(fi.exists() && fi.isFile() ? fi.size() : 0) }
+    };
 }
 
 #ifdef __linux__

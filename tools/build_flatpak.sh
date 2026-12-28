@@ -17,11 +17,12 @@ ARCH="$(uname -m)"
 BUILD_DIR="${HOME}/.cache/kvision-flatpak-build"
 REPO_DIR="${HOME}/.cache/kvision-flatpak-repo"
 LINT_DIR="${HOME}/.cache/kvision-flatpak-lint"
+STATE_DIR="${FLATPAK_STATE_DIR:-${HOME}/.cache/kvision-flatpak-state}"
 rm -rf "$BUILD_DIR" "$REPO_DIR" "$LINT_DIR"
-mkdir -p "${HOME}/.cache"
+mkdir -p "${HOME}/.cache" "$STATE_DIR"
 
 echo "[*] Building Flatpak for io.github.arkanista.KVision (${PKG_VERSION}, ${ARCH})..."
-flatpak-builder --user --force-clean --repo="$REPO_DIR" "$BUILD_DIR" \
+flatpak-builder --user --force-clean --state-dir="$STATE_DIR" --repo="$REPO_DIR" "$BUILD_DIR" \
     packaging/flatpak/io.github.arkanista.KVision.yml
 
 echo "[*] Verifying Flatpak RPATH, Hikvision SDK, and bundled FFmpeg 9.1..."
@@ -36,7 +37,14 @@ if echo "$LDD_OUT" | grep -q "not found"; then
     exit 1
 fi
 echo "$LDD_OUT" | grep -Eq "libhcnetsdk\.so => (/app/bin/\.\./|/app/)lib/kvision/libhcnetsdk\.so"
-echo "$LDD_OUT" | grep -Eq "libPlayCtrl\.so => (/app/bin/\.\./|/app/)lib/kvision/libPlayCtrl\.so"
+# libPlayCtrl.so is lazy-loaded via dlopen (src/playctrl_loader.cpp) on Linux, so check it directly instead of kvision's DT_NEEDED.
+PLAYCTRL_LDD="$(flatpak-builder --run "$BUILD_DIR" packaging/flatpak/io.github.arkanista.KVision.yml env LD_LIBRARY_PATH=/app/lib/kvision ldd /app/lib/kvision/libPlayCtrl.so)"
+echo "$PLAYCTRL_LDD" | grep -E "libAudioRender\.so|libSuperRender\.so"
+if echo "$PLAYCTRL_LDD" | grep -q "not found"; then
+    echo "[-] Error: Unresolved shared libraries in libPlayCtrl.so:"
+    echo "$PLAYCTRL_LDD" | grep "not found"
+    exit 1
+fi
 echo "$LDD_OUT" | grep -Eq "libavformat\.so\.63 => /app/lib/libavformat\.so\.63"
 echo "$LDD_OUT" | grep -Eq "libavcodec\.so\.63 => /app/lib/libavcodec\.so\.63"
 flatpak-builder --run "$BUILD_DIR" packaging/flatpak/io.github.arkanista.KVision.yml /app/bin/ffmpeg -hide_banner -decoders | grep -Eq '\bhevc\b'

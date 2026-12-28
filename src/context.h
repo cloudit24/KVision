@@ -10,6 +10,7 @@
 #include <QUrl>
 #include <QFileSystemWatcher>
 #include <QVariant>
+#include <functional>
 
 #include "config.h"
 
@@ -52,7 +53,12 @@ public:
     Q_INVOKABLE void setLanguage(const QString &lang);
     Q_INVOKABLE QString getLanguage() const;
 
-    Q_INVOKABLE void startAuxiliaryProcess();
+    Q_INVOKABLE void startAuxiliaryProcess(int requestedId = 0);
+    Q_INVOKABLE QVariantList savedOpenAuxiliaryIds() const;
+    Q_INVOKABLE void clearSavedOpenAuxiliaryIds();
+    Q_INVOKABLE void prepareForExitOrRestart();
+    Q_INVOKABLE void reportActiveLayout(int layoutIndex, const QString &layoutName, bool fullScreen = false) const;
+    Q_INVOKABLE QVariantList activeWindows() const;
 
     Q_INVOKABLE void trimMemory();
 
@@ -81,6 +87,11 @@ public:
     Q_INVOKABLE void writeSetting(const QString &category, const QString &key, const QVariant &value);
     Q_INVOKABLE bool startCameraDrag(QObject *source, const QString &cameraUrl, const QString &cameraName = QString()) const;
     Q_INVOKABLE void setDragCursorActive(bool active) const;
+    Q_INVOKABLE void setDiagnosticLoggingEnabled(bool enabled);
+    Q_INVOKABLE QVariantMap diagnosticLogInfo() const;
+    static void setDiagnosticLoggingCallback(std::function<void(bool)> cb);
+    Q_INVOKABLE void restartApplication() const;
+    static bool restartRequested();
 
 signals:
     void languageChanged();
@@ -91,6 +102,7 @@ private:
     static void parseCommandLineOptions(const QList<QCommandLineOption> &options);
     static void scheduleConfigFileChanged(const QString &configPath = QString());
     static void installLanguageTranslators(const QString &transFile);
+    static void persistOpenAuxiliaryIds();
 
 private:
     inline static Config *m_config = nullptr;
@@ -104,6 +116,7 @@ private:
     inline static bool m_mockNewVersion = false;
     inline static QString m_mockCurrentVersion;
     inline static bool m_configNotifyPending = false;
+    inline static bool m_isShuttingDown = false;
     inline static QList<QProcess*> m_childProcesses;
     inline static QMap<QProcess*, int> m_childIds; // Track active child process IDs
     inline static QQmlEngine *m_engine = nullptr;
@@ -113,6 +126,7 @@ private:
     inline static QList<Context*> m_instances;
     inline static QString m_language;
     inline static bool m_dragCursorActive = false;
+    inline static std::function<void(bool)> m_diagLogCallback;
 };
 
 #endif // CONTEXT_H

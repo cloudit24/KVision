@@ -22,14 +22,6 @@ FocusScope {
                                               rootWindow.generalSettings.pauseLargeGridsOnArchive &&
                                               activeCameraCount >= rootWindow.generalSettings.pauseLargeGridsThreshold)
 
-    // 0 = automatic, 1 = main, 2 = sub. The camera's own choice wins over the setting for all cameras.
-    function effectiveStreamMode(item) {
-        if (item.streamMode !== 0 || typeof generalSettings === "undefined") {
-            return item.streamMode;
-        }
-        return generalSettings.liveStreamMode === "main" ? 1 : (generalSettings.liveStreamMode === "sub" ? 2 : 0);
-    }
-
     function updateActiveCameraCount() {
         if (!root.model) {
             activeCameraCount = 0;
@@ -44,6 +36,250 @@ FocusScope {
             }
         }
         activeCameraCount = count;
+    }
+
+    function getGridSnapshot() {
+        var cols = (root.size && root.size.width > 0) ? root.size.width : 1;
+        var rows = (root.size && root.size.height > 0) ? root.size.height : 1;
+        var arW = (root.model && root.model.aspectRatio && root.model.aspectRatio.width > 0) ? root.model.aspectRatio.width : 16;
+        var arH = (root.model && root.model.aspectRatio && root.model.aspectRatio.height > 0) ? root.model.aspectRatio.height : 9;
+        var defaultFillMode = (typeof generalSettings !== "undefined" && generalSettings && generalSettings.videoFillMode)
+            ? String(generalSettings.videoFillMode) : "stretch";
+        var cells = [];
+        var total = 0, active = 0, flowing = 0, connecting = 0, error = 0, gpu = 0, cpu = 0, vramMB = 0;
+        if (root.model) {
+            var cnt = root.model.count;
+            for (var i = 0; i < cnt; ++i) {
+                var vItem = root.model.get(i);
+                if (!vItem || vItem.visible === ViewportsLayoutItem.Hidden) continue;
+                total++;
+                var urlStr = String(vItem.url || "").trim();
+                var isEmpty = (urlStr === "");
+                var p = playerPool.activePlayersMap[i];
+                var camName = "";
+                var state = isEmpty ? "empty" : "connecting";
+                var quality = "";
+                var protocol = "";
+                var fps = 0;
+                var bitrate = "";
+                var hw = false;
+                var decoder = "Software";
+                var codec = "";
+                var cellVram = 0;
+                var cellFillMode = defaultFillMode;
+                if (p && p.videoFillMode) {
+                    cellFillMode = String(p.videoFillMode);
+                } else if (vItem.videoFillMode && String(vItem.videoFillMode) !== "") {
+                    cellFillMode = String(vItem.videoFillMode);
+                }
+                if (!isEmpty) {
+                    active++;
+                    if (p) {
+                        camName = String(p.cameraNameInfo || "");
+                        state = String(p.liveStreamState || "connecting");
+                        quality = String(p.liveQuality || "SUB");
+                        protocol = String(p.liveProtocol || "RTSP");
+                        fps = p.liveFps || 0;
+                        bitrate = String(p.liveBitrateText || "");
+                        hw = !!p.activeHwDecoding;
+                        decoder = String(p.activeDecoderName || "Software");
+                        codec = String(p.activeVideoCodec || "");
+                        cellVram = Math.round((p.activeEstimatedVramMB || 0) * 10) / 10;
+                    }
+                    if (state === "flowing") flowing++;
+                    else if (state === "error") error++;
+                    else if (state === "connecting") connecting++;
+                    if (hw) gpu++; else cpu++;
+                    vramMB += cellVram;
+                }
+                cells.push({
+                    index: i,
+                    col: i % cols,
+                    row: Math.floor(i / cols),
+                    colSpan: Math.max(1, vItem.columnSpan || 1),
+                    rowSpan: Math.max(1, vItem.rowSpan || 1),
+                    empty: isEmpty,
+                    cameraName: camName,
+                    state: state,
+                    quality: quality,
+                    protocol: protocol,
+                    fps: fps,
+                    bitrate: bitrate,
+                    hwDecoding: hw,
+                    decoder: decoder,
+                    codec: codec,
+                    vramMB: cellVram,
+                    videoFillMode: cellFillMode
+                });
+            }
+        }
+        var resolvedLayoutName = (root.model && root.model.name) ? String(root.model.name) : "";
+        if (root.model && typeof rootWindow !== "undefined" && rootWindow && rootWindow.formatLayoutViewLabel) {
+            var foundIdx = -1;
+            if (typeof layoutsCollectionModel !== "undefined" && layoutsCollectionModel) {
+                for (var li = 0; li < layoutsCollectionModel.count; ++li) {
+                    if (layoutsCollectionModel.get(li) === root.model) {
+                        foundIdx = li;
+                        break;
+                    }
+                }
+            }
+            resolvedLayoutName = rootWindow.formatLayoutViewLabel(foundIdx, root.model);
+        }
+        return {
+            layoutName: resolvedLayoutName,
+            columns: cols,
+            rows: rows,
+            aspectWidth: arW,
+            aspectHeight: arH,
+            videoFillMode: defaultFillMode,
+            videoDecodingMode: (root.model && root.model.videoDecodingMode) ? String(root.model.videoDecodingMode) : "",
+            summary: {
+                total: total,
+                active: active,
+                flowing: flowing,
+                connecting: connecting,
+                error: error,
+                gpu: gpu,
+                cpu: cpu,
+                vramMB: Math.round(vramMB * 10) / 10
+            },
+            cells: cells
+        };
+    }
+
+    function rebalanceGpuSlots() {
+        if (!root.model || !root.effectiveVisible) {
+            return;
+        }
+        VideoDecoding.refreshStats();
+        var active = VideoDecoding.activeHwDecoders;
+        var max = VideoDecoding.maxHwDecoders;
+        var cnt = root.model.count;
+        if (active < max) {
+            var budget = max - active;
+            var scheduled = 0;
+            for (var i = 0; i < cnt && scheduled < budget; ++i) {
+                var item = root.model.get(i);
+                if (!item || item.visible === ViewportsLayoutItem.Hidden) continue;
+                if (String(item.url || "").trim() === "") continue;
+                var p = playerPool.activePlayersMap[i];
+                if (p && p.effectiveHwAccel === "auto" && !p.activeHwDecoding && typeof p.scheduleGpuUpgrade === "function") {
+                    p.scheduleGpuUpgrade(scheduled * 45);
+                    scheduled++;
+                }
+            }
+        } else if (active > max) {
+            var excess = active - max;
+            var dropped = 0;
+            for (var j = cnt - 1; j >= 0 && dropped < excess; --j) {
+                var itemD = root.model.get(j);
+                if (!itemD || itemD.visible === ViewportsLayoutItem.Hidden) continue;
+                var pd = playerPool.activePlayersMap[j];
+                if (pd && pd.activeHwDecoding && !pd.isFullScreen && typeof pd.scheduleGpuDowngrade === "function") {
+                    pd.scheduleGpuDowngrade(dropped * 30);
+                    dropped++;
+                }
+            }
+        }
+    }
+
+    property int activeSnapshotRequestId: 0
+
+    function captureGridSnapshots(requestId) {
+        if (!root.model || !root.effectiveVisible) {
+            RemoteControl.finishGridSnapshots(requestId);
+            return;
+        }
+        root.activeSnapshotRequestId = requestId;
+        var total = root.model.count;
+        var targets = [];
+        for (var i = 0; i < total; ++i) {
+            var vItem = root.model.get(i);
+            if (!vItem || vItem.visible === ViewportsLayoutItem.Hidden) continue;
+            if (String(vItem.url || "").trim() === "") continue;
+            var p = playerPool.activePlayersMap[i];
+            if (p && typeof p.captureRemoteFrame === "function") {
+                targets.push({ idx: i, player: p });
+            }
+        }
+        if (targets.length === 0) {
+            RemoteControl.finishGridSnapshots(requestId);
+            return;
+        }
+
+        var grabW = 320;
+        var grabH = 180;
+        var jpegQuality = 62;
+        if (targets.length > 36) {
+            grabW = 224;
+            grabH = 126;
+            jpegQuality = 56;
+        } else if (targets.length > 16) {
+            grabW = 280;
+            grabH = 158;
+            jpegQuality = 60;
+        }
+
+        var maxConcurrent = 12;
+        var nextIdx = 0;
+        var inFlight = 0;
+        var remaining = targets.length;
+        var pumping = false;
+        var finished = false;
+
+        function finishIfDone() {
+            if (finished) return;
+            if (root.activeSnapshotRequestId !== requestId) {
+                finished = true;
+                return;
+            }
+            if (remaining <= 0) {
+                finished = true;
+                RemoteControl.finishGridSnapshots(requestId);
+            }
+        }
+
+        function pump() {
+            if (pumping || finished) return;
+            pumping = true;
+            try {
+                while (!finished && inFlight < maxConcurrent && nextIdx < targets.length) {
+                    if (root.activeSnapshotRequestId !== requestId) {
+                        finished = true;
+                        break;
+                    }
+                    var t = targets[nextIdx++];
+                    inFlight++;
+                    (function(target) {
+                        var cbCalled = false;
+                        function onFrame(img) {
+                            if (cbCalled) return;
+                            cbCalled = true;
+                            inFlight--;
+                            if (root.activeSnapshotRequestId === requestId && img) {
+                                RemoteControl.addGridSnapshot(requestId, target.idx, img, grabW, jpegQuality);
+                            }
+                            remaining--;
+                            finishIfDone();
+                            if (!finished && !pumping) {
+                                pump();
+                            }
+                        }
+                        try {
+                            target.player.captureRemoteFrame(onFrame, grabW, grabH);
+                        } catch (e) {
+                            onFrame(null);
+                        }
+                    })(t);
+                }
+            } finally {
+                pumping = false;
+            }
+            finishIfDone();
+        }
+
+        pump();
     }
 
     onModelChanged: updateActiveCameraCount()
@@ -111,6 +347,7 @@ FocusScope {
                 return root.effectiveVisible && itemVis;
             });
             player.index = index;
+            player.activeCameraCountHint = Qt.binding(function() { return root.activeCameraCount; });
             player.color = Qt.binding(function() { return root.color; });
             player.volume = Qt.binding(function() {
                 var vItem = root.model.get(index);
@@ -143,16 +380,41 @@ FocusScope {
                 return vItem ? (vItem.videoFillMode || "") : "";
             });
 
+            player.effectiveHwAccel = Qt.binding(function() {
+                // Touch reactive dependencies explicitly so QML re-evaluates on any setting or probe update
+                var _gm = (typeof generalSettings !== "undefined") ? generalSettings.videoDecodingMode : "cpu";
+                var _mx = (typeof generalSettings !== "undefined") ? generalSettings.maxGpuStreams : 8;
+                var _ax = (typeof generalSettings !== "undefined") ? generalSettings.allowGpuInAuxiliary : false;
+                var _pp = (typeof generalSettings !== "undefined") ? generalSettings.performanceProfile : "normal";
+                var _cnt = root.model ? root.model.count : 0;
+                var _ac = root.activeCameraCount;
+                var _lm = root.model ? root.model.videoDecodingMode : "";
+                var _chk = (typeof VideoDecoding !== "undefined") ? VideoDecoding.checked : false;
+                var _cr = (typeof VideoDecoding !== "undefined") ? VideoDecoding.probeCrashed : false;
+                var _dec = (typeof VideoDecoding !== "undefined") ? VideoDecoding.hardwareDecoder : "";
+                void(_gm); void(_mx); void(_ax); void(_pp); void(_cnt); void(_ac); void(_lm); void(_chk); void(_cr); void(_dec);
+                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.resolveEffectiveHwAccel) {
+                    return rootWindow.resolveEffectiveHwAccel(root.model, viewportItem.fullScreen);
+                }
+                return "none";
+            });
+
             player.source = Qt.binding(function() {
                 var vItem = root.model.get(index);
                 if (!vItem) return "";
                 var d2Failed = viewportItem.d2SecondaryUrlFailed;
-                var streamMode = root.effectiveStreamMode(vItem);
-                if (streamMode === 1) {
+                var gMode = (typeof generalSettings !== "undefined") ? generalSettings.liveStreamMode : "auto";
+                if (vItem.streamMode === 1) {
                     return vItem.url;
-                } else if (streamMode === 2) {
+                } else if (vItem.streamMode === 2) {
                     return (String(vItem.secondaryUrl) !== "" && !d2Failed) ? vItem.secondaryUrl : vItem.url;
-                } else { // Auto (0)
+                } else { // Auto (0): honor global stream mode
+                    if (gMode === "main") {
+                        return vItem.url;
+                    }
+                    if (gMode === "sub") {
+                        return (String(vItem.secondaryUrl) !== "" && !d2Failed) ? vItem.secondaryUrl : vItem.url;
+                    }
                     if (!player.isOneToOne && (root.size.width > 1 || root.size.height > 1) && !viewportItem.fullScreen && String(vItem.secondaryUrl) !== "" && !d2Failed) {
                         return vItem.secondaryUrl;
                     }
@@ -167,10 +429,16 @@ FocusScope {
                 var urlStr = String(vItem.url);
                 var isHik = urlStr.indexOf("hikvision://") === 0;
                 var canUseSub = (isHik && !d2Failed) || (String(vItem.secondaryUrl) !== "" && !d2Failed);
-                var streamMode = root.effectiveStreamMode(vItem);
-                if (streamMode === 1) {
+                var gMode = (typeof generalSettings !== "undefined") ? generalSettings.liveStreamMode : "auto";
+                if (vItem.streamMode === 1) {
                     return false;
-                } else if (streamMode === 2) {
+                } else if (vItem.streamMode === 2) {
+                    return canUseSub;
+                }
+                if (gMode === "main") {
+                    return false;
+                }
+                if (gMode === "sub") {
                     return canUseSub;
                 }
                 if (player.isOneToOne) {
@@ -256,6 +524,8 @@ FocusScope {
                 player.volume = 0;
                 player.avOptions = ({});
                 player.viewportVideoFillMode = "";
+                player.effectiveHwAccel = "none";
+                player._lastAppliedHwAccel = "none";
                 player.source = "";
                 player.isSubStream = false;
                 player.scale = 1.0;

@@ -18,10 +18,19 @@ ApplicationWindow {
 
     title: (Context.isAuxiliary ? qsTr("LNG_00018") : qsTr("LNG_00003")) + AppInfo.nameSuffix + " " + Qt.application.version
 
-    visible: true
-    visibility: Context.config.fullScreen ? Window.FullScreen : Window.Windowed
+    visible: false
+    property bool placementRestored: false
+    property string lastHandledPlacementResetEpoch: String(Context.readSetting("", "placementResetEpoch", "") || "")
+    readonly property string windowPlacementCategory: Context.isAuxiliary ? ("AuxiliaryWindow_" + Context.auxiliaryId) : "RootWindow"
+
+    WindowVisibilityWatcher {
+        id: windowVisibilityWatcher
+        target: rootWindow
+        enabled: rootWindow.isStartupComplete && generalSettings.pauseRenderWhenMinimized
+    }
 
     property bool isWindowMinimized: rootWindow.visibility === Window.Minimized
+    readonly property bool isEffectivelyMinimized: windowVisibilityWatcher.paused
     property int lastNonMinimizedVisibility: Window.Windowed
     property bool closeAccepted: false
     property string lastLoadedModelsJson: ""
@@ -86,13 +95,20 @@ ApplicationWindow {
     }
 
     onVisibilityChanged: {
+        if (!placementRestored) {
+            return;
+        }
         if (visibility === Window.Minimized) {
             isWindowMinimized = true;
             return;
         }
 
         if (isWindowMinimized) {
-            return;
+            if (!Context.config.fullScreen) {
+                isWindowMinimized = false;
+            } else {
+                return;
+            }
         }
 
         if (visibility === Window.FullScreen) {
@@ -103,11 +119,17 @@ ApplicationWindow {
                 Context.config.fullScreen = false;
             }
         }
+        if (placementRestored && generalSettings.rememberWindowPlacement) {
+            savePlacementTimer.restart();
+        }
     }
 
     Connections {
         target: Context.config
         function onFullScreenChanged() {
+            if (!rootWindow.placementRestored) {
+                return;
+            }
             if (Context.config.fullScreen) {
                 rootWindow.visibility = Window.FullScreen;
             } else {
@@ -116,25 +138,79 @@ ApplicationWindow {
         }
     }
 
-    width: rootWindowSettings.width
-    height: rootWindowSettings.height
+    Connections {
+        target: WindowPlacement
+        function onPlacementSettled(win, finalState) {
+            if (win !== rootWindow) {
+                return;
+            }
+            Context.config.fullScreen = (finalState === "fullscreen");
+            rootWindow.lastNonMinimizedVisibility = (finalState === "maximized") ? Window.Maximized : Window.Windowed;
+            rootWindow.placementRestored = true;
+        }
+    }
+
+    width: 1328
+    height: 720
 
     // Right-to-left User Interfaces support
     LayoutMirroring.enabled: Qt.application.layoutDirection == Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
-    Binding {
-        target: rootWindowSettings
-        property: "width"
-        value: rootWindow.width
-        when: !Context.config.fullScreen
+    Timer {
+        id: savePlacementTimer
+        interval: 350
+        repeat: false
+        onTriggered: {
+            if (rootWindow.placementRestored && generalSettings.rememberWindowPlacement) {
+                WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+            }
+        }
     }
-
-    Binding {
-        target: rootWindowSettings
-        property: "height"
-        value: rootWindow.height
-        when: !Context.config.fullScreen
+    Timer {
+        id: restoreAuxWindowsTimer
+        interval: 250
+        repeat: false
+        onTriggered: {
+            if (Context.isAuxiliary || !generalSettings.rememberWindowPlacement) {
+                return;
+            }
+            var savedIds = Context.savedOpenAuxiliaryIds();
+            var limit = Math.max(0, Math.min(3, generalSettings.auxiliaryLimit));
+            var spawned = 0;
+            for (var i = 0; i < savedIds.length && spawned < limit; ++i) {
+                var auxId = parseInt(savedIds[i], 10);
+                if (!isNaN(auxId) && auxId >= 1 && auxId <= 3) {
+                    Context.startAuxiliaryProcess(auxId);
+                    spawned++;
+                }
+            }
+        }
+    }
+    onXChanged: {
+        if (placementRestored && generalSettings.rememberWindowPlacement) {
+            savePlacementTimer.restart();
+        }
+    }
+    onYChanged: {
+        if (placementRestored && generalSettings.rememberWindowPlacement) {
+            savePlacementTimer.restart();
+        }
+    }
+    onScreenChanged: {
+        if (placementRestored && generalSettings.rememberWindowPlacement) {
+            savePlacementTimer.restart();
+        }
+    }
+    onWidthChanged: {
+        if (placementRestored && generalSettings.rememberWindowPlacement) {
+            savePlacementTimer.restart();
+        }
+    }
+    onHeightChanged: {
+        if (placementRestored && generalSettings.rememberWindowPlacement) {
+            savePlacementTimer.restart();
+        }
     }
 
     property string hikvisionRecordersJson: Context.readSetting("Hikvision", "recordersJson", "[]")
@@ -148,6 +224,9 @@ ApplicationWindow {
         HikvisionISAPI.clearPtzCapabilityCache();
         NvrStatusManager.onRecordersChanged(hikvisionRecordersJson);
         Qt.callLater(rootWindow.rebuildTopBarEntries);
+        if (rootWindow.isStartupComplete) {
+            rootWindow.reportCurrentWindowLayout();
+        }
     }
     property alias viewGroupOrderJson: layoutsCollectionSettings.groupOrder
     property alias viewGroupMetaJson: layoutsCollectionSettings.groupMeta
@@ -155,6 +234,7 @@ ApplicationWindow {
     property alias layoutIndex: stackLayout.currentIndex
     property alias generalSettings: generalSettings
     property alias viewSettings: viewSettings
+    property alias remoteSettings: remoteSettings
     property alias layoutsCollectionModel: layoutsCollectionModel
     property var auxWindowsList: []
     property var activeLayoutWindow: rootWindow
@@ -287,39 +367,8 @@ ApplicationWindow {
         }
     }
 
-    // Same stream for every camera ("auto" | "main" | "sub"): drops the choices made per camera.
-    function setLiveStreamModeForAll(mode) {
-        generalSettings.liveStreamMode = mode;
-        Context.writeSetting("", "liveStreamMode", mode);
-        for (var i = 0; i < layoutsCollectionModel.count; ++i) {
-            var layout = layoutsCollectionModel.get(i);
-            for (var j = 0; layout && j < layout.count; ++j) {
-                var item = layout.get(j);
-                if (item && item.streamMode !== 0) {
-                    item.streamMode = 0;
-                }
-            }
-        }
-    }
-
-    function checkForUpdates(isManual) {
-        if (Context.mockNewVersion) {
-            hasNewVersion = true;
-            newVersionString = "v9.9.9 (MOCK)";
-            newVersionUrl = releasesPageUrl;
-            updateCheckStatus = "available";
-            isCheckingUpdates = false;
-            return;
-        }
-        if (!isManual && !Context.mockCurrentVersion && (Context.isAuxiliary || Context.isFlatpak || !generalSettings.checkForUpdatesEnabled)) {
-            return;
-        }
-        if (isCheckingUpdates) {
-            return;
-        }
-        isCheckingUpdates = true;
-        updateCheckStatus = "checking";
-
+    // The releases of this edition, used unless a custom update channel is set.
+    function checkEditionReleases() {
         var xhr = new XMLHttpRequest();
         xhr.open("GET", "https://api.github.com/repos/" + AppInfo.repository + "/releases?per_page=30", true);
         xhr.setRequestHeader("Accept", "application/vnd.github+json");
@@ -328,6 +377,7 @@ ApplicationWindow {
                 return;
             }
             isCheckingUpdates = false;
+            lastUpdateCheckMs = Date.now();
             try {
                 if (xhr.status !== 200) {
                     throw new Error("HTTP " + xhr.status);
@@ -341,93 +391,165 @@ ApplicationWindow {
         xhr.send();
     }
 
-    // Web remote control (main window only). The password itself is never stored, only its hash.
-    readonly property QtObject remoteSettings: QtObject {
-        property int port: Number(Context.readSetting("Remote", "port", 8787))
-        property string username: String(Context.readSetting("Remote", "username", ""))
-        property string passwordHash: String(Context.readSetting("Remote", "passwordHash", ""))
+    function effectiveCurrentVersion() {
+        var mocked = String(Context.mockCurrentVersion || "").trim();
+        return mocked !== "" ? mocked : String(Qt.application.version || "0.0.0");
     }
 
-    function enableRemoteControl(username, password, port) {
-        var hash = password !== "" ? RemoteControl.hashPassword(username, password) : remoteSettings.passwordHash;
-        if (!RemoteControl.start(port, username, hash)) {
+    function isValidUpdateChannel(raw) {
+        var ch = String(raw || "").trim();
+        if (ch === "") return true;
+        if (/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(ch)) return true;
+        if (ch.indexOf("https://") === 0 && ch.length > 10) return true;
+        return false;
+    }
+
+    function setUpdateChannel(raw) {
+        var ch = String(raw || "").trim();
+        if (!isValidUpdateChannel(ch)) {
             return false;
         }
-        remoteSettings.username = username;
-        remoteSettings.passwordHash = hash;
-        remoteSettings.port = port;
-        Context.writeSetting("Remote", "username", username);
-        Context.writeSetting("Remote", "passwordHash", hash);
-        Context.writeSetting("Remote", "port", port);
-        Context.writeSetting("Remote", "enabled", true);
-        SystemInstaller.setRemotePort(port, true);
+        generalSettings.updateChannel = ch;
+        Context.writeSetting("", "updateChannel", ch);
         return true;
     }
 
-    function disableRemoteControl() {
-        RemoteControl.stop();
-        Context.writeSetting("Remote", "enabled", false);
-        SystemInstaller.setRemotePort(remoteSettings.port, false);
-    }
-
-    function remoteStatus() {
-        var layouts = [];
-        for (var i = 0; i < layoutsCollectionModel.count; ++i) {
-            if (isLayoutIndexVisible(i)) {
-                layouts.push({ index: i, name: formatLayoutViewLabel(i, layoutsCollectionModel.get(i)) });
-            }
+    function resolveUpdateChannelEndpoints() {
+        var ch = String(generalSettings.updateChannel || "").trim();
+        if (ch === "") {
+            ch = AppInfo.repository;
+        }
+        if (ch.indexOf("https://") === 0) {
+            return {
+                versionJsonUrl: ch,
+                legacyApiUrl: "",
+                defaultReleaseUrl: ch
+            };
         }
         return {
-            name: qsTr("LNG_00003") + AppInfo.nameSuffix,
-            version: String(Qt.application.version).split(" ")[0] + "-" + AppInfo.edition.toLowerCase() + "." + AppInfo.release,
-            updateText: hasNewVersion ? qsTr("LNG_S0081").arg(newVersionString) : (updateCheckStatus === "up_to_date" ? qsTr("LNG_S0082") : ""),
-            layouts: layouts,
-            currentLayout: stackLayout.currentIndex,
-            streamMode: generalSettings.liveStreamMode,
-            fullScreen: Context.config.fullScreen,
-            labels: {
-                layouts: qsTr("LNG_S0070"), streams: qsTr("LNG_S0071"), program: qsTr("LNG_S0072"),
-                auto: qsTr("LNG_S0073"), main: qsTr("LNG_S0074"), sub: qsTr("LNG_S0075"),
-                fullScreen: qsTr("LNG_S0076"), checkUpdates: qsTr("LNG_S0077"), restart: qsTr("LNG_S0078"),
-                restartConfirm: qsTr("LNG_S0079"), offline: qsTr("LNG_S0080")
-            }
+            versionJsonUrl: "https://github.com/" + ch + "/releases/latest/download/version.json",
+            legacyApiUrl: "https://api.github.com/repos/" + ch + "/releases/latest",
+            defaultReleaseUrl: "https://github.com/" + ch + "/releases/latest"
         };
     }
 
-    Connections {
-        target: RemoteControl
-        function onStatusRequested() {
-            RemoteControl.setStatus(rootWindow.remoteStatus());
+    function applyUpdateCheckResult(latestVersion, releaseUrl) {
+        var latest = String(latestVersion || "").trim();
+        if (latest === "") {
+            return false;
         }
-        function onCommandReceived(name, value) {
-            if (name === "layout" && /^\d+$/.test(value) && rootWindow.isLayoutIndexVisible(Number(value))) {
-                stackLayout.currentIndex = Number(value);
-            } else if (name === "stream" && ["auto", "main", "sub"].indexOf(value) >= 0) {
-                rootWindow.setLiveStreamModeForAll(value);
-            } else if (name === "fullscreen") {
-                Context.config.fullScreen = value === "on";
-            } else if (name === "check-updates") {
-                rootWindow.checkForUpdates(true);
-            } else if (name === "restart") {
-                rootWindow.restartApplication();
+        var endpoints = resolveUpdateChannelEndpoints();
+        var current = effectiveCurrentVersion();
+        var cmp = compareVersions(latest, current);
+        if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
+            console.log("[Update] latest:", latest, "current:", current, "cmp:", cmp);
+        }
+        if (cmp > 0) {
+            hasNewVersion = true;
+            newVersionString = latest;
+            var url = String(releaseUrl || "").trim();
+            newVersionUrl = /^https?:\/\//i.test(url) ? url : endpoints.defaultReleaseUrl;
+            updateCheckStatus = "available";
+        } else {
+            hasNewVersion = false;
+            newVersionString = "";
+            newVersionUrl = endpoints.defaultReleaseUrl;
+            updateCheckStatus = "up_to_date";
+        }
+        isCheckingUpdates = false;
+        lastUpdateCheckMs = Date.now();
+        return true;
+    }
+
+    // Legacy fallback to GitHub Releases REST API — keep for ~3 releases for backwards compatibility
+    function checkForUpdatesLegacy(isManual) {
+        var endpoints = resolveUpdateChannelEndpoints();
+        if (endpoints.legacyApiUrl === "") {
+            updateCheckStatus = "error";
+            isCheckingUpdates = false;
+            lastUpdateCheckMs = Date.now();
+            return;
+        }
+        if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
+            console.log("[Update] Falling back to legacy GitHub Releases API check:", endpoints.legacyApiUrl);
+        }
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", endpoints.legacyApiUrl, true);
+        xhr.setRequestHeader("Accept", "application/vnd.github+json");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        if (!applyUpdateCheckResult(response.tag_name, response.html_url)) {
+                            updateCheckStatus = "error";
+                            isCheckingUpdates = false;
+                            lastUpdateCheckMs = Date.now();
+                        }
+                    } catch (e) {
+                        console.error("[Update] Failed to parse legacy GitHub API update response:", e);
+                        updateCheckStatus = "error";
+                        isCheckingUpdates = false;
+                        lastUpdateCheckMs = Date.now();
+                    }
+                } else {
+                    if (Context.mockCurrentVersion !== "" || Context.enableLogs || isManual) {
+                        console.log("[Update] Legacy GitHub API check failed with HTTP status:", xhr.status);
+                    }
+                    updateCheckStatus = "error";
+                    isCheckingUpdates = false;
+                    lastUpdateCheckMs = Date.now();
+                }
             }
-        }
+        };
+        xhr.send();
     }
 
-    function startRemoteControlIfEnabled() {
-        if (!Context.isAuxiliary && String(Context.readSetting("Remote", "enabled", false)) === "true") {
-            RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash);
+    function checkForUpdates(isManual) {
+        var endpoints = resolveUpdateChannelEndpoints();
+        if (Context.mockNewVersion) {
+            hasNewVersion = true;
+            newVersionString = "v9.9.9 (MOCK)";
+            newVersionUrl = endpoints.defaultReleaseUrl;
+            updateCheckStatus = "available";
+            isCheckingUpdates = false;
+            return;
         }
-    }
+        if (!isManual && !Context.mockCurrentVersion && (Context.isAuxiliary || Context.isFlatpak || !generalSettings.checkForUpdatesEnabled)) {
+            return;
+        }
+        if (isCheckingUpdates) {
+            return;
+        }
+        isCheckingUpdates = true;
+        updateCheckStatus = "checking";
+        if (String(generalSettings.updateChannel || "").trim() === "") {
+            checkEditionReleases();
+            return;
+        }
 
-    // Saves everything and starts the (updated) program again.
-    function restartApplication() {
-        if (!Context.isAuxiliary && !rootWindow.isSyncing) {
-            rootWindow.flushSettingsToDisk();
-        }
-        SystemInstaller.relaunchAfterExit();
-        rootWindow.closeAccepted = true;
-        Qt.quit();
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", endpoints.versionJsonUrl, true);
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        var latestVersion = response.tag || response.version || response.tag_name || "";
+                        var relUrl = response.releaseUrl || response.html_url || endpoints.defaultReleaseUrl;
+                        if (applyUpdateCheckResult(latestVersion, relUrl)) {
+                            return;
+                        }
+                    } catch (e) {
+                        console.warn("[Update] Failed to parse version.json, trying legacy API fallback:", e);
+                    }
+                } else if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
+                    console.log("[Update] version.json returned HTTP", xhr.status, "- trying legacy API fallback");
+                }
+                checkForUpdatesLegacy(isManual);
+            }
+        };
+        xhr.send();
     }
 
     Timer {
@@ -466,6 +588,8 @@ ApplicationWindow {
         property string downloadTempPath: ""
         property bool disableAudio: false
         property int auxiliaryLimit: 1
+        property bool rememberWindowPlacement: true
+        property bool rememberAuxiliaryLayouts: true
         property int playbackOffsetSeconds: 120
         property int playbackTimelineHours: 2
         property bool pauseLargeGridsOnArchive: false
@@ -476,10 +600,1017 @@ ApplicationWindow {
         property string videoFillMode: "fill"   // "fill" | "fit" | "stretch"
         property bool preventSleep: true
         property bool preventScreenBlanking: true
-        property string videoDecoding: "auto"   // "auto" (GPU when available) | "cpu"
-        property string liveStreamMode: "auto"  // "auto" | "main" | "sub", for cameras without their own choice
+        // GPU hardware decoding: strictly opt-in ("cpu" default so upgrades never change existing behavior)
+        property string videoDecodingMode: "cpu" // "cpu" | "auto"
+        property int maxGpuStreams: 8            // Auto-mode layout camera threshold
+        property int maxGpuSlots: 8              // Hard concurrent GPU decoder slot cap in C++
+        onMaxGpuSlotsChanged: {
+            if (rootWindow.isStartupComplete) {
+                gpuSlotRebalanceTimer.restart();
+            }
+        }
+        property bool allowGpuInAuxiliary: false
+        // Performance profile for weaker machines (independent of CPU/GPU decoding!)
+        property string performanceProfile: "normal" // "normal" | "eco" | "ultra_eco"
+        property int ecoMaxFps: 12                   // Configurable grid FPS cap in Eco mode (5/8/10/12/15)
+        property bool pauseRenderWhenMinimized: false
+        // Global live stream preference for viewports with streamMode === 0 (Auto)
+        property string liveStreamMode: "auto"   // "auto" | "main" | "sub"
+        // Custom update channel ("" = the releases of this edition)
+        property string updateChannel: ""
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
+    }
+
+    Settings {
+        id: remoteSettings
+        fileName: Context.config.fileName
+        category: "RemoteControl"
+        property bool enabled: false
+        property string username: ""
+        property string password: ""
+        property string passwordHash: ""
+        property int port: 8787
+        property bool useHttps: true
+        property string certPath: ""
+        property string keyPath: ""
+        property string stationName: ""
+        property bool allowPrivateNetworks: true
+        property bool allowLoopback: true
+        property string allowedIps: ""
+        property string blockedIps: ""
+        property int auditLogRetentionDays: 30
+
+        Component.onCompleted: rootWindow.loadRemoteSettings()
+    }
+
+    function computeLayoutActiveCameraCount(layoutModel) {
+        if (!layoutModel) {
+            return 0;
+        }
+        var total = (typeof layoutModel.count === "function")
+            ? layoutModel.count()
+            : Number(layoutModel.count || 0);
+        if (isNaN(total) || total <= 0) {
+            return 0;
+        }
+        var active = 0;
+        for (var i = 0; i < total; ++i) {
+            var item = layoutModel.get(i);
+            if (!item) continue;
+            if (item.visible === ViewportsLayoutItem.Hidden) continue;
+            if (String(item.url || "").trim() !== "") {
+                active++;
+            }
+        }
+        return active;
+    }
+
+    function maybeStartGpuProbe() {
+        if (VideoDecoding.checked || VideoDecoding.checking || VideoDecoding.probeCrashed) {
+            return;
+        }
+        if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
+            return;
+        }
+        var needsProbe = (generalSettings.videoDecodingMode === "auto");
+        if (!needsProbe) {
+            for (var gi = 0; gi < layoutsCollectionModel.count; ++gi) {
+                var gm = layoutsCollectionModel.get(gi);
+                if (gm && gm.videoDecodingMode === "gpu") {
+                    needsProbe = true;
+                    break;
+                }
+            }
+        }
+        if (needsProbe) {
+            VideoDecoding.check();
+        }
+    }
+
+    function reportCurrentWindowLayout() {
+        var idx = stackLayout.currentIndex;
+        var name = "";
+        if (idx >= 0 && idx < layoutsCollectionModel.count) {
+            var m = layoutsCollectionModel.get(idx);
+            if (m) {
+                name = rootWindow.formatLayoutViewLabel(idx, m);
+            }
+        }
+        Context.reportActiveLayout(idx, name, Context.config.fullScreen);
+    }
+
+    Connections {
+        target: Context.config
+        function onFullScreenChanged() {
+            if (rootWindow.isStartupComplete) {
+                rootWindow.reportCurrentWindowLayout();
+            }
+        }
+    }
+
+    function resolveEffectiveHwAccel(layoutModel, isFullScreen) {
+        if (VideoDecoding.probeCrashed) {
+            return "none";
+        }
+        var layoutMode = (layoutModel && layoutModel.videoDecodingMode) ? String(layoutModel.videoDecodingMode) : "";
+        if (layoutMode === "cpu") {
+            return "none";
+        }
+        if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
+            return "none";
+        }
+        var count = computeLayoutActiveCameraCount(layoutModel);
+        if (!isFullScreen && generalSettings.performanceProfile === "ultra_eco" && count > 4) {
+            return "none";
+        }
+        if (layoutMode === "gpu") {
+            if (!VideoDecoding.checked && !VideoDecoding.checking) {
+                VideoDecoding.check();
+            }
+            return (VideoDecoding.checked && VideoDecoding.hardwareDecoder !== "") ? "auto" : "none";
+        }
+        if (generalSettings.videoDecodingMode !== "auto") {
+            return "none";
+        }
+        if (!isFullScreen && count > generalSettings.maxGpuStreams) {
+            return "none";
+        }
+        if (!VideoDecoding.checked && !VideoDecoding.checking) {
+            VideoDecoding.check();
+        }
+        return (VideoDecoding.checked && VideoDecoding.hardwareDecoder !== "") ? "auto" : "none";
+    }
+
+    function setLiveStreamModeForAll(mode) {
+        if (mode !== "main" && mode !== "sub") {
+            mode = "auto";
+        }
+        generalSettings.liveStreamMode = mode;
+        Context.writeSetting("", "liveStreamMode", mode);
+        // Same stream for every camera: drops the choices made per camera.
+        for (var i = 0; i < layoutsCollectionModel.count; ++i) {
+            var layout = layoutsCollectionModel.get(i);
+            for (var j = 0; layout && j < layout.count; ++j) {
+                var item = layout.get(j);
+                if (item && item.streamMode !== 0) {
+                    item.streamMode = 0;
+                }
+            }
+        }
+    }
+
+    // KVision (Station) 3.2.0 kept these settings under other names: carry them over once.
+    function migrateStationSettings() {
+        if (Context.isAuxiliary || String(Context.readSetting("Remote", "migrated", "")) !== "") {
+            return;
+        }
+        Context.writeSetting("Remote", "migrated", "yes");
+        if (String(Context.readSetting("", "videoDecodingMode", "")) === "" && String(Context.readSetting("", "videoDecoding", "")) === "auto") {
+            Context.writeSetting("", "videoDecodingMode", "auto");
+        }
+        var hash = String(Context.readSetting("Remote", "passwordHash", ""));
+        if (hash !== "" && String(Context.readSetting("RemoteControl", "passwordHash", "")) === "") {
+            Context.writeSetting("RemoteControl", "username", Context.readSetting("Remote", "username", ""));
+            Context.writeSetting("RemoteControl", "passwordHash", hash);
+            Context.writeSetting("RemoteControl", "port", Context.readSetting("Remote", "port", 8787));
+            Context.writeSetting("RemoteControl", "enabled", Context.readSetting("Remote", "enabled", false));
+        }
+    }
+
+    function loadRemoteSettings() {
+        var rawEnabled = Context.readSetting("RemoteControl", "enabled", false);
+        var diskEnabled = (rawEnabled === true || String(rawEnabled).toLowerCase() === "true");
+        if (remoteSettings.enabled !== diskEnabled) {
+            remoteSettings.enabled = diskEnabled;
+        }
+        var diskUser = String(Context.readSetting("RemoteControl", "username", "") || "");
+        if (remoteSettings.username !== diskUser) {
+            remoteSettings.username = diskUser;
+        }
+        var diskPass = String(Context.readSetting("RemoteControl", "password", "") || "");
+        if (remoteSettings.password !== diskPass) {
+            remoteSettings.password = diskPass;
+        }
+        var diskHash = String(Context.readSetting("RemoteControl", "passwordHash", "") || "");
+        if (remoteSettings.passwordHash !== diskHash) {
+            remoteSettings.passwordHash = diskHash;
+        }
+        var diskPort = parseInt(Context.readSetting("RemoteControl", "port", 8787), 10);
+        if (isNaN(diskPort) || diskPort < 1024 || diskPort > 65535) {
+            diskPort = 8787;
+        }
+        if (remoteSettings.port !== diskPort) {
+            remoteSettings.port = diskPort;
+        }
+        var rawHttps = Context.readSetting("RemoteControl", "useHttps", true);
+        var diskHttps = (rawHttps === undefined || rawHttps === null || String(rawHttps) === "")
+            ? true
+            : (rawHttps === true || String(rawHttps).toLowerCase() === "true");
+        if (remoteSettings.useHttps !== diskHttps) {
+            remoteSettings.useHttps = diskHttps;
+        }
+        var diskCert = String(Context.readSetting("RemoteControl", "certPath", "") || "");
+        if (remoteSettings.certPath !== diskCert) {
+            remoteSettings.certPath = diskCert;
+        }
+        var diskKey = String(Context.readSetting("RemoteControl", "keyPath", "") || "");
+        if (remoteSettings.keyPath !== diskKey) {
+            remoteSettings.keyPath = diskKey;
+        }
+        var diskStation = String(Context.readSetting("RemoteControl", "stationName", "") || "");
+        if (remoteSettings.stationName !== diskStation) {
+            remoteSettings.stationName = diskStation;
+        }
+        var rawAllowPriv = Context.readSetting("RemoteControl", "allowPrivateNetworks", true);
+        var diskAllowPriv = (rawAllowPriv === undefined || rawAllowPriv === null || String(rawAllowPriv) === "")
+            ? true
+            : (rawAllowPriv === true || String(rawAllowPriv).toLowerCase() === "true");
+        if (remoteSettings.allowPrivateNetworks !== diskAllowPriv) {
+            remoteSettings.allowPrivateNetworks = diskAllowPriv;
+        }
+        var rawAllowLoop = Context.readSetting("RemoteControl", "allowLoopback", true);
+        var diskAllowLoop = (rawAllowLoop === undefined || rawAllowLoop === null || String(rawAllowLoop) === "")
+            ? true
+            : (rawAllowLoop === true || String(rawAllowLoop).toLowerCase() === "true");
+        if (remoteSettings.allowLoopback !== diskAllowLoop) {
+            remoteSettings.allowLoopback = diskAllowLoop;
+        }
+        var diskAllowedIps = String(Context.readSetting("RemoteControl", "allowedIps", "") || "");
+        if (remoteSettings.allowedIps !== diskAllowedIps) {
+            remoteSettings.allowedIps = diskAllowedIps;
+        }
+        var diskBlockedIps = String(Context.readSetting("RemoteControl", "blockedIps", "") || "");
+        if (remoteSettings.blockedIps !== diskBlockedIps) {
+            remoteSettings.blockedIps = diskBlockedIps;
+        }
+        RemoteControl.setAccessPolicy(diskAllowPriv, diskAllowLoop, diskAllowedIps, diskBlockedIps);
+        var rawRetention = Context.readSetting("RemoteControl", "auditLogRetentionDays", -1);
+        var diskRetention = parseInt(rawRetention, 10);
+        if (isNaN(diskRetention) || diskRetention < 1) {
+            diskRetention = 30;
+            Context.writeSetting("RemoteControl", "auditLogRetentionDays", 30);
+        } else if (diskRetention > 3650) {
+            diskRetention = 3650;
+        }
+        if (remoteSettings.auditLogRetentionDays !== diskRetention) {
+            remoteSettings.auditLogRetentionDays = diskRetention;
+        }
+        RemoteControl.setAuditLogRetentionDays(diskRetention);
+    }
+
+    function saveRemoteStationName(name) {
+        var trimmed = String(name || "").trim();
+        remoteSettings.stationName = trimmed;
+        Context.writeSetting("RemoteControl", "stationName", trimmed);
+    }
+
+    function saveRemoteAccessPolicy(allowPrivate, allowLoopback, allowRules, blockRules) {
+        var priv = !!allowPrivate;
+        var loop = !!allowLoopback;
+        var aRules = String(allowRules || "");
+        var bRules = String(blockRules || "");
+        remoteSettings.allowPrivateNetworks = priv;
+        remoteSettings.allowLoopback = loop;
+        remoteSettings.allowedIps = aRules;
+        remoteSettings.blockedIps = bRules;
+        Context.writeSetting("RemoteControl", "allowPrivateNetworks", priv);
+        Context.writeSetting("RemoteControl", "allowLoopback", loop);
+        Context.writeSetting("RemoteControl", "allowedIps", aRules);
+        Context.writeSetting("RemoteControl", "blockedIps", bRules);
+        RemoteControl.setAccessPolicy(priv, loop, aRules, bRules);
+    }
+
+    function saveRemoteFormDraft(username, password, port, useHttps, certPath, keyPath) {
+        var u = String(username || "").trim();
+        var pw = String(password || "");
+        var tls = (useHttps === undefined) ? true : !!useHttps;
+        var cp = String(certPath || "").trim();
+        var kp = String(keyPath || "").trim();
+        var p = parseInt(port, 10);
+
+        if (u !== remoteSettings.username) {
+            remoteSettings.passwordHash = "";
+            Context.writeSetting("RemoteControl", "passwordHash", "");
+        }
+        remoteSettings.username = u;
+        remoteSettings.password = pw;
+        remoteSettings.useHttps = tls;
+        remoteSettings.certPath = cp;
+        remoteSettings.keyPath = kp;
+        Context.writeSetting("RemoteControl", "username", u);
+        Context.writeSetting("RemoteControl", "password", pw);
+        Context.writeSetting("RemoteControl", "useHttps", tls);
+        Context.writeSetting("RemoteControl", "certPath", cp);
+        Context.writeSetting("RemoteControl", "keyPath", kp);
+
+        if (!isNaN(p) && p >= 1024 && p <= 65535) {
+            remoteSettings.port = p;
+            Context.writeSetting("RemoteControl", "port", p);
+        }
+    }
+
+    function enableRemoteControl(username, password, port, useHttps, certPath, keyPath) {
+        var u = String(username || "").trim();
+        var pw = String(password || "");
+        var p = parseInt(port, 10);
+        var tls = (useHttps === undefined) ? true : !!useHttps;
+        var cp = String(certPath || "").trim();
+        var kp = String(keyPath || "").trim();
+        if (u === "" || isNaN(p) || p < 1024 || p > 65535) {
+            return false;
+        }
+        var hash = remoteSettings.passwordHash;
+        if (pw !== "" || u !== remoteSettings.username) {
+            if (pw.length < 8) {
+                return false;
+            }
+            hash = RemoteControl.hashPassword(u, pw);
+        }
+        if (hash.length !== 32) {
+            return false;
+        }
+        if (!RemoteControl.start(p, u, hash, tls, cp, kp)) {
+            return false;
+        }
+        remoteSettings.username = u;
+        if (pw !== "") {
+            remoteSettings.password = pw;
+        }
+        remoteSettings.passwordHash = hash;
+        remoteSettings.port = p;
+        remoteSettings.useHttps = tls;
+        remoteSettings.certPath = cp;
+        remoteSettings.keyPath = kp;
+        remoteSettings.enabled = true;
+        Context.writeSetting("RemoteControl", "username", u);
+        Context.writeSetting("RemoteControl", "password", remoteSettings.password);
+        Context.writeSetting("RemoteControl", "passwordHash", hash);
+        Context.writeSetting("RemoteControl", "port", p);
+        Context.writeSetting("RemoteControl", "useHttps", tls);
+        Context.writeSetting("RemoteControl", "certPath", cp);
+        Context.writeSetting("RemoteControl", "keyPath", kp);
+        Context.writeSetting("RemoteControl", "enabled", true);
+        SystemInstaller.setRemotePort(p, true);
+        return true;
+    }
+
+    function disableRemoteControl() {
+        RemoteControl.stop();
+        remoteSettings.enabled = false;
+        Context.writeSetting("RemoteControl", "enabled", false);
+        SystemInstaller.setRemotePort(remoteSettings.port, false);
+    }
+
+    property bool remoteStatsActive: false
+    property double lastUpdateCheckMs: 0
+    onRemoteStatsActiveChanged: updateSystemStatsActive()
+    function updateSystemStatsActive() {
+        SystemStats.active = statsPanel.visible || rootWindow.remoteStatsActive;
+    }
+
+    function saveAuxiliaryLayoutIndex() {
+        if (!Context.isAuxiliary || Context.auxiliaryId <= 0) {
+            return;
+        }
+        var idx = (stackLayout.currentIndex >= 0 && rootWindow.isLayoutIndexVisible(stackLayout.currentIndex))
+            ? stackLayout.currentIndex
+            : -1;
+        windowLayoutSettings.currentIndex = idx;
+        Context.writeSetting("AuxiliaryLayout_" + Context.auxiliaryId, "currentIndex", idx);
+    }
+
+    function performCleanRestart(skipFlush) {
+        if (!skipFlush) {
+            rootWindow.flushSettingsToDisk();
+            if (generalSettings.rememberWindowPlacement) {
+                WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+                if (!Context.isAuxiliary) {
+                    RemoteControl.broadcastAuxiliaryCommand("save-placement", 400);
+                    Context.prepareForExitOrRestart();
+                }
+            } else if (!Context.isAuxiliary) {
+                Context.clearSavedOpenAuxiliaryIds();
+            }
+        }
+        if (!Context.isAuxiliary) {
+            RemoteControl.broadcastAuxiliaryCommand("close", 300);
+        }
+        Context.restartApplication();
+    }
+
+    function performCleanQuit() {
+        if (!Context.isAuxiliary && !rootWindow.isSyncing) {
+            rootWindow.flushSettingsToDisk();
+        } else if (saveTimer.running) {
+            saveTimer.stop();
+            if (!rootWindow.isSyncing) {
+                var json = JSON.stringify(layoutsCollectionModel.toJSValue());
+                rootWindow.lastSavedModelsJson = json;
+                layoutsCollectionSettings.models = json;
+                console.log("[Sync] Emergency immediate layouts save completed on close.");
+            }
+        }
+        if (generalSettings.rememberWindowPlacement) {
+            WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+            if (!Context.isAuxiliary) {
+                RemoteControl.broadcastAuxiliaryCommand("save-placement", 400);
+                Context.prepareForExitOrRestart();
+            }
+        } else if (!Context.isAuxiliary) {
+            Context.clearSavedOpenAuxiliaryIds();
+        }
+        if (Context.isAuxiliary && generalSettings.rememberAuxiliaryLayouts) {
+            rootWindow.saveAuxiliaryLayoutIndex();
+        }
+        if (!Context.isAuxiliary) {
+            RemoteControl.broadcastAuxiliaryCommand("close", 300);
+        }
+        rootWindow.closeAccepted = true;
+        rootWindow.hide();
+        Qt.quit();
+    }
+
+    function applyLocalWindowPlacementReset() {
+        savePlacementTimer.stop();
+        rootWindow.placementRestored = false;
+        Context.config.fullScreen = false;
+        rootWindow.lastNonMinimizedVisibility = Window.Windowed;
+        WindowPlacement.resetWindowToDefault(rootWindow);
+    }
+
+    function resetAllWindowPlacements() {
+        savePlacementTimer.stop();
+        WindowPlacement.clearAllSavedPlacements();
+        Context.clearSavedOpenAuxiliaryIds();
+        var epoch = String(Date.now());
+        rootWindow.lastHandledPlacementResetEpoch = epoch;
+        Context.writeSetting("", "placementResetEpoch", epoch);
+        rootWindow.applyLocalWindowPlacementReset();
+        if (!Context.isAuxiliary) {
+            RemoteControl.broadcastAuxiliaryCommand("reset-placement", 400);
+        }
+    }
+
+    Timer {
+        id: remoteRestartTimer
+        interval: 250
+        repeat: false
+        property bool skipFlush: false
+        onTriggered: rootWindow.performCleanRestart(remoteRestartTimer.skipFlush)
+    }
+
+    Timer {
+        id: gpuSlotRebalanceTimer
+        interval: 300
+        repeat: false
+        onTriggered: {
+            VideoDecoding.maxHwDecoders = generalSettings.maxGpuSlots;
+            var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeView && typeof activeView.rebalanceGpuSlots === "function") {
+                activeView.rebalanceGpuSlots();
+            }
+        }
+    }
+
+    Timer {
+        id: remoteStatsLeaseTimer
+        interval: 8000
+        repeat: false
+        onTriggered: rootWindow.remoteStatsActive = false
+    }
+
+    Connections {
+        target: RemoteControl
+        enabled: true
+        function onRemoteConfigChangedByCli() {
+            rootWindow.loadRemoteSettings();
+        }
+        function onStatusRequested() {
+            VideoDecoding.refreshStats();
+            var layoutsList = [];
+            for (var i = 0; i < layoutsCollectionModel.count; ++i) {
+                var m = layoutsCollectionModel.get(i);
+                if (!m || !m.visible) continue;
+                layoutsList.push({
+                    index: i,
+                    name: rootWindow.formatLayoutViewLabel(i, m),
+                    badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4",
+                    videoDecodingMode: (m.videoDecodingMode ? String(m.videoDecodingMode) : "")
+                });
+            }
+            var mainCurrentLayoutName = "";
+            var mainCurrentLayoutBadgeColor = "#00f5d4";
+            if (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutsCollectionModel.count) {
+                var curM = layoutsCollectionModel.get(stackLayout.currentIndex);
+                if (curM) {
+                    mainCurrentLayoutName = rootWindow.formatLayoutViewLabel(stackLayout.currentIndex, curM);
+                    mainCurrentLayoutBadgeColor = (curM.badgeColor && curM.badgeColor !== "") ? String(curM.badgeColor) : "#00f5d4";
+                }
+            }
+            var mainGpuActive = 0;
+            var auxWindows = [];
+            var allWins = Context.activeWindows();
+            for (var wi = 0; wi < allWins.length; ++wi) {
+                var w = allWins[wi];
+                if (!w) continue;
+                if (!w.isAuxiliary) {
+                    mainGpuActive = w.activeHwDecoders || 0;
+                    continue;
+                }
+                var auxLayoutIdx = (w.layoutIndex !== undefined) ? w.layoutIndex : -1;
+                var auxLayoutName = w.layoutName ? String(w.layoutName) : "";
+                if (auxLayoutIdx >= 0 && auxLayoutIdx < layoutsCollectionModel.count) {
+                    var auxM = layoutsCollectionModel.get(auxLayoutIdx);
+                    if (auxM) {
+                        auxLayoutName = rootWindow.formatLayoutViewLabel(auxLayoutIdx, auxM);
+                    }
+                }
+                auxWindows.push({
+                    auxId: w.auxId,
+                    layoutIndex: auxLayoutIdx,
+                    layoutName: auxLayoutName,
+                    gpuActive: w.activeHwDecoders || 0,
+                    fullScreen: !!w.fullScreen
+                });
+            }
+            RemoteControl.setStatus({
+                name: "KVision VMS",
+                stationName: (remoteSettings.stationName && remoteSettings.stationName.trim() !== "")
+                    ? remoteSettings.stationName.trim()
+                    : RemoteControl.defaultStationName,
+                version: Qt.application.version,
+                protocol: RemoteControl.useHttps ? "HTTPS" : "HTTP",
+                updateText: rootWindow.hasNewVersion ? qsTr("LNG_00885").arg(rootWindow.newVersionString) : "",
+                updateStatus: rootWindow.updateCheckStatus,
+                updateUrl: rootWindow.newVersionUrl,
+                lastUpdateCheckMs: rootWindow.lastUpdateCheckMs,
+                updateChannel: generalSettings.updateChannel !== "" ? generalSettings.updateChannel : AppInfo.repository,
+                isCustomUpdateChannel: generalSettings.updateChannel !== "",
+                layouts: layoutsList,
+                auxiliaryWindows: auxWindows,
+                auxiliaryLimit: generalSettings.auxiliaryLimit,
+                rememberWindowPlacement: generalSettings.rememberWindowPlacement,
+                rememberAuxiliaryLayouts: generalSettings.rememberAuxiliaryLayouts,
+                enableDiagnosticLogs: generalSettings.enableDiagnosticLogs,
+                diagnosticLog: Context.diagnosticLogInfo(),
+                nvr: {
+                    monitoringEnabled: NvrStatusManager.monitoringEnabled,
+                    hasConfiguredRecorders: NvrStatusManager.hasConfiguredRecorders,
+                    isChecking: NvrStatusManager.isChecking,
+                    hasErrors: NvrStatusManager.hasErrors,
+                    totalCount: NvrStatusManager.checkedRecorders.length,
+                    errorCount: NvrStatusManager.errors.length
+                },
+                mainGpuActive: mainGpuActive,
+                currentLayout: stackLayout.currentIndex,
+                currentLayoutName: mainCurrentLayoutName,
+                currentLayoutBadgeColor: mainCurrentLayoutBadgeColor,
+                streamMode: generalSettings.liveStreamMode,
+                videoDecodingMode: generalSettings.videoDecodingMode,
+                performanceProfile: generalSettings.performanceProfile,
+                ecoMaxFps: generalSettings.ecoMaxFps,
+                maxGpuSlots: generalSettings.maxGpuSlots,
+                allowGpuInAuxiliary: generalSettings.allowGpuInAuxiliary,
+                gpuSlotsUsed: VideoDecoding.activeHwDecoders,
+                vramGuardActive: VideoDecoding.vramGuardActive,
+                hwDecoder: VideoDecoding.hardwareDecoder || "",
+                fullScreen: Context.config.fullScreen,
+                view: {
+                    showTopBarByDefault: viewSettings.showTopBarByDefault,
+                    showChannelStatus: viewSettings.showChannelStatus,
+                    showCameraInfo: viewSettings.showCameraInfo,
+                    showDecodingDetails: viewSettings.showDecodingDetails,
+                    hoverControlIcons: viewSettings.hoverControlIcons,
+                    showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly,
+                    viewportBadgeFontSize: viewSettings.viewportBadgeFontSize
+                },
+                contextMenu: {
+                    enableContextMenu: generalSettings.enableContextMenu,
+                    allowSwappingViewports: generalSettings.allowSwappingViewports,
+                    enableRemoveCamera: generalSettings.enableRemoveCamera,
+                    enableRenameCamera: generalSettings.enableRenameCamera,
+                    enableChangeViewportSettings: generalSettings.enableChangeViewportSettings,
+                    enableStreamSelection: generalSettings.enableStreamSelection,
+                    enableVideoFillMenu: generalSettings.enableVideoFillMenu,
+                    enableMergeViewports: generalSettings.enableMergeViewports,
+                    enableAddCamera: generalSettings.enableAddCamera
+                },
+                labels: {
+                    layouts: qsTr("LNG_00878"),
+                    streams: qsTr("LNG_00861"),
+                    auto: qsTr("LNG_00862"),
+                    main: qsTr("LNG_00863"),
+                    sub: qsTr("LNG_00864"),
+                    globalDecodingLabel: qsTranslate("OptionsPanel", "LNG_00837"),
+                    globalDecodingCpu: qsTranslate("OptionsPanel", "LNG_00838"),
+                    globalDecodingAuto: qsTranslate("OptionsPanel", "LNG_00839"),
+                    perfProfileLabel: qsTranslate("OptionsPanel", "LNG_00957"),
+                    perfNormal: qsTranslate("OptionsPanel", "LNG_00958"),
+                    perfEco: qsTranslate("OptionsPanel", "LNG_00959"),
+                    ecoMaxFpsLabel: qsTranslate("OptionsPanel", "LNG_00989"),
+                    perfUltraEco: qsTranslate("OptionsPanel", "LNG_00960"),
+                    applyAllLayoutsDecoding: qsTr("LNG_00954"),
+                    maxGpuSlots: qsTr("LNG_00891"),
+                    allowGpuInAux: qsTr("LNG_00841"),
+                    auxWindowLabel: qsTr("LNG_00940"),
+                    auxNoLayout: qsTr("LNG_00941"),
+                    mainWindowLabel: qsTr("LNG_00942"),
+                    clearLayout: qsTr("LNG_00943"),
+                    layoutDecodingSection: qsTr("LNG_00944"),
+                    modeDefault: qsTr("LNG_00856"),
+                    modeGpu: qsTr("LNG_00857"),
+                    modeCpu: qsTr("LNG_00858"),
+                    displaySection: qsTr("LNG_00930"),
+                    showTopBar: qsTr("LNG_00255"),
+                    showChannelStatus: qsTr("LNG_00259"),
+                    showCameraInfo: qsTr("LNG_00258"),
+                    showDecodingDetails: qsTr("LNG_00860"),
+                    hoverControlIcons: qsTr("LNG_00257"),
+                    showInfoOnHoverOnly: qsTr("LNG_00256"),
+                    configSection: qsTr("LNG_00931"),
+                    exportConfig: qsTr("LNG_00932"),
+                    importConfig: qsTr("LNG_00933"),
+                    restartAfterImport: qsTr("LNG_00934"),
+                    importConfirm: qsTr("LNG_00935"),
+                    importSuccess: qsTr("LNG_00936"),
+                    importError: qsTr("LNG_00937"),
+                    chooseFile: qsTr("LNG_00938"),
+                    noFileSelected: qsTr("LNG_00939"),
+                    contextMenuSection: qsTr("LNG_00266"),
+                    cmEnable: qsTr("LNG_00265"),
+                    cmSwap: qsTr("LNG_00264"),
+                    cmRemove: qsTr("LNG_00263"),
+                    cmRename: qsTr("LNG_00675"),
+                    cmViewportSettings: qsTr("LNG_00262"),
+                    cmStreamSelect: qsTr("LNG_00261"),
+                    cmVideoFill: qsTr("LNG_00814"),
+                    cmMerge: qsTr("LNG_00591"),
+                    cmAddCamera: qsTr("LNG_00643"),
+                    program: qsTr("LNG_00879"),
+                    fullScreen: qsTr("LNG_00880"),
+                    checkUpdates: qsTr("LNG_00881"),
+                    restart: qsTr("LNG_00882"),
+                    restartConfirm: qsTr("LNG_00883"),
+                    offline: qsTr("LNG_00884"),
+                    gridPreview: qsTr("LNG_00912"),
+                    gridFlowing: qsTr("LNG_00913"),
+                    stateFlowing: qsTr("LNG_00914"),
+                    stateConnecting: qsTr("LNG_00915"),
+                    stateError: qsTr("LNG_00916"),
+                    statePaused: qsTr("LNG_00917"),
+                    stateEmpty: qsTr("LNG_00918"),
+                    close: qsTr("LNG_00886"),
+                    gridNoVideoNotice: qsTr("LNG_00926"),
+                    captureFrames: qsTr("LNG_00927"),
+                    capturingFrames: qsTr("LNG_00928"),
+                    clearFrames: qsTr("LNG_00929"),
+                    systemStats: qsTr("LNG_00208"),
+                    statsRam: qsTr("LNG_00206"),
+                    statsVram: qsTr("LNG_00205"),
+                    statsCpu: qsTr("LNG_00204"),
+                    statsGpu: qsTr("LNG_00203"),
+                    statsNet: qsTr("LNG_00202"),
+                    statsTotal: qsTr("LNG_00925"),
+                    unlockChannel: qsTr("LNG_00893"),
+                    channelHint: qsTr("LNG_00894"),
+                    save: qsTr("LNG_00895"),
+                    resetDefault: qsTr("LNG_00896"),
+                    channelSaved: qsTr("LNG_00897"),
+                    channelInvalid: qsTr("LNG_00898"),
+                    updChecking: qsTr("LNG_00697"),
+                    updLatest: qsTr("LNG_00698"),
+                    updError: qsTr("LNG_00699"),
+                    nvrStatus: qsTranslate("NvrStatusDialog", "LNG_00110"),
+                    nvrChecking: qsTranslate("NvrStatusDialog", "LNG_00109"),
+                    nvrMute: qsTranslate("NvrStatusDialog", "LNG_00106"),
+                    nvrErrorBadge: qsTranslate("NvrStatusDialog", "LNG_00105"),
+                    nvrOkBadge: qsTranslate("NvrStatusDialog", "LNG_00104"),
+                    nvrCheckNow: qsTranslate("NvrStatusDialog", "LNG_00101"),
+                    enableDiagLogs: qsTranslate("OptionsPanel", "LNG_00549"),
+                    viewportBadgeFontSize: qsTranslate("OptionsPanel", "LNG_00654"),
+                    rememberWindowPlacement: qsTranslate("OptionsPanel", "LNG_01006"),
+                    rememberAuxiliaryLayouts: qsTranslate("OptionsPanel", "LNG_01013"),
+                    resetWindowPlacements: qsTranslate("OptionsPanel", "LNG_01008"),
+                    resetWindowPlacementsDone: qsTranslate("OptionsPanel", "LNG_01009"),
+                    windowsSection: qsTr("LNG_01016"),
+                    openAuxWindow: qsTr("LNG_01017"),
+                    closeWindow: qsTr("LNG_01018"),
+                    closeAuxConfirm: qsTr("LNG_01019"),
+                    identifyMonitors: qsTr("LNG_01020"),
+                    resetPlacementsConfirm: qsTr("LNG_01021"),
+                    diagnosticsSection: qsTr("LNG_01022"),
+                    downloadDiagLog: qsTr("LNG_01023"),
+                    noLogFile: qsTr("LNG_01024"),
+                    auditLog: qsTr("LNG_01025"),
+                    auditAll: qsTr("LNG_01026"),
+                    auditLogins: qsTr("LNG_01027"),
+                    auditActions: qsTr("LNG_01028"),
+                    auditBlocked: qsTr("LNG_01029"),
+                    auditSystem: qsTr("LNG_01030"),
+                    searchPlaceholder: qsTr("LNG_01031"),
+                    refresh: qsTr("LNG_01032"),
+                    backups: qsTr("LNG_01033"),
+                    manageBackups: qsTr("LNG_01034"),
+                    createBackupNow: qsTr("LNG_01035"),
+                    restoreBackup: qsTr("LNG_01036"),
+                    downloadSanitized: qsTr("LNG_01037"),
+                    downloadFull: qsTr("LNG_01038"),
+                    backupPasswordNotice: qsTr("LNG_01039"),
+                    backupHttpsOnly: qsTr("LNG_01040"),
+                    restoreDialogTitle: qsTr("LNG_01041"),
+                    restoreStep1Text: qsTr("LNG_01042"),
+                    restoreContinue: qsTr("LNG_01043"),
+                    restoreStep2Text: qsTr("LNG_01044"),
+                    restoreFinalConfirm: qsTr("LNG_01045"),
+                    cancel: qsTr("LNG_01046"),
+                    downloadFullConfirm: qsTr("LNG_01047"),
+                    noBackupsFound: qsTr("LNG_01048"),
+                    hideBadges: qsTr("LNG_01049"),
+                    showBadges: qsTr("LNG_01050"),
+                    collapseAll: qsTr("LNG_01051"),
+                    expandAll: qsTr("LNG_01052"),
+                    backupSourceService: qsTr("LNG_01053"),
+                    backupSourceAuto: qsTr("LNG_01054"),
+                    noAuditEntries: qsTr("LNG_01055"),
+                    noRecordersChecked: qsTr("LNG_01056"),
+                    backupCreatedMsg: qsTr("LNG_01057"),
+                    backupRestoredMsg: qsTr("LNG_01058"),
+                    auditRetention: qsTr("LNG_01059"),
+                    opFailed: qsTr("LNG_01060"),
+                    restartAfterRestore: qsTr("LNG_01061"),
+                    nvrNavShort: qsTr("LNG_01062"),
+                    statsNavShort: qsTr("LNG_01063"),
+                    appUptime: qsTr("LNG_01067"),
+                    systemUptime: qsTr("LNG_01068"),
+                    auditColTime: qsTr("LNG_01069"),
+                    auditColType: qsTr("LNG_01070"),
+                    auditColIp: qsTr("LNG_01071"),
+                    auditColUser: qsTr("LNG_01072"),
+                    auditColAction: qsTr("LNG_01073"),
+                    auditColDetail: qsTr("LNG_01074")
+                }
+            });
+        }
+        function onGridRequested() {
+            var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeView && typeof activeView.getGridSnapshot === "function") {
+                RemoteControl.setGridStatus(activeView.getGridSnapshot());
+            } else {
+                RemoteControl.setGridStatus({
+                    layoutName: "",
+                    columns: 1,
+                    rows: 1,
+                    summary: { total: 0, active: 0, flowing: 0, connecting: 0, error: 0, gpu: 0, cpu: 0, vramMB: 0 },
+                    cells: []
+                });
+            }
+        }
+        function onStatsRequested() {
+            rootWindow.remoteStatsActive = true;
+            remoteStatsLeaseTimer.restart();
+            VideoDecoding.refreshStats();
+            RemoteControl.setStatsStatus({
+                cpu: SystemStats.cpuUsage,
+                totalCpu: SystemStats.totalCpuUsage,
+                gpu: SystemStats.gpuUsage,
+                totalGpu: SystemStats.totalGpuUsage,
+                ram: SystemStats.ramUsage,
+                vram: SystemStats.vramUsage,
+                totalVram: SystemStats.totalVramUsage,
+                vramCapacity: SystemStats.vramCapacity,
+                net: SystemStats.netUsage,
+                systemUptimeSeconds: SystemStats.systemUptimeSeconds,
+                gpuSlotsUsed: VideoDecoding.activeHwDecoders,
+                gpuSlotsMax: VideoDecoding.maxHwDecoders,
+                vramGuardActive: VideoDecoding.vramGuardActive,
+                hwDecoder: VideoDecoding.hardwareDecoder || "",
+                gpus: VideoDecoding.graphicsCards || []
+            });
+        }
+        function onGridSnapshotsRequested(requestId) {
+            var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeView && typeof activeView.captureGridSnapshots === "function") {
+                activeView.captureGridSnapshots(requestId);
+            } else {
+                RemoteControl.finishGridSnapshots(requestId);
+            }
+        }
+        function onConfigExportRequested() {
+            rootWindow.flushSettingsToDisk();
+        }
+        function onConfigImportRequested(tempFilePath, restartAfter) {
+            var ok = Context.importSettings(tempFilePath);
+            RemoteControl.setConfigImportResult(ok);
+            if (ok) {
+                rootWindow.lastRecordersSaveTime = 0;
+                rootWindow.lastSavedRecordersJson = "";
+                rootWindow.lastLoadedRecordersJson = "";
+            }
+            if (ok && restartAfter) {
+                remoteRestartTimer.skipFlush = true;
+                remoteRestartTimer.restart();
+            }
+        }
+        function onCommandReceived(name, value) {
+            if (name === "layout") {
+                var idx = parseInt(value, 10);
+                if (Context.isAuxiliary && idx === -1) {
+                    stackLayout.currentIndex = -1;
+                } else if (!isNaN(idx) && idx >= 0 && idx < layoutsCollectionModel.count && rootWindow.isLayoutIndexVisible(idx)) {
+                    stackLayout.currentIndex = idx;
+                }
+            } else if (name === "layout-decoding") {
+                var parts = String(value || "").split(":");
+                if (parts.length === 2) {
+                    var lIdx = parseInt(parts[0], 10);
+                    var lMode = parts[1];
+                    if (!isNaN(lIdx) && lIdx >= 0 && lIdx < layoutsCollectionModel.count
+                        && (lMode === "" || lMode === "gpu" || lMode === "cpu")) {
+                        var lm = layoutsCollectionModel.get(lIdx);
+                        if (lm) {
+                            lm.videoDecodingMode = lMode;
+                            if (lMode === "gpu" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                VideoDecoding.check();
+                            }
+                        }
+                    }
+                }
+            } else if (name === "video-decoding-mode") {
+                if (value === "cpu" || value === "auto") {
+                    generalSettings.videoDecodingMode = value;
+                    Context.writeSetting("", "videoDecodingMode", value);
+                    if (value === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                        VideoDecoding.check();
+                    }
+                }
+            } else if (name === "performance-profile") {
+                if (value === "normal" || value === "eco" || value === "ultra_eco") {
+                    generalSettings.performanceProfile = value;
+                    Context.writeSetting("", "performanceProfile", value);
+                }
+            } else if (name === "eco-max-fps") {
+                var ef = parseInt(value, 10);
+                if (ef === 5 || ef === 8 || ef === 10 || ef === 12 || ef === 15) {
+                    generalSettings.ecoMaxFps = ef;
+                    Context.writeSetting("", "ecoMaxFps", ef);
+                }
+            } else if (name === "all-layouts-decoding") {
+                if (value === "" || value === "gpu" || value === "cpu") {
+                    for (var ai = 0; ai < layoutsCollectionModel.count; ++ai) {
+                        var am = layoutsCollectionModel.get(ai);
+                        if (am) {
+                            am.videoDecodingMode = value;
+                        }
+                    }
+                    if (value === "gpu" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                        VideoDecoding.check();
+                    }
+                }
+            } else if (name === "max-gpu-slots") {
+                var slots = parseInt(value, 10);
+                if (!isNaN(slots)) {
+                    slots = Math.max(1, Math.min(64, slots));
+                    generalSettings.maxGpuSlots = slots;
+                    Context.writeSetting("", "maxGpuSlots", slots);
+                    VideoDecoding.maxHwDecoders = slots;
+                }
+            } else if (name === "allow-gpu-aux") {
+                var onAux = (value === "on");
+                generalSettings.allowGpuInAuxiliary = onAux;
+                Context.writeSetting("", "allowGpuInAuxiliary", onAux);
+            } else if (name === "view-toggle") {
+                var vParts = String(value || "").split(":");
+                if (vParts.length === 2) {
+                    var vKey = vParts[0];
+                    var vOn = (vParts[1] === "on");
+                    var allowed = ["showTopBarByDefault", "showChannelStatus", "showCameraInfo",
+                                   "showDecodingDetails", "hoverControlIcons", "showInfoOnHoverOnly"];
+                    if (allowed.indexOf(vKey) !== -1) {
+                        viewSettings[vKey] = vOn;
+                        Context.writeSetting("View", vKey, vOn);
+                    }
+                }
+            } else if (name === "context-menu-toggle") {
+                var cmParts = String(value || "").split(":");
+                if (cmParts.length === 2) {
+                    var cmKey = cmParts[0];
+                    var cmOn = (cmParts[1] === "on");
+                    var cmAllowed = ["enableContextMenu", "allowSwappingViewports", "enableRemoveCamera",
+                                     "enableRenameCamera", "enableChangeViewportSettings", "enableStreamSelection",
+                                     "enableVideoFillMenu", "enableMergeViewports", "enableAddCamera"];
+                    if (cmAllowed.indexOf(cmKey) !== -1) {
+                        generalSettings[cmKey] = cmOn;
+                        Context.writeSetting("", cmKey, cmOn);
+                    }
+                }
+            } else if (name === "stream") {
+                if (value === "auto" || value === "main" || value === "sub") {
+                    rootWindow.setLiveStreamModeForAll(value);
+                }
+            } else if (name === "fullscreen") {
+                Context.config.fullScreen = (value === "on");
+            } else if (name === "save-placement") {
+                if (generalSettings.rememberWindowPlacement) {
+                    WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+                }
+                if (Context.isAuxiliary && generalSettings.rememberAuxiliaryLayouts) {
+                    rootWindow.saveAuxiliaryLayoutIndex();
+                }
+            } else if (name === "reset-placement") {
+                var diskEpoch = String(Context.readSetting("", "placementResetEpoch", "") || "");
+                if (diskEpoch !== "") {
+                    rootWindow.lastHandledPlacementResetEpoch = diskEpoch;
+                }
+                rootWindow.applyLocalWindowPlacementReset();
+            } else if (name === "check-updates") {
+                rootWindow.checkForUpdates(true);
+            } else if (name === "set-update-channel") {
+                rootWindow.setUpdateChannel(value);
+            } else if (name === "nvr-check") {
+                NvrStatusManager.checkNow();
+            } else if (name === "nvr-mute") {
+                var muteStr = String(value || "");
+                var sepIdx = muteStr.lastIndexOf(":");
+                if (sepIdx > 0) {
+                    var recName = muteStr.substring(0, sepIdx);
+                    var muteOn = (muteStr.substring(sepIdx + 1) === "on");
+                    NvrStatusManager.setRecorderMuted(recName, muteOn);
+                }
+            } else if (name === "diagnostic-logs") {
+                var diagOn = (value === "on");
+                generalSettings.enableDiagnosticLogs = diagOn;
+                Context.writeSetting("", "enableDiagnosticLogs", diagOn);
+                Context.setDiagnosticLoggingEnabled(diagOn);
+            } else if (name === "open-aux") {
+                if (!Context.isAuxiliary) {
+                    var winsList = Context.activeWindows();
+                    var auxOpenCount = 0;
+                    for (var ow = 0; ow < winsList.length; ++ow) {
+                        if (winsList[ow] && winsList[ow].isAuxiliary) auxOpenCount++;
+                    }
+                    var auxMax = Math.max(0, Math.min(3, generalSettings.auxiliaryLimit));
+                    if (auxOpenCount < auxMax) {
+                        Context.startAuxiliaryProcess();
+                    }
+                }
+            } else if (name === "close") {
+                if (Context.isAuxiliary) {
+                    if (saveTimer.running) {
+                        saveTimer.stop();
+                        if (!rootWindow.isSyncing) {
+                            var closeJson = JSON.stringify(layoutsCollectionModel.toJSValue());
+                            rootWindow.lastSavedModelsJson = closeJson;
+                            layoutsCollectionSettings.models = closeJson;
+                        }
+                    }
+                    if (generalSettings.rememberWindowPlacement) {
+                        WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+                    }
+                    if (generalSettings.rememberAuxiliaryLayouts) {
+                        rootWindow.saveAuxiliaryLayoutIndex();
+                    }
+                    rootWindow.closeAccepted = true;
+                    Qt.callLater(function() {
+                        rootWindow.hide();
+                        Qt.quit();
+                    });
+                }
+            } else if (name === "identify-monitors") {
+                rootWindow.showMonitorIdentify();
+                if (!Context.isAuxiliary) {
+                    RemoteControl.broadcastAuxiliaryCommand("identify", 300);
+                }
+            } else if (name === "identify") {
+                rootWindow.showMonitorIdentify();
+            } else if (name === "remember-window-placement") {
+                var rwpOn = (value === "on");
+                generalSettings.rememberWindowPlacement = rwpOn;
+                Context.writeSetting("", "rememberWindowPlacement", rwpOn);
+            } else if (name === "remember-auxiliary-layouts") {
+                var ralOn = (value === "on");
+                generalSettings.rememberAuxiliaryLayouts = ralOn;
+                Context.writeSetting("", "rememberAuxiliaryLayouts", ralOn);
+            } else if (name === "reset-window-placements") {
+                rootWindow.resetAllWindowPlacements();
+            } else if (name === "viewport-badge-font-size") {
+                var fsVal = parseInt(value, 10);
+                if (!isNaN(fsVal)) {
+                    fsVal = Math.max(1, Math.min(72, fsVal));
+                    viewSettings.viewportBadgeFontSize = fsVal;
+                    Context.writeSetting("View", "viewportBadgeFontSize", fsVal);
+                }
+            } else if (name === "restart") {
+                remoteRestartTimer.skipFlush = false;
+                rootWindow.performCleanRestart(false);
+            }
+        }
     }
 
     // Only the main window holds the keep-awake inhibitors; auxiliary windows are separate processes.
@@ -495,6 +1626,7 @@ ApplicationWindow {
     }
 
     function loadGeneralSettings() {
+        migrateStationSettings();
         var diskSingleApp = Context.readSetting("", "singleApplication", true);
         if (generalSettings.singleApplication !== diskSingleApp) {
             generalSettings.singleApplication = diskSingleApp;
@@ -569,6 +1701,20 @@ ApplicationWindow {
         if (generalSettings.auxiliaryLimit !== diskAuxiliaryLimit) {
             generalSettings.auxiliaryLimit = diskAuxiliaryLimit;
         }
+        var rawRememberPlacement = Context.readSetting("", "rememberWindowPlacement", true);
+        var diskRememberPlacement = (rawRememberPlacement === undefined || rawRememberPlacement === null || String(rawRememberPlacement) === "")
+            ? true
+            : (rawRememberPlacement === true || String(rawRememberPlacement).toLowerCase() === "true");
+        if (generalSettings.rememberWindowPlacement !== diskRememberPlacement) {
+            generalSettings.rememberWindowPlacement = diskRememberPlacement;
+        }
+        var rawRememberAuxLayouts = Context.readSetting("", "rememberAuxiliaryLayouts", true);
+        var diskRememberAuxLayouts = (rawRememberAuxLayouts === undefined || rawRememberAuxLayouts === null || String(rawRememberAuxLayouts) === "")
+            ? true
+            : (rawRememberAuxLayouts === true || String(rawRememberAuxLayouts).toLowerCase() === "true");
+        if (generalSettings.rememberAuxiliaryLayouts !== diskRememberAuxLayouts) {
+            generalSettings.rememberAuxiliaryLayouts = diskRememberAuxLayouts;
+        }
         var diskPlaybackOffsetSeconds = Context.readSetting("", "playbackOffsetSeconds", 120);
         if (generalSettings.playbackOffsetSeconds !== diskPlaybackOffsetSeconds) {
             generalSettings.playbackOffsetSeconds = diskPlaybackOffsetSeconds;
@@ -596,6 +1742,7 @@ ApplicationWindow {
         var diskEnableDiagnosticLogs = Context.readSetting("", "enableDiagnosticLogs", false);
         if (generalSettings.enableDiagnosticLogs !== diskEnableDiagnosticLogs) {
             generalSettings.enableDiagnosticLogs = diskEnableDiagnosticLogs;
+            Context.setDiagnosticLoggingEnabled(diskEnableDiagnosticLogs);
         }
         var diskCheckForUpdatesEnabled = Context.readSetting("", "checkForUpdatesEnabled", true);
         if (generalSettings.checkForUpdatesEnabled !== diskCheckForUpdatesEnabled) {
@@ -622,9 +1769,47 @@ ApplicationWindow {
         if (generalSettings.preventScreenBlanking !== diskPreventScreenBlanking) {
             generalSettings.preventScreenBlanking = diskPreventScreenBlanking;
         }
-        var diskVideoDecoding = String(Context.readSetting("", "videoDecoding", "auto")) === "cpu" ? "cpu" : "auto";
-        if (generalSettings.videoDecoding !== diskVideoDecoding) {
-            generalSettings.videoDecoding = diskVideoDecoding;
+        var diskVideoDecodingMode = String(Context.readSetting("", "videoDecodingMode", "cpu"));
+        if (diskVideoDecodingMode !== "auto") {
+            diskVideoDecodingMode = "cpu";
+        }
+        if (generalSettings.videoDecodingMode !== diskVideoDecodingMode) {
+            generalSettings.videoDecodingMode = diskVideoDecodingMode;
+        }
+        var diskMaxGpuStreams = parseInt(Context.readSetting("", "maxGpuStreams", 8), 10);
+        if (isNaN(diskMaxGpuStreams) || diskMaxGpuStreams < 1) diskMaxGpuStreams = 8;
+        if (diskMaxGpuStreams > 64) diskMaxGpuStreams = 64;
+        if (generalSettings.maxGpuStreams !== diskMaxGpuStreams) {
+            generalSettings.maxGpuStreams = diskMaxGpuStreams;
+        }
+        var diskMaxGpuSlots = parseInt(Context.readSetting("", "maxGpuSlots", diskMaxGpuStreams), 10);
+        if (isNaN(diskMaxGpuSlots) || diskMaxGpuSlots < 1) diskMaxGpuSlots = 8;
+        if (diskMaxGpuSlots > 64) diskMaxGpuSlots = 64;
+        if (generalSettings.maxGpuSlots !== diskMaxGpuSlots) {
+            generalSettings.maxGpuSlots = diskMaxGpuSlots;
+        }
+        VideoDecoding.maxHwDecoders = diskMaxGpuSlots;
+        var diskAllowGpuAux = Context.readSetting("", "allowGpuInAuxiliary", false);
+        if (generalSettings.allowGpuInAuxiliary !== diskAllowGpuAux) {
+            generalSettings.allowGpuInAuxiliary = diskAllowGpuAux;
+        }
+        var diskPerfProfile = String(Context.readSetting("", "performanceProfile", "normal"));
+        if (diskPerfProfile !== "eco" && diskPerfProfile !== "ultra_eco") {
+            diskPerfProfile = "normal";
+        }
+        if (generalSettings.performanceProfile !== diskPerfProfile) {
+            generalSettings.performanceProfile = diskPerfProfile;
+        }
+        var diskEcoMaxFps = parseInt(Context.readSetting("", "ecoMaxFps", 12), 10);
+        if (isNaN(diskEcoMaxFps) || diskEcoMaxFps < 5) diskEcoMaxFps = 12;
+        if (diskEcoMaxFps > 30) diskEcoMaxFps = 30;
+        if (generalSettings.ecoMaxFps !== diskEcoMaxFps) {
+            generalSettings.ecoMaxFps = diskEcoMaxFps;
+        }
+        var rawPauseMin = Context.readSetting("", "pauseRenderWhenMinimized", false);
+        var diskPauseMin = (rawPauseMin === true || String(rawPauseMin).toLowerCase() === "true");
+        if (generalSettings.pauseRenderWhenMinimized !== diskPauseMin) {
+            generalSettings.pauseRenderWhenMinimized = diskPauseMin;
         }
         var diskLiveStreamMode = String(Context.readSetting("", "liveStreamMode", "auto"));
         if (diskLiveStreamMode !== "main" && diskLiveStreamMode !== "sub") {
@@ -633,6 +1818,11 @@ ApplicationWindow {
         if (generalSettings.liveStreamMode !== diskLiveStreamMode) {
             generalSettings.liveStreamMode = diskLiveStreamMode;
         }
+        var diskUpdateChannel = String(Context.readSetting("", "updateChannel", "")).trim();
+        if (generalSettings.updateChannel !== diskUpdateChannel) {
+            generalSettings.updateChannel = diskUpdateChannel;
+        }
+        rootWindow.maybeStartGpuProbe();
     }
 
     function loadViewSettings() {
@@ -681,6 +1871,15 @@ ApplicationWindow {
         if (rootWindow.liveTopBarBgTransparency !== diskTopBarBgTransparency) {
             rootWindow.liveTopBarBgTransparency = diskTopBarBgTransparency;
         }
+        var diskActionBarBgTransparency = parseInt(Context.readSetting("View", "actionBarBgTransparency", 20));
+        if (isNaN(diskActionBarBgTransparency) || diskActionBarBgTransparency < 0) diskActionBarBgTransparency = 0;
+        if (diskActionBarBgTransparency > 100) diskActionBarBgTransparency = 100;
+        if (viewSettings.actionBarBgTransparency !== diskActionBarBgTransparency) {
+            viewSettings.actionBarBgTransparency = diskActionBarBgTransparency;
+        }
+        if (rootWindow.liveActionBarBgTransparency !== diskActionBarBgTransparency) {
+            rootWindow.liveActionBarBgTransparency = diskActionBarBgTransparency;
+        }
         var diskDisableViewportZoomAnimation = Context.readSetting("View", "disableViewportZoomAnimation", false);
         if (viewSettings.disableViewportZoomAnimation !== diskDisableViewportZoomAnimation) {
             viewSettings.disableViewportZoomAnimation = diskDisableViewportZoomAnimation;
@@ -690,6 +1889,10 @@ ApplicationWindow {
         if (diskViewportBadgeFontSize > 72) diskViewportBadgeFontSize = 72;
         if (viewSettings.viewportBadgeFontSize !== diskViewportBadgeFontSize) {
             viewSettings.viewportBadgeFontSize = diskViewportBadgeFontSize;
+        }
+        var diskShowDecodingDetails = Context.readSetting("View", "showDecodingDetails", false);
+        if (viewSettings.showDecodingDetails !== diskShowDecodingDetails) {
+            viewSettings.showDecodingDetails = diskShowDecodingDetails;
         }
     }
 
@@ -973,7 +2176,7 @@ ApplicationWindow {
                 if (layout.name && layout.name.trim() !== "" && layout.name.trim() !== nvrIp) {
                     return layout.name;
                 }
-                return recName;
+                return recName || nvrIp || ("NVR " + (layoutIndex + 1));
             }
             if (layout.name && layout.name.trim() !== "") {
                 return layout.name;
@@ -1237,25 +2440,6 @@ ApplicationWindow {
     }
 
     Settings {
-        id: rootWindowSettings
-
-        fileName: Context.config.fileName
-        category: Context.isAuxiliary ? "AuxiliaryWindow_" + Context.auxiliaryId : "RootWindow"
-        property int width: 1280 + 48 // Default window width
-        property int height: 720
-        property bool fullScreen
-
-        Component.onCompleted: {
-            // Do not initialize "fullScreen" if option "-f" is set
-            if (!Context.config.fullScreen) {
-                Context.config.fullScreen = rootWindowSettings.fullScreen;
-            }
-
-            rootWindowSettings.fullScreen = Qt.binding(function() { return Context.config.fullScreen; });
-        }
-    }
-
-    Settings {
         id: windowLayoutSettings
         fileName: Context.config.fileName
         category: Context.isAuxiliary ? "AuxiliaryLayout_" + Context.auxiliaryId : "MainLayout"
@@ -1324,6 +2508,15 @@ ApplicationWindow {
 
             // 3. Check and live-reload General Settings
             rootWindow.loadGeneralSettings();
+            var diskResetEpoch = String(Context.readSetting("", "placementResetEpoch", "") || "");
+            if (diskResetEpoch !== "" && diskResetEpoch !== rootWindow.lastHandledPlacementResetEpoch) {
+                rootWindow.lastHandledPlacementResetEpoch = diskResetEpoch;
+                rootWindow.applyLocalWindowPlacementReset();
+            }
+            rootWindow.loadRemoteSettings();
+            if (rootWindow.isStartupComplete && !Context.isAuxiliary) {
+                RemoteControl.syncWithConfig();
+            }
             if (!Context.isAuxiliary) {
                 var diskCurrentIndex = parseInt(Context.readSetting("MainLayout", "currentIndex", windowLayoutSettings.currentIndex), 10);
                 if (!isNaN(diskCurrentIndex) && layoutsCollectionModel.count > 0) {
@@ -1458,6 +2651,18 @@ ApplicationWindow {
     }
 
     property int liveTopBarBgTransparency: 40
+    property int liveActionBarBgTransparency: 20
+
+    function actionBarBgColor() {
+        var alpha = Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveActionBarBgTransparency) / 100.0));
+        return Qt.rgba(0x12 / 255.0, 0x12 / 255.0, 0x14 / 255.0, alpha);
+    }
+
+    function actionBarBorderColor() {
+        var t = Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveActionBarBgTransparency) / 100.0));
+        var alpha = (t <= 0.001) ? 0.0 : Math.max(0.18, t * 0.75);
+        return Qt.rgba(0x2a / 255.0, 0x35 / 255.0, 0x40 / 255.0, alpha);
+    }
 
     QtObject {
         id: viewSettings
@@ -1471,12 +2676,16 @@ ApplicationWindow {
         property int topBarTriggerHeight: 12
         property int topBarPersistenceMs: 500
         property int topBarBgTransparency: 40
+        property int actionBarBgTransparency: 20
         property bool disableViewportZoomAnimation: false
         property int viewportBadgeFontSize: 8
+        property bool showDecodingDetails: false
         onTopBarBgTransparencyChanged: rootWindow.liveTopBarBgTransparency = topBarBgTransparency
+        onActionBarBgTransparencyChanged: rootWindow.liveActionBarBgTransparency = actionBarBgTransparency
         Component.onCompleted: {
             rootWindow.loadViewSettings();
             rootWindow.liveTopBarBgTransparency = topBarBgTransparency;
+            rootWindow.liveActionBarBgTransparency = actionBarBgTransparency;
         }
     }
 
@@ -1545,12 +2754,7 @@ ApplicationWindow {
     }
     Shortcut {
         sequence: StandardKey.Quit
-        onActivated: {
-            if (!Context.isAuxiliary && !rootWindow.isSyncing) {
-                rootWindow.flushSettingsToDisk();
-            }
-            Qt.quit();
-        }
+        onActivated: rootWindow.performCleanQuit()
     }
 
     Shortcut {
@@ -1831,14 +3035,25 @@ ApplicationWindow {
 
             layoutsCollectionModel.changed.connect(function () {
                 Qt.callLater(rootWindow.rebuildTopBarEntries);
+                Qt.callLater(rootWindow.reportCurrentWindowLayout);
                 if (rootWindow.isSyncing) return;
                 rootWindow.ensureActiveLayoutIsVisible();
                 saveTimer.restart();
             });
             rootWindow.rebuildTopBarEntries();
+            rootWindow.loadGeneralSettings();
+            rootWindow.loadRemoteSettings();
 
             if (Context.isAuxiliary) {
-                stackLayout.currentIndex = -1;
+                var auxFinalIndex = -1;
+                if (generalSettings.rememberAuxiliaryLayouts && Context.auxiliaryId > 0) {
+                    var auxDiskIdx = parseInt(Context.readSetting("AuxiliaryLayout_" + Context.auxiliaryId, "currentIndex", -1), 10);
+                    if (!isNaN(auxDiskIdx) && auxDiskIdx >= 0 && rootWindow.isLayoutIndexVisible(auxDiskIdx)) {
+                        auxFinalIndex = auxDiskIdx;
+                    }
+                }
+                stackLayout.currentIndex = auxFinalIndex;
+                windowLayoutSettings.currentIndex = auxFinalIndex;
             } else {
                 var candidateIndex = -1;
                 if (Context.config.currentIndex >= 0) {
@@ -1865,6 +3080,20 @@ ApplicationWindow {
                 Context.writeSetting("MainLayout", "currentIndex", finalIndex);
             }
             rootWindow.isStartupComplete = true;
+            rootWindow.reportCurrentWindowLayout();
+            // Only probe GPU on startup if the user explicitly opted into GPU decoding
+            rootWindow.maybeStartGpuProbe();
+            // Start local headless CLI control IPC bridge for the primary instance (independent of WebUI state)
+            if (!Context.isAuxiliary) {
+                RemoteControl.startControlBridge();
+            }
+            // Start LAN remote control ONLY if explicitly enabled by the user
+            if (!Context.isAuxiliary && remoteSettings.enabled && remoteSettings.username !== "" && remoteSettings.passwordHash.length === 32) {
+                RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash,
+                                    remoteSettings.useHttps, remoteSettings.certPath, remoteSettings.keyPath);
+            } else if (Context.isAuxiliary && Context.auxiliaryId > 0) {
+                RemoteControl.startAuxiliaryBridge(Context.auxiliaryId);
+            }
         }
     }
 
@@ -3198,7 +4427,17 @@ ApplicationWindow {
             anchors.fill: parent
 
             onCurrentIndexChanged: {
-                if (!rootWindow.isStartupComplete || rootWindow.isMovingLayout || rootWindow.isSyncing || Context.isAuxiliary) {
+                if (rootWindow.isStartupComplete && !rootWindow.isMovingLayout) {
+                    rootWindow.reportCurrentWindowLayout();
+                }
+                if (!rootWindow.isStartupComplete || rootWindow.isMovingLayout || rootWindow.isSyncing) {
+                    return;
+                }
+                if (Context.isAuxiliary) {
+                    if (generalSettings.rememberAuxiliaryLayouts) {
+                        rootWindow.saveAuxiliaryLayoutIndex();
+                    }
+                    rootWindow.triggerGcDeferred();
                     return;
                 }
                 if (currentIndex >= 0 && rootWindow.isLayoutIndexVisible(currentIndex)) {
@@ -3239,6 +4478,7 @@ ApplicationWindow {
                 try {
                     if (!visible) {
                         optionsPanelLoader.item.commitPendingTempPath();
+                        optionsPanelLoader.item.commitPendingRemoteAcl();
                     }
                     optionsPanelLoader.item.resetPathChangesCheckbox();
                 } catch(e) {}
@@ -3246,6 +4486,11 @@ ApplicationWindow {
             if (visible) {
                 if (optionsPanelLoader.source == "" && !Context.config.kioskMode) {
                     optionsPanelLoader.source = "OptionsPanel.qml";
+                } else if (optionsPanelLoader.item) {
+                    try {
+                        rootWindow.loadRemoteSettings();
+                        optionsPanelLoader.item.syncRemoteSettingsForm();
+                    } catch(e) {}
                 }
                 var defaultWidth = Math.round(rootWindow.width * 0.85);
                 var defaultHeight = Math.round(rootWindow.height * 0.85);
@@ -3482,6 +4727,8 @@ ApplicationWindow {
         Context.writeSetting("", "downloadTempPath", generalSettings.downloadTempPath);
         Context.writeSetting("", "disableAudio", generalSettings.disableAudio);
         Context.writeSetting("", "auxiliaryLimit", generalSettings.auxiliaryLimit);
+        Context.writeSetting("", "rememberWindowPlacement", generalSettings.rememberWindowPlacement);
+        Context.writeSetting("", "rememberAuxiliaryLayouts", generalSettings.rememberAuxiliaryLayouts);
         Context.writeSetting("", "playbackOffsetSeconds", generalSettings.playbackOffsetSeconds);
         Context.writeSetting("", "playbackTimelineHours", generalSettings.playbackTimelineHours);
         Context.writeSetting("", "pauseLargeGridsOnArchive", generalSettings.pauseLargeGridsOnArchive);
@@ -3492,8 +4739,15 @@ ApplicationWindow {
         Context.writeSetting("", "videoFillMode", generalSettings.videoFillMode);
         Context.writeSetting("", "preventSleep", generalSettings.preventSleep);
         Context.writeSetting("", "preventScreenBlanking", generalSettings.preventScreenBlanking);
-        Context.writeSetting("", "videoDecoding", generalSettings.videoDecoding);
+        Context.writeSetting("", "videoDecodingMode", generalSettings.videoDecodingMode);
+        Context.writeSetting("", "maxGpuStreams", generalSettings.maxGpuStreams);
+        Context.writeSetting("", "maxGpuSlots", generalSettings.maxGpuSlots);
+        Context.writeSetting("", "allowGpuInAuxiliary", generalSettings.allowGpuInAuxiliary);
+        Context.writeSetting("", "performanceProfile", generalSettings.performanceProfile);
+        Context.writeSetting("", "ecoMaxFps", generalSettings.ecoMaxFps);
+        Context.writeSetting("", "pauseRenderWhenMinimized", generalSettings.pauseRenderWhenMinimized);
         Context.writeSetting("", "liveStreamMode", generalSettings.liveStreamMode);
+        Context.writeSetting("", "updateChannel", generalSettings.updateChannel);
         Context.writeSetting("", "language", Context.getLanguage());
 
         Context.writeSetting("Hikvision", "recordersJson", rootWindow.hikvisionRecordersJson);
@@ -3515,24 +4769,54 @@ ApplicationWindow {
         Context.writeSetting("View", "topBarTriggerHeight", viewSettings.topBarTriggerHeight);
         Context.writeSetting("View", "topBarPersistenceMs", viewSettings.topBarPersistenceMs);
         Context.writeSetting("View", "topBarBgTransparency", viewSettings.topBarBgTransparency);
+        Context.writeSetting("View", "actionBarBgTransparency", viewSettings.actionBarBgTransparency);
         Context.writeSetting("View", "disableViewportZoomAnimation", viewSettings.disableViewportZoomAnimation);
         Context.writeSetting("View", "viewportBadgeFontSize", viewSettings.viewportBadgeFontSize);
+        Context.writeSetting("View", "showDecodingDetails", viewSettings.showDecodingDetails);
 
         Context.writeSetting("Viewport", "noUnmuteWhenFullScreen", viewportSettings.noUnmuteWhenFullScreen);
+
+        Context.writeSetting("RemoteControl", "enabled", remoteSettings.enabled);
+        Context.writeSetting("RemoteControl", "username", remoteSettings.username);
+        Context.writeSetting("RemoteControl", "password", remoteSettings.password);
+        Context.writeSetting("RemoteControl", "passwordHash", remoteSettings.passwordHash);
+        Context.writeSetting("RemoteControl", "port", remoteSettings.port);
+        Context.writeSetting("RemoteControl", "useHttps", remoteSettings.useHttps);
+        Context.writeSetting("RemoteControl", "certPath", remoteSettings.certPath);
+        Context.writeSetting("RemoteControl", "keyPath", remoteSettings.keyPath);
+        Context.writeSetting("RemoteControl", "stationName", remoteSettings.stationName);
+        Context.writeSetting("RemoteControl", "allowPrivateNetworks", remoteSettings.allowPrivateNetworks);
+        Context.writeSetting("RemoteControl", "allowLoopback", remoteSettings.allowLoopback);
+        Context.writeSetting("RemoteControl", "allowedIps", remoteSettings.allowedIps);
+        Context.writeSetting("RemoteControl", "blockedIps", remoteSettings.blockedIps);
+        Context.writeSetting("RemoteControl", "auditLogRetentionDays", remoteSettings.auditLogRetentionDays);
 
         if (!Context.isAuxiliary) {
             if (rootWindow.isStartupComplete && stackLayout.currentIndex >= 0 && rootWindow.isLayoutIndexVisible(stackLayout.currentIndex)) {
                 Context.writeSetting("MainLayout", "currentIndex", stackLayout.currentIndex);
             }
-            Context.writeSetting("RootWindow", "width", rootWindowSettings.width);
-            Context.writeSetting("RootWindow", "height", rootWindowSettings.height);
-            Context.writeSetting("RootWindow", "fullScreen", Context.config.fullScreen);
+            if (generalSettings.rememberWindowPlacement) {
+                WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+            }
         }
     }
 
     Component.onCompleted: {
-        startRemoteControlIfEnabled();
         stackLayout.visible = true;
+        rootWindow.loadGeneralSettings();
+
+        var restoredState = WindowPlacement.restoreAndShow(
+            rootWindow,
+            rootWindow.windowPlacementCategory,
+            generalSettings.rememberWindowPlacement,
+            Context.config.fullScreen
+        );
+        Context.config.fullScreen = (restoredState === "fullscreen");
+        rootWindow.lastNonMinimizedVisibility = (restoredState === "maximized") ? Window.Maximized : Window.Windowed;
+
+        if (!Context.isAuxiliary && generalSettings.rememberWindowPlacement) {
+            restoreAuxWindowsTimer.start();
+        }
 
         var snapPath = Context.sanitizePlatformPath(generalSettings.snapshotPath, Context.defaultPicturesPath());
         if (generalSettings.snapshotPath !== snapPath) {
@@ -3579,22 +4863,7 @@ ApplicationWindow {
         confirmButtonText: qsTr("LNG_00005")
         cancelButtonText: qsTr("LNG_00004")
         isDanger: true
-        onAccepted: {
-            if (!Context.isAuxiliary && !rootWindow.isSyncing) {
-                rootWindow.flushSettingsToDisk();
-            } else if (saveTimer.running) {
-                saveTimer.stop();
-                if (!rootWindow.isSyncing) {
-                    var json = JSON.stringify(layoutsCollectionModel.toJSValue());
-                    rootWindow.lastSavedModelsJson = json;
-                    layoutsCollectionSettings.models = json;
-                    console.log("[Sync] Emergency immediate layouts save completed on close.");
-                }
-            }
-            rootWindow.closeAccepted = true;
-            rootWindow.hide();
-            Qt.quit();
-        }
+        onAccepted: rootWindow.performCleanQuit()
     }
 
     NvrStatusDialog {
@@ -3610,7 +4879,7 @@ ApplicationWindow {
     Rectangle {
         id: statsPanel
         width: 400
-        height: 310
+        height: 410
         x: 20
         y: 60
         color: "#59121214" // 35% opacity dark background for better readability
@@ -3621,30 +4890,58 @@ ApplicationWindow {
         visible: systemStatsSwitch.checked
 
         property int minWidth: 250
-        property int minHeight: 220
+        property int minHeight: 280
 
         property var cpuHistory: []
+        property var cpuTotalHistory: []
         property var gpuHistory: []
+        property var gpuTotalHistory: []
+        property var vramTotalHistory: []
+        property var vramAppHistory: []
         property var netHistory: []
+
+        function formatVram(mb) {
+            if (mb >= 1024.0) {
+                return (mb / 1024.0).toFixed(2) + " GB";
+            }
+            return mb.toFixed(0) + " MB";
+        }
+
+        function formatUptime(sec) {
+            var s = Math.max(0, Math.floor(Number(sec || 0)));
+            var d = Math.floor(s / 86400);
+            var h = Math.floor((s % 86400) / 3600);
+            var m = Math.floor((s % 3600) / 60);
+            var r = s % 60;
+            if (d > 0) return d + "d " + h + "h " + m + "m " + r + "s";
+            if (h > 0) return h + "h " + m + "m " + r + "s";
+            if (m > 0) return m + "m " + r + "s";
+            return r + "s";
+        }
 
         function resetData() {
             var arr = [];
             for (var i = 0; i < 360; ++i) arr.push(0);
-            statsPanel.cpuHistory = arr;
-            statsPanel.gpuHistory = arr;
-            statsPanel.netHistory = arr;
+            statsPanel.cpuHistory = arr.slice();
+            statsPanel.cpuTotalHistory = arr.slice();
+            statsPanel.gpuHistory = arr.slice();
+            statsPanel.gpuTotalHistory = arr.slice();
+            statsPanel.vramTotalHistory = arr.slice();
+            statsPanel.vramAppHistory = arr.slice();
+            statsPanel.netHistory = arr.slice();
             cpuCanvas.requestPaint();
             gpuCanvas.requestPaint();
+            vramCanvas.requestPaint();
             netCanvas.requestPaint();
         }
 
         Component.onCompleted: {
             resetData();
-            SystemStats.active = visible;
+            rootWindow.updateSystemStatsActive();
         }
 
         onVisibleChanged: {
-            SystemStats.active = visible;
+            rootWindow.updateSystemStatsActive();
             if (!visible) {
                 resetData();
                 gc(); // Optionally trigger garbage collection to free memory immediately
@@ -3655,7 +4952,11 @@ ApplicationWindow {
             target: SystemStats
             function onStatsChanged() {
                 var cpu = SystemStats.cpuUsage;
+                var cpuTotal = SystemStats.totalCpuUsage;
                 var gpu = SystemStats.gpuUsage;
+                var gpuTotal = SystemStats.totalGpuUsage;
+                var vramTotal = SystemStats.totalVramUsage;
+                var vramApp = SystemStats.vramUsage;
                 var net = SystemStats.netUsage;
 
                 var newCpu = statsPanel.cpuHistory.slice();
@@ -3663,10 +4964,30 @@ ApplicationWindow {
                 if (newCpu.length > 360) newCpu.shift();
                 statsPanel.cpuHistory = newCpu;
 
+                var newCpuTotal = statsPanel.cpuTotalHistory.slice();
+                newCpuTotal.push(cpuTotal);
+                if (newCpuTotal.length > 360) newCpuTotal.shift();
+                statsPanel.cpuTotalHistory = newCpuTotal;
+
                 var newGpu = statsPanel.gpuHistory.slice();
                 newGpu.push(gpu);
                 if (newGpu.length > 360) newGpu.shift();
                 statsPanel.gpuHistory = newGpu;
+
+                var newGpuTotal = statsPanel.gpuTotalHistory.slice();
+                newGpuTotal.push(gpuTotal);
+                if (newGpuTotal.length > 360) newGpuTotal.shift();
+                statsPanel.gpuTotalHistory = newGpuTotal;
+
+                var newVramTotal = statsPanel.vramTotalHistory.slice();
+                newVramTotal.push(vramTotal);
+                if (newVramTotal.length > 360) newVramTotal.shift();
+                statsPanel.vramTotalHistory = newVramTotal;
+
+                var newVramApp = statsPanel.vramAppHistory.slice();
+                newVramApp.push(vramApp);
+                if (newVramApp.length > 360) newVramApp.shift();
+                statsPanel.vramAppHistory = newVramApp;
 
                 var newNet = statsPanel.netHistory.slice();
                 newNet.push(net);
@@ -3675,6 +4996,7 @@ ApplicationWindow {
 
                 cpuCanvas.requestPaint();
                 gpuCanvas.requestPaint();
+                vramCanvas.requestPaint();
                 netCanvas.requestPaint();
             }
         }
@@ -3753,10 +5075,55 @@ ApplicationWindow {
             }
 
             Text {
-                text: qsTr("LNG_00204") + SystemStats.cpuUsage.toFixed(1) + "%"
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                text: qsTr("LNG_01068") + ": " + statsPanel.formatUptime(SystemStats.systemUptimeSeconds)
                 color: "#00ff66"
                 font.pixelSize: 11
                 font.bold: true
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: qsTr("LNG_00204")
+                    color: "#00ff66"
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#ff9f1c"
+                }
+
+                Text {
+                    text: qsTr("LNG_00925") + ": " + SystemStats.totalCpuUsage.toFixed(1) + "%"
+                    color: "#ff9f1c"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#00ff66"
+                    Layout.leftMargin: 6
+                }
+
+                Text {
+                    text: "KVision: " + SystemStats.cpuUsage.toFixed(1) + "%"
+                    color: "#00ff66"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
             }
 
             Canvas {
@@ -3795,50 +5162,88 @@ ApplicationWindow {
                     }
                     ctx.stroke();
 
-                    // Draw CPU line & fill
-                    if (statsPanel.cpuHistory && statsPanel.cpuHistory.length > 1) {
+                    function drawCpuSeries(series, strokeColor, gradTop, gradBottom) {
+                        if (!series || series.length <= 1) return;
                         var step = width / (360 - 1);
-                        var startX = width - (statsPanel.cpuHistory.length - 1) * step;
+                        var startX = width - (series.length - 1) * step;
 
-                        // 1. Draw gradient area under the curve
                         ctx.beginPath();
                         ctx.moveTo(startX, height);
-                        for (var i = 0; i < statsPanel.cpuHistory.length; i++) {
+                        for (var i = 0; i < series.length; i++) {
                             var x = startX + i * step;
-                            var yVal = height - (statsPanel.cpuHistory[i] / 100.0) * height;
+                            var yVal = height - (series[i] / 100.0) * height;
                             yVal = Math.max(1, Math.min(height - 1, yVal));
                             ctx.lineTo(x, yVal);
                         }
                         ctx.lineTo(width, height);
                         ctx.closePath();
-                        
+
                         var gradient = ctx.createLinearGradient(0, 0, 0, height);
-                        gradient.addColorStop(0, "rgba(0, 255, 102, 0.35)");
-                        gradient.addColorStop(1, "rgba(0, 255, 102, 0.03)");
+                        gradient.addColorStop(0, gradTop);
+                        gradient.addColorStop(1, gradBottom);
                         ctx.fillStyle = gradient;
                         ctx.fill();
 
-                        // 2. Stroke graph line on top
                         ctx.beginPath();
-                        ctx.strokeStyle = "#00ff66";
-                        ctx.lineWidth = 1.8; // thicker line for visibility
-                        ctx.moveTo(startX, height - (statsPanel.cpuHistory[0] / 100.0) * height);
-                        for (var i = 1; i < statsPanel.cpuHistory.length; i++) {
-                            var x = startX + i * step;
-                            var yVal = height - (statsPanel.cpuHistory[i] / 100.0) * height;
-                            yVal = Math.max(1, Math.min(height - 1, yVal));
-                            ctx.lineTo(x, yVal);
+                        ctx.strokeStyle = strokeColor;
+                        ctx.lineWidth = 1.8;
+                        ctx.moveTo(startX, Math.max(1, Math.min(height - 1, height - (series[0] / 100.0) * height)));
+                        for (var j = 1; j < series.length; j++) {
+                            var xj = startX + j * step;
+                            var yj = height - (series[j] / 100.0) * height;
+                            yj = Math.max(1, Math.min(height - 1, yj));
+                            ctx.lineTo(xj, yj);
                         }
                         ctx.stroke();
                     }
+
+                    // Global system CPU (orange) behind KVision CPU (green)
+                    drawCpuSeries(statsPanel.cpuTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawCpuSeries(statsPanel.cpuHistory, "#00ff66", "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 
-            Text {
-                text: qsTr("LNG_00203") + SystemStats.gpuUsage.toFixed(1) + "%"
-                color: "#00ff66"
-                font.pixelSize: 11
-                font.bold: true
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: qsTr("LNG_00203")
+                    color: "#00ff66"
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#ff9f1c"
+                }
+
+                Text {
+                    text: qsTr("LNG_00925") + ": " + SystemStats.totalGpuUsage.toFixed(1) + "%"
+                    color: "#ff9f1c"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#00ff66"
+                    Layout.leftMargin: 6
+                }
+
+                Text {
+                    text: "KVision: " + SystemStats.gpuUsage.toFixed(1) + "%"
+                    color: "#00ff66"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
             }
 
             Canvas {
@@ -3877,42 +5282,189 @@ ApplicationWindow {
                     }
                     ctx.stroke();
 
-                    // Draw GPU line & fill
-                    if (statsPanel.gpuHistory && statsPanel.gpuHistory.length > 1) {
+                    function drawGpuSeries(series, strokeColor, gradTop, gradBottom) {
+                        if (!series || series.length <= 1) return;
                         var step = width / (360 - 1);
-                        var startX = width - (statsPanel.gpuHistory.length - 1) * step;
+                        var startX = width - (series.length - 1) * step;
 
-                        // 1. Draw gradient area under the curve
                         ctx.beginPath();
                         ctx.moveTo(startX, height);
-                        for (var i = 0; i < statsPanel.gpuHistory.length; i++) {
+                        for (var i = 0; i < series.length; i++) {
                             var x = startX + i * step;
-                            var yVal = height - (statsPanel.gpuHistory[i] / 100.0) * height;
+                            var yVal = height - (series[i] / 100.0) * height;
                             yVal = Math.max(1, Math.min(height - 1, yVal));
                             ctx.lineTo(x, yVal);
                         }
                         ctx.lineTo(width, height);
                         ctx.closePath();
-                        
+
                         var gradient = ctx.createLinearGradient(0, 0, 0, height);
-                        gradient.addColorStop(0, "rgba(0, 255, 102, 0.35)");
-                        gradient.addColorStop(1, "rgba(0, 255, 102, 0.03)");
+                        gradient.addColorStop(0, gradTop);
+                        gradient.addColorStop(1, gradBottom);
                         ctx.fillStyle = gradient;
                         ctx.fill();
 
-                        // 2. Stroke graph line on top
                         ctx.beginPath();
-                        ctx.strokeStyle = "#00ff66";
-                        ctx.lineWidth = 1.8; // thicker line for visibility
-                        ctx.moveTo(startX, height - (statsPanel.gpuHistory[0] / 100.0) * height);
-                        for (var i = 1; i < statsPanel.gpuHistory.length; i++) {
-                            var x = startX + i * step;
-                            var yVal = height - (statsPanel.gpuHistory[i] / 100.0) * height;
-                            yVal = Math.max(1, Math.min(height - 1, yVal));
-                            ctx.lineTo(x, yVal);
+                        ctx.strokeStyle = strokeColor;
+                        ctx.lineWidth = 1.8;
+                        ctx.moveTo(startX, Math.max(1, Math.min(height - 1, height - (series[0] / 100.0) * height)));
+                        for (var j = 1; j < series.length; j++) {
+                            var xj = startX + j * step;
+                            var yj = height - (series[j] / 100.0) * height;
+                            yj = Math.max(1, Math.min(height - 1, yj));
+                            ctx.lineTo(xj, yj);
                         }
                         ctx.stroke();
                     }
+
+                    // Global system GPU (orange) behind KVision GPU (green)
+                    drawGpuSeries(statsPanel.gpuTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawGpuSeries(statsPanel.gpuHistory, "#00ff66", "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: qsTr("LNG_00205")
+                    color: "#00ff66"
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#ff9f1c"
+                }
+
+                Text {
+                    text: qsTr("LNG_00925") + ": " + statsPanel.formatVram(SystemStats.totalVramUsage) +
+                          (SystemStats.vramCapacity > 0 ? " / " + statsPanel.formatVram(SystemStats.vramCapacity) : "")
+                    color: "#ff9f1c"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#00ff66"
+                    Layout.leftMargin: 6
+                }
+
+                Text {
+                    text: "KVision: " + statsPanel.formatVram(SystemStats.vramUsage)
+                    color: "#00ff66"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+            }
+
+            Canvas {
+                id: vramCanvas
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.preferredHeight: 32
+                onWidthChanged: requestPaint()
+                onHeightChanged: requestPaint()
+
+                onPaint: {
+                    var ctx = getContext("2d");
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Draw bright and thin background border
+                    ctx.strokeStyle = "rgba(0, 255, 102, 0.7)";
+                    ctx.lineWidth = 0.8;
+                    ctx.strokeRect(0, 0, width, height);
+
+                    // Draw faint gridlines
+                    ctx.beginPath();
+                    ctx.strokeStyle = "rgba(0, 255, 102, 0.15)";
+                    ctx.lineWidth = 0.8;
+                    var hStep = height / 4;
+                    for (var y = hStep; y < height; y += hStep) {
+                        ctx.moveTo(0, y);
+                        ctx.lineTo(width, y);
+                    }
+                    var colWidth = width / 6;
+                    for (var col = 1; col < 6; ++col) {
+                        var xv = col * colWidth;
+                        ctx.moveTo(xv, 0);
+                        ctx.lineTo(xv, height);
+                    }
+                    ctx.stroke();
+
+                    // Dynamic Y-axis scale across both VRAM series
+                    var peak = 0.0;
+                    var i;
+                    if (statsPanel.vramTotalHistory) {
+                        for (i = 0; i < statsPanel.vramTotalHistory.length; i++) {
+                            if (statsPanel.vramTotalHistory[i] > peak) peak = statsPanel.vramTotalHistory[i];
+                        }
+                    }
+                    if (statsPanel.vramAppHistory) {
+                        for (i = 0; i < statsPanel.vramAppHistory.length; i++) {
+                            if (statsPanel.vramAppHistory[i] > peak) peak = statsPanel.vramAppHistory[i];
+                        }
+                    }
+                    var maxVal = Math.max(256.0, peak * 1.15);
+                    if (SystemStats.vramCapacity > 0 && maxVal > SystemStats.vramCapacity) {
+                        maxVal = SystemStats.vramCapacity;
+                    }
+
+                    function drawSeries(series, strokeColor, fillTop, fillBottom) {
+                        if (!series || series.length <= 1) return;
+                        var step = width / (360 - 1);
+                        var startX = width - (series.length - 1) * step;
+
+                        ctx.beginPath();
+                        ctx.moveTo(startX, height);
+                        for (var k = 0; k < series.length; k++) {
+                            var x = startX + k * step;
+                            var yVal = height - (series[k] / maxVal) * height;
+                            yVal = Math.max(1, Math.min(height - 1, yVal));
+                            ctx.lineTo(x, yVal);
+                        }
+                        ctx.lineTo(width, height);
+                        ctx.closePath();
+
+                        var gradient = ctx.createLinearGradient(0, 0, 0, height);
+                        gradient.addColorStop(0, fillTop);
+                        gradient.addColorStop(1, fillBottom);
+                        ctx.fillStyle = gradient;
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.strokeStyle = strokeColor;
+                        ctx.lineWidth = 1.8;
+                        var y0 = Math.max(1, Math.min(height - 1, height - (series[0] / maxVal) * height));
+                        ctx.moveTo(startX, y0);
+                        for (var m = 1; m < series.length; m++) {
+                            var xm = startX + m * step;
+                            var ym = Math.max(1, Math.min(height - 1, height - (series[m] / maxVal) * height));
+                            ctx.lineTo(xm, ym);
+                        }
+                        ctx.stroke();
+                    }
+
+                    // 1. Total GPU VRAM (orange) drawn first
+                    drawSeries(statsPanel.vramTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    // 2. KVision VRAM (green) drawn on top
+                    drawSeries(statsPanel.vramAppHistory, "#00ff66", "rgba(0, 255, 102, 0.30)", "rgba(0, 255, 102, 0.03)");
+
+                    // Subtle top-right scale label
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+                    ctx.font = "9px sans-serif";
+                    ctx.textAlign = "right";
+                    ctx.textBaseline = "top";
+                    ctx.fillText(statsPanel.formatVram(maxVal), width - 4, 2);
                 }
             }
 
@@ -4344,6 +5896,67 @@ ApplicationWindow {
             item.show();
             item.raise();
         }
+    }
+
+    function showMonitorIdentify() {
+        identifyMonitorOverlay.visible = true;
+        identifyMonitorTimer.restart();
+    }
+
+    Rectangle {
+        id: identifyMonitorOverlay
+        anchors.centerIn: parent
+        z: 9999
+        visible: false
+        enabled: false
+        width: Math.min(parent.width * 0.72, 560)
+        height: 210
+        radius: 14
+        color: "#e60f151b"
+        border.color: "#00f5d4"
+        border.width: 3
+
+        ColumnLayout {
+            anchors.centerIn: parent
+            spacing: 8
+            width: parent.width - 36
+
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                text: Context.isAuxiliary ? ("#" + Context.auxiliaryId) : "MAIN"
+                color: "#00f5d4"
+                font.pixelSize: 64
+                font.bold: true
+            }
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                text: Context.isAuxiliary
+                    ? (qsTr("LNG_00940").arg(Context.auxiliaryId))
+                    : qsTr("LNG_00942")
+                color: "#ffffff"
+                font.pixelSize: 18
+                font.bold: true
+                elide: Text.ElideRight
+            }
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                text: (rootWindow.screen ? rootWindow.screen.name : "")
+                    + (rootWindow.screen ? ("  •  " + rootWindow.screen.width + "×" + rootWindow.screen.height) : "")
+                color: "#94a3b8"
+                font.pixelSize: 13
+                elide: Text.ElideRight
+            }
+        }
+    }
+
+    Timer {
+        id: identifyMonitorTimer
+        interval: 3000
+        repeat: false
+        onTriggered: identifyMonitorOverlay.visible = false
     }
 
     CursorShape {

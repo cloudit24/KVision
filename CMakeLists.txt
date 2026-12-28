@@ -1,12 +1,11 @@
 cmake_minimum_required(VERSION 3.14)
 
 set(VER_MAJ 3)
-set(VER_MIN 2)
-set(VER_PAT 0)
+set(VER_MIN 3)
+set(VER_PAT 3)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
-# set(REL_STATUS "rc5")
 
 set(APP_NAME "KVision")
 set(ORG_NAME "KVision")
@@ -14,7 +13,7 @@ set(ORG_NAME "KVision")
 # Display only: package, command and settings folder stay "kvision".
 set(APP_EDITION "Station")
 # Edition release number, the N in the release tag "v<version>-station.N". Raise it for every release.
-set(APP_EDITION_RELEASE 2)
+set(APP_EDITION_RELEASE 1)
 # GitHub repository whose releases the update check offers.
 set(APP_REPOSITORY "cloudit24/KVision")
 set(ORG_DOMAIN "kvision.org")
@@ -208,9 +207,12 @@ set(PROJ_FILES
     src/clipboard.h
     src/singleapplication.h
     src/config.cpp src/config.h
+    src/configbackup.cpp src/configbackup.h
     src/context.cpp src/context.h
     src/demomode.cpp src/demomode.h
     src/eventfilter.h src/eventfilter.cpp
+    src/windowvisibilitywatcher.h src/windowvisibilitywatcher.cpp
+    src/windowplacement.h src/windowplacement.cpp
     src/viewportslayoutmodel.cpp src/viewportslayoutmodel.h
     src/viewportslayoutscollectionmodel.cpp src/viewportslayoutscollectionmodel.h
     src/hikvisionmanager.cpp src/hikvisionmanager.h
@@ -225,6 +227,9 @@ set(PROJ_FILES
     src/systeminstaller.cpp src/systeminstaller.h
     src/videodecoding.cpp src/videodecoding.h
     src/remotecontrol.cpp src/remotecontrol.h
+    src/cli_control.cpp src/cli_control.h
+    src/ipaccesscontrol.cpp src/ipaccesscontrol.h
+    src/remoteauditlog.cpp src/remoteauditlog.h
     src/hikvisionsdkopenssl.h
     src/appedition.h
     src/hikvisionsdkutils.h
@@ -238,6 +243,10 @@ set(PROJ_FILES
 set(QML_IMPORT_PATH "${CMAKE_SOURCE_DIR}/src/imports" CACHE STRING "Additional import path used to resolve QML modules in Qt Creator's code model")
 
 add_subdirectory(src/qmlav)
+
+if (UNIX AND NOT ANDROID)
+    list(APPEND PROJ_FILES src/playctrl_loader.cpp)
+endif()
 
 if (ANDROID)
     add_library(kvision SHARED ${PROJ_FILES} ${QMLAV_FILES})
@@ -268,7 +277,13 @@ endforeach()
 target_link_libraries(kvision PRIVATE ${QMLAV_LINK_DEPENDENCIES})
 target_include_directories(kvision PRIVATE "${CMAKE_SOURCE_DIR}/src/hikvision_sdk/inc")
 target_link_directories(kvision PRIVATE "${CMAKE_SOURCE_DIR}/src/hikvision_sdk/lib")
-target_link_libraries(kvision PRIVATE hcnetsdk PlayCtrl)
+if (UNIX AND NOT ANDROID)
+    # Lazy-load libPlayCtrl.so via src/playctrl_loader.cpp so headless CLI mode
+    # never triggers libSuperRender.so's XOpenDisplay static constructor.
+    target_link_libraries(kvision PRIVATE hcnetsdk ${CMAKE_DL_LIBS})
+else()
+    target_link_libraries(kvision PRIVATE hcnetsdk PlayCtrl)
+endif()
 # Use RPATH (not RUNPATH) so transitive deps (libAudioRender.so, libSuperRender.so) loaded
 # by libPlayCtrl.so/libhcnetsdk.so can also be found via this path.
 if(UNIX)

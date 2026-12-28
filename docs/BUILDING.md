@@ -5,7 +5,7 @@
 Ready-made packages are on the [releases page](https://github.com/cloudit24/KVision/releases). This edition's source is in its release tags, so clone the tag as shown.
 
 ```bash
-git clone --recurse-submodules --branch v3.2.0-station.2 https://github.com/cloudit24/KVision.git
+git clone --recurse-submodules --branch v3.3.3-station.1 https://github.com/cloudit24/KVision.git
 ```
 
 ## Software Dependencies
@@ -52,7 +52,7 @@ Here is the step-by-step installation guide:
 #### Option A: Quick Automated Installer (Recommended)
 You can build and install KVision with all dependencies in a single step using the provided setup script:
 ```bash
-git clone --recurse-submodules --branch v3.2.0-station.2 https://github.com/cloudit24/KVision.git
+git clone --recurse-submodules --branch v3.3.3-station.1 https://github.com/cloudit24/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
@@ -78,7 +78,7 @@ cd KVision
 
 2. **Clone the repository with submodules:**
    ```bash
-   git clone --recurse-submodules --branch v3.2.0-station.2 https://github.com/cloudit24/KVision.git
+   git clone --recurse-submodules --branch v3.3.3-station.1 https://github.com/cloudit24/KVision.git
    cd KVision
    ```
 

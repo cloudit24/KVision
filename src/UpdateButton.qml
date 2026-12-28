@@ -25,7 +25,7 @@ ColumnLayout {
         }
         onClicked: {
             if (root.installState === "done") {
-                rootWindow.restartApplication();
+                rootWindow.performCleanRestart(false);
             } else if (!root.available) {
                 rootWindow.checkForUpdates(true);
             } else if (SystemInstaller.supported) {

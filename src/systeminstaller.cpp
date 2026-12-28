@@ -118,12 +118,3 @@ void SystemInstaller::runAsRoot(const QString &script, const QStringList &option
     setState(QStringLiteral("installing"));
     m_process.start(QStringLiteral("pkexec"), QStringList{QStringLiteral("/bin/sh"), script} + options);
 }
-
-void SystemInstaller::relaunchAfterExit()
-{
-    // Wait for this process to end: it holds the single-instance lock.
-    const QString script = QStringLiteral("while kill -0 %1 2>/dev/null; do sleep 0.3; done; exec \"$0\" \"$@\"")
-                               .arg(QCoreApplication::applicationPid());
-    QProcess::startDetached(QStringLiteral("/bin/sh"),
-                            QStringList{QStringLiteral("-c"), script, m_binary} + QCoreApplication::arguments().mid(1));
-}

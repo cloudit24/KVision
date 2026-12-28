@@ -33,13 +33,15 @@ const quint32 kGnomeInhibitSuspend = 4u;
 const quint32 kGnomeInhibitIdle = 8u;
 #ifdef KVISION_HAS_DBUS
 const char kScreenSaverService[] = "org.freedesktop.ScreenSaver";
+const char kGnomeSessionService[] = "org.gnome.SessionManager";
+const char kPowerMgmtService[] = "org.freedesktop.PowerManagement.Inhibit";
 
-// Unique bus name of the process that answers for the screensaver now (empty when none).
-QString screenSaverOwner()
+// Unique bus name of the process that currently owns the given session-bus service.
+QString dbusServiceOwner(const QString &service)
 {
     const QDBusConnection session = QDBusConnection::sessionBus();
     return session.isConnected()
-        ? session.interface()->serviceOwner(QString::fromLatin1(kScreenSaverService)).value()
+        ? session.interface()->serviceOwner(service).value()
         : QString();
 }
 #endif
@@ -53,16 +55,38 @@ SystemIntegration::SystemIntegration(QObject *parent)
     : QObject(parent)
 {
 #ifdef KVISION_HAS_DBUS
-    // Started at login, KVision can be up before the desktop's screensaver service, and a desktop
-    // shell that restarts forgets its inhibitors: ask again whenever a new owner appears.
-    auto *watcher = new QDBusServiceWatcher(QString::fromLatin1(kScreenSaverService), QDBusConnection::sessionBus(),
-                                            QDBusServiceWatcher::WatchForRegistration, this);
-    connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, [this]() {
-        if (!m_preventScreenBlanking || (m_screenSaverCookie != 0 && screenSaverOwner() == m_screenSaverOwner)) {
-            return; // not wanted, or already granted by this owner (our own call may have started it)
+    // Started at login, KVision can come up before the desktop's screensaver or power-management
+    // service, and a desktop shell restart forgets held inhibitors: re-acquire when a new owner appears.
+    auto *watcher = new QDBusServiceWatcher(this);
+    watcher->setConnection(QDBusConnection::sessionBus());
+    watcher->setWatchMode(QDBusServiceWatcher::WatchForRegistration);
+    watcher->addWatchedService(QString::fromLatin1(kScreenSaverService));
+    watcher->addWatchedService(QString::fromLatin1(kGnomeSessionService));
+    watcher->addWatchedService(QString::fromLatin1(kPowerMgmtService));
+    connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, [this](const QString &service) {
+        if (service == QLatin1String(kScreenSaverService)) {
+            if (!m_preventScreenBlanking || (m_screenSaverCookie != 0 && dbusServiceOwner(service) == m_screenSaverOwner)) {
+                return;
+            }
+            m_screenSaverCookie = 0;
+            m_screenSaverService.clear();
+            m_screenSaverOwner.clear();
+            scheduleApplyInhibitors();
+        } else if (service == QLatin1String(kGnomeSessionService)) {
+            if ((!m_preventSleep && !m_preventScreenBlanking) || (m_gnomeCookie != 0 && dbusServiceOwner(service) == m_gnomeOwner)) {
+                return;
+            }
+            m_gnomeCookie = 0;
+            m_gnomeOwner.clear();
+            scheduleApplyInhibitors();
+        } else if (service == QLatin1String(kPowerMgmtService)) {
+            if (!m_preventSleep || (m_powerMgmtCookie != 0 && dbusServiceOwner(service) == m_powerMgmtOwner)) {
+                return;
+            }
+            m_powerMgmtCookie = 0;
+            m_powerMgmtOwner.clear();
+            scheduleApplyInhibitors();
         }
-        m_screenSaverCookie = 0; // belonged to the previous owner
-        scheduleApplyInhibitors();
     });
 #endif
 }
@@ -139,7 +163,7 @@ void SystemIntegration::acquire()
                 if (reply.isValid()) {
                     m_screenSaverCookie = reply.value();
                     m_screenSaverService = path;
-                    m_screenSaverOwner = screenSaverOwner();
+                    m_screenSaverOwner = dbusServiceOwner(QString::fromLatin1(kScreenSaverService));
                     break;
                 }
             }
@@ -159,6 +183,7 @@ void SystemIntegration::acquire()
                                                        gnomeFlags);
                 if (reply.isValid()) {
                     m_gnomeCookie = reply.value();
+                    m_gnomeOwner = dbusServiceOwner(QString::fromLatin1(kGnomeSessionService));
                 }
             }
         }
@@ -174,6 +199,7 @@ void SystemIntegration::acquire()
                                                     QString::fromLatin1(kReason));
                 if (reply.isValid()) {
                     m_powerMgmtCookie = reply.value();
+                    m_powerMgmtOwner = dbusServiceOwner(QString::fromLatin1(kPowerMgmtService));
                 }
             }
         }
@@ -246,6 +272,7 @@ void SystemIntegration::release()
                              QStringLiteral("org.gnome.SessionManager"), QDBusConnection::sessionBus());
         gnome.call(QStringLiteral("Uninhibit"), m_gnomeCookie);
         m_gnomeCookie = 0;
+        m_gnomeOwner.clear();
     }
     if (m_powerMgmtCookie != 0) {
         QDBusInterface pm(QStringLiteral("org.freedesktop.PowerManagement.Inhibit"),
@@ -253,6 +280,7 @@ void SystemIntegration::release()
                           QStringLiteral("org.freedesktop.PowerManagement.Inhibit"), QDBusConnection::sessionBus());
         pm.call(QStringLiteral("UnInhibit"), m_powerMgmtCookie);
         m_powerMgmtCookie = 0;
+        m_powerMgmtOwner.clear();
     }
     if (m_logindFd >= 0) {
         ::close(m_logindFd);

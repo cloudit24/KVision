@@ -90,6 +90,57 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.3" date="2026-12-26">
+      <description>
+        <p>Fixes silent Unix SIGPIPE crashes, improves cross-platform primary-monitor detection and window reset, and resolves WebUI security, restore, audit log, decoder, and UI issues.</p>
+        <ul>
+          <li>Ignored SIGPIPE on Unix/Linux and hardened config watcher, auxiliary process startup/teardown, diagnostic log mutex handling, and libPlayCtrl.so loading</li>
+          <li>Added cross-platform primary monitor resolution (Windows, X11, macOS, KDE Plasma and GNOME Wayland) and synced Reset window positions across all open windows onto the primary screen</li>
+          <li>Fixed WebUI backup restore/import NVR preservation, HTTPS-only config import, PowerShell 5.1 TLS key generation on Windows, password redaction edge cases, and IP ACL parsing</li>
+          <li>Widened and localized the WebUI Audit Log table without wrapping Time/Type/IP/User/Action columns</li>
+          <li>Fixed Eco/Ultra-Eco/Auto-GPU thresholds, QmlAVDecoder stream type flags and keyFramesOnly resume sync, WindowVisibilityWatcher guards, and Layout Groups Collapsed by default label</li>
+          <li>Fixed cross-platform .conf import in WebUI and GUI (closed QTemporaryDir staging, UTF-8 BOM stripping, read-only safety, QSettings::sync() retries, and bidirectional Linux/Windows path sanitization)</li>
+          <li>Fixed Windows Inno Setup installer version detection from CMakeLists.txt</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.2" date="2026-12-26">
+      <description>
+        <p>Expands the Web Remote Control panel with backup management, NVR health monitoring, dynamic diagnostic logging, audit log viewing, window controls, and unified HTTPS-only export/import security.</p>
+        <ul>
+          <li>Added WebUI backup manager discovering systemd backup service files and .bak backups, with local create/restore, mandatory pre-restore backup, double confirmation, and HTTPS-only sanitized or full downloads</li>
+          <li>Aligned Configuration Import/Export with HTTPS-only sanitized/full downloads, double confirmation, and automatic pre-import safety backups</li>
+          <li>Added WebUI NVR status monitor with alert muting, dynamic diagnostic log toggle and download, and a read-only audit log viewer</li>
+          <li>Added auxiliary window open/close, 3-second monitor identification overlay, window placement controls, viewport badge font size stepper, grid preview badge hiding, and collapsible sections</li>
+          <li>Redesigned WebUI header into a compact 2-row navigation bar and fixed Windows temp file locking, audit query decoding, and .bak restore safety</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.1" date="2026-12-26">
+      <description>
+        <p>Adds headless SSH/console control for the Web Remote Control panel, live running-instance version inspection, and cross-platform multi-monitor window placement with auxiliary view restoration.</p>
+        <ul>
+          <li>Added headless CLI commands (kvision remote status, setup, enable, disable, config) to configure and toggle the LAN WebUI on a running instance over user-scoped local IPC, with offline KVision.conf fallback and live GUI sync</li>
+          <li>Added kvision version and kvision status commands (with --running and --json) to inspect the running KVision version, PID, uptime, and WebUI URLs without a display server</li>
+          <li>Lazy-loaded Hikvision libPlayCtrl.so on Linux so headless CLI output and JSON pipes stay clean without XOpenDisplay noise from libSuperRender.so</li>
+          <li>Added cross-platform multi-monitor window placement and open auxiliary window restoration across restarts (including Linux Wayland multi-monitor support)</li>
+          <li>Added auxiliary window loaded-view persistence, Settings toggles, and a Reset window positions to default button</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.0" date="2026-12-25">
+      <description>
+        <p>Major release combining all 3.3.0 beta updates with remote access security, performance profiles, and interface improvements. GPU decoding and the web remote control panel remain disabled by default.</p>
+        <ul>
+          <li>Added opt-in hardware (GPU) video decoding globally, per layout, and for auxiliary windows with automatic VRAM/RAM safety guards, freeze-free live switching, dynamic slot rebalancing, and detailed decoding badges</li>
+          <li>Added a disabled-by-default HTTPS LAN Web Remote Control panel with per-window sections, live grid preview and on-demand frame capture, system charts, display and context-menu toggles, config export/import, workstation name, and a custom update channel</li>
+          <li>Added desktop-only Default-Deny IP/CIDR Access Control and a persistent 30-day remote access audit log viewable read-only in Settings (retention configured via KVision.conf)</li>
+          <li>Added Normal, Eco (configurable 5/8/10/12/15 FPS cap and smart high-res grid downscaling), and Ultra-Eco performance profiles plus per-window pause of decoding and rendering when minimized (Windows, X11, and Wayland)</li>
+          <li>Redesigned Layout Groups editor, unified segmented action bars with adjustable transparency, dedicated Decoding &amp; Quality and Remote Control tabs, and dual-line CPU, GPU, and VRAM charts including integrated GPUs</li>
+          <li>Improved Linux Keep Awake D-Bus recovery and fixed language-switch freezes, IP ACL persistence, un-minimize playback resume, remote restart conflicts, NVR layout naming, and window size persistence</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.2.0" date="2026-12-21">
       <description>
         <ul>

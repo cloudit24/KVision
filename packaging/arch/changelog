@@ -1,3 +1,55 @@
+3.3.3
+  * Ignored SIGPIPE on Unix/Linux to eliminate silent crashes when opening auxiliary windows from WebUI, and hardened QFileSystemWatcher, auxiliary process startup/teardown, diagnostic log mutex handling, RemoteControl::syncWithConfig(), and libPlayCtrl.so loading
+  * Resolved the primary monitor cross-platform (native QGuiApplication::primaryScreen() on Windows/X11/macOS; KDE Plasma kwinoutputconfig.json and GNOME monitors.xml on multi-monitor Linux Wayland) across startup, fallback, save, and reset
+  * Synced Reset window positions across all open Main and Auxiliary processes via placementResetEpoch/IPC and reliably moved every window back to the primary screen (Wayland hide + fresh xdg_toplevel anchor with quitOnLastWindowClosed guard; Windows/X11 60 ms geometry follow-up)
+  * Fixed WebUI backup restore/import NVR preservation, HTTPS-only POST /api/config/import, update/release URL validation, TLS rollback, PowerShell 5.1 (.NET 4.8) DER PKCS#1 TLS key export, password redaction edge cases, and IP ACL parsing
+  * Widened and localized the WebUI Audit Log modal (no-wrap on Time/Type/IP/User/Action, LNG_01069-LNG_01074, e.iso || e.isoTime)
+  * Fixed Eco/Ultra-Eco/Auto-GPU reactive camera thresholds and 1x1 exclusion, QmlAVDecoder stream type flags and keyFramesOnly resume sync, WindowVisibilityWatcher guards, cross-process diagnostic logging sync, clean quit unification, and Layout Groups "Collapsed by default" label (LNG_00623)
+  * Fixed cross-platform .conf import in WebUI and GUI (closed QTemporaryDir staging, UTF-8 BOM stripping, read-only source safety, 8 MB upload limit, QSettings::sync() AccessError retries, and bidirectional Linux/Windows path sanitization for downloadTempPath and RemoteControl certPath/keyPath)
+  * Fixed Windows Inno Setup installer version detection from CMakeLists.txt (VER_MAJ/VER_MIN/VER_PAT + VersionInfoVersion)
+
+3.3.2
+  * Added WebUI configuration backup manager discovering systemd service backups (`backups/*.conf|*.ini`) and `.bak` files, with local create/restore, mandatory pre-restore safety backup, double confirmation, and HTTPS-only sanitized (redacted passwords) or full download
+  * Applied consistent HTTPS-only export (sanitized/full) and double-confirmed pre-import backup security rules to Configuration Import/Export
+  * Added WebUI NVR status monitor with alert muting, dynamic restart-free diagnostic log toggle and download, and a read-only audit log viewer
+  * Added WebUI auxiliary window open/close (bypassing desktop GUI close dialog), 3-second monitor identification overlay, window placement settings, viewport badge font size stepper, grid preview badge hiding, and collapsible sections
+  * Redesigned WebUI header into a 2-row bar with compact icon navigation (`Statistics`, `NVR`, `Backups`, `Audit log`) that fits cleanly across all 23 languages
+  * Fixed Windows `QTemporaryFile` sharing lock in config sanitization, `QUrl::FullyDecoded` query parsing in `/api/audit-log`, and `.bak` restore temp copying
+
+3.3.1
+  * Added headless SSH/console CLI control (`kvision remote status|setup|enable|disable|config`) over local user-scoped IPC with live GUI sync and offline KVision.conf fallback
+  * Added `kvision version [--running] [--json]` and `kvision status [--json]` to inspect the running instance version, PID, uptime, and WebUI URLs without X11/Wayland
+  * Lazy-loaded Hikvision `libPlayCtrl.so` on Linux to eliminate `libSuperRender.so` `XOpenDisplay` stdout noise in headless CLI mode while keeping background PlayM4 pre-warming on GUI startup
+  * Added cross-platform multi-monitor window placement and open auxiliary window restoration across restarts (`rememberWindowPlacement`), including Linux Wayland multi-monitor `wl_output` anchor support, monitor serial/name matching, and safe `availableGeometry()` clamping
+  * Added auxiliary window loaded-view persistence (`rememberAuxiliaryLayouts`) and a Reset window positions to default button in General Settings
+  * Fixed Flatpak and Nix CI linkage verification for lazy-loaded `libPlayCtrl.so`
+  * Fixed WebUI live grid preview snapshot capture on large grids (e.g. 9x9 / 81 cameras) by removing the 36-cell cap, batching grabs with adaptive resolution/quality, and increasing capture/IPC timeouts and buffer limits
+  * Expanded the WebUI live grid preview modal to fill the entire browser viewport with a single compact header bar (info tooltip, capture time, actions), preserved layout aspect ratio (16:9 / 4:3), and per-camera videoFillMode (fit / fill / stretch)
+
+3.3.0
+  * Added opt-in hardware (GPU) video decoding (global, per-layout, and auxiliary window controls) with shared slot limits, automatic VRAM/RAM safety guard, freeze-free live switching, dynamic slot rebalancing, tighter hardware frame queues, circuit breaker, and detailed decoding badges
+  * Added a global live stream quality switch (Auto / Main / Sub) and dedicated Decoding & Quality and Remote Control tabs in Settings
+  * Added a disabled-by-default HTTPS LAN Web Remote Control panel with per-window sections, live grid preview with on-demand frame capture, live system charts, display and context-menu toggles, config export/import with optional restart, remote restart, workstation name, remembered form settings, and a protected custom update channel
+  * Added desktop-only Default-Deny IP/CIDR Access Control with live IP tester and recently blocked list, plus a persistent 30-day remote access audit log viewable read-only in Settings (retention configurable only via KVision.conf)
+  * Added performance profiles for weaker hardware (Normal, Eco with configurable 5/8/10/12/15 FPS cap, smart >960px grid downscaling and non-smoothed tiles, Ultra-Eco keyframes-only for >4 camera grids) and true per-window pause of video decoding and rendering when minimized across Windows, X11, and Linux Wayland
+  * Redesigned Layout Groups editor with live top-bar preview and drag-and-drop, unified live/archive/recorder action bars with configurable transparency, and added dual-line CPU/GPU/VRAM charts (total system vs. KVision) including integrated GPUs
+  * Re-acquired Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors on late start or service restart; fixed language-switch freezes/crashes, IP ACL persistence, un-minimize resume, remote restart conflicts, NVR layout naming, version wrapping, and window size persistence
+
+3.3.0beta3
+  * Re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors (org.freedesktop.ScreenSaver, org.gnome.SessionManager, org.freedesktop.PowerManagement.Inhibit) whenever a desktop service starts late at login or restarts
+
+3.3.0beta2
+  * Added an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with an in-flight reservation buffer so remaining cameras safely stay on CPU when graphics memory runs low, without slowing down grid startup
+  * Added freeze-free live CPU/GPU layout switching with slot/VRAM pre-check (skipping unnecessary reloads), gentle per-tile stagger, and debounced dynamic viewport rebalancing when raising or lowering the GPU slot limit
+  * Reduced per-stream GPU VRAM usage with tighter hardware decoder frame queues, added an automatic 30-second allocation-failure circuit breaker, and added a VRAM limit indicator in Settings and the web remote panel
+
+3.3.0beta1
+  * Added opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM usage charts (total system vs. KVision) with integrated GPU support (Intel i915/xe, AMD APU, Windows shared GPU memory)
+  * Added a global live stream quality switch (Auto / Main / Sub) for cameras set to Auto mode
+  * Added a built-in, disabled-by-default HTTPS LAN Web Remote Control panel with separate sections for the main window and each auxiliary window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, live system statistics charts, overlay/context-menu checkboxes, config export/import, update checks, and remote restart
+  * Added dedicated Decoding & Quality and Remote Control tabs in Settings, plus a protected custom update channel field
+  * Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflicts, auxiliary window GPU startup race, integrated GPU /proc/<pid>/fdinfo stats reading, default NVR layout naming in the web panel and Tools window, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions
+
 3.2.0
   * Added video fit / aspect ratio controls (Keep aspect ratio, Fill / Crop, Stretch) globally, per camera (with bulk toggle), and per viewport (right-click submenu and Layout & Grid Tools), plus a Reset viewports action
   * Added Keep System Awake and Prevent Screen Blanking options (Windows and Linux/Flatpak), autostart on login, and start in fullscreen

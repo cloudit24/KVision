@@ -3,75 +3,2935 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KVision</title>
+<title>KVision VMS</title>
+<link rel="icon" type="image/png" sizes="128x128" href="/icon.png">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icon.png">
 <style>
-  body { margin: 0; background: #0f151b; color: #eee; font: 16px/1.4 "DejaVu Sans Condensed", system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { font-size: 20px; margin: 0; }
-  h2 { font-size: 14px; color: #00f5d4; margin: 0 0 12px; }
-  p { margin: 4px 0 20px; color: #a3b0bd; font-size: 14px; }
-  section { background: #141a21; border: 1px solid #2a3540; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; }
-  button { flex: 1 1 140px; min-height: 48px; padding: 8px 14px; font: inherit; color: #eee; background: #1c242c; border: 1px solid #2a3540; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
-  button:hover { background: #2a3540; }
-  button:focus-visible { outline: 2px solid #ff7a00; outline-offset: 2px; }
-  button[aria-pressed="true"] { border-color: #00f5d4; color: #00f5d4; }
-  button:disabled { color: #8898a6; cursor: default; }
+  :root {
+    --bg: #0f151b;
+    --card: #141a21;
+    --ctrl: #1c242c;
+    --ctrl-hover: #2a3540;
+    --border: #2a3540;
+    --text: #eeeeee;
+    --muted: #8898a6;
+    --accent: #00f5d4;
+    --accent-bg: #122b2e;
+    --warn: #ff7a00;
+    --warn-bg: #261b12;
+    --ok: #22c55e;
+    --ok-bg: #102819;
+    --err: #ef4444;
+    --err-bg: #2a1414;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 "DejaVu Sans Condensed", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+  .header-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .header-ghost-btn {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 6px;
+    color: var(--muted);
+    background: transparent;
+    border-color: #24303b;
+  }
+  .header-ghost-btn:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--ctrl);
+    border-color: #3f5060;
+  }
+  .header-ghost-btn svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .header-nav {
+    border-top: 1px solid #22303c;
+    padding-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .header-nav button {
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-nav button > span:not(.pill) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-nav button svg { width: 14px; height: 14px; flex: 0 0 auto; }
+  @media (max-width: 600px) {
+    .header-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .btn-icon { width: 14px; height: 14px; flex: 0 0 auto; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .app-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #0d1218;
+    border: 1px solid var(--border);
+    padding: 3px;
+  }
+  h1 { font-size: 18px; margin: 0; color: var(--accent); letter-spacing: 0.02em; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    background: var(--ctrl); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill.https { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.http { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+  .pill.update { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.offline { color: var(--err); border-color: var(--err); background: var(--err-bg); }
+
+  fieldset {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px 16px;
+    margin: 0 0 14px;
+  }
+  legend {
+    padding: 0 6px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row.stack-mobile > * { flex: 1 1 150px; }
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 36px; padding: 6px 14px;
+    font: inherit; font-size: 12px; font-weight: 700;
+    color: #cfd8dc; background: var(--ctrl);
+    border: 1px solid var(--border); border-radius: 6px;
+    cursor: pointer; transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  button:hover:not(:disabled) { background: var(--ctrl-hover); border-color: #4f6272; color: #ffffff; }
+  button:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  button[aria-pressed="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  button.primary {
+    background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
+  }
+  button.primary:hover:not(:disabled) { background: #183a3e; }
+  button.warn { border-color: #6b471e; color: #f5b971; background: var(--warn-bg); }
+  button.warn:hover:not(:disabled) { border-color: var(--warn); color: #ffffff; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--accent); }
+
+  .divider { height: 1px; background: #22303c; margin: 12px 0; }
+  .unlock-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #e2e8f0; cursor: pointer; margin-bottom: 8px;
+  }
+  .unlock-row input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+  input[type="text"] {
+    flex: 1 1 240px; min-height: 34px; padding: 6px 10px;
+    font: inherit; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--warn); }
+  input[type="text"]:disabled { color: #788896; background: #11161d; }
+  .hint { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+  .status-line { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .status-line.ok { color: var(--ok); }
+  .status-line.err { color: var(--err); }
+
+  /* Modal: Live Grid Simulation */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(5, 8, 12, 0.86);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(1400px, 98vw);
+    height: min(860px, 94vh);
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  }
+  .modal-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+  .live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--ok);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  #gridModal {
+    padding: 0;
+  }
+  #gridModal .modal {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #gridModal .modal-header {
+    padding: 6px 12px;
+    gap: 6px 10px;
+  }
+  #gridModal .modal-header button {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: 11px;
+  }
+  .info-tip {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    justify-content: center;
+    cursor: help;
+    color: var(--muted);
+  }
+  .grid-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px;
+    overflow: auto;
+    display: flex;
+    background: #0a0e12;
+  }
+  .grid-stage.dense {
+    padding: 6px;
+  }
+  .grid-canvas {
+    margin: auto;
+    display: grid;
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+  .grid-canvas.dense {
+    gap: 3px;
+  }
+  .grid-canvas.dense .tile {
+    padding: 3px 4px;
+  }
+  .grid-canvas.dense .badge {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+  .grid-canvas.dense .cam-badge {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+  .tile {
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    background: linear-gradient(145deg, #131a22 0%, #0d1218 100%);
+    border: 1px solid #26323d;
+    border-radius: 5px;
+    padding: 6px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .tile.flowing { border-color: #1f4d36; }
+  .tile.connecting { border-color: #6b471e; }
+  .tile.error { border-color: #7f1d1d; }
+  .tile.empty { border-style: dashed; background: #0b0f14; opacity: 0.6; }
+  .badges-top { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; z-index: 1; }
+  .badge {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    padding: 2px 5px; border-radius: 4px;
+    font-size: 9px; font-weight: 700; line-height: 1.25;
+    background: rgba(18, 18, 20, 0.78);
+    border: 1px solid var(--accent);
+    color: var(--text);
+  }
+  .badge.sub { border-color: var(--warn); }
+  .badge.gpu { border-color: var(--ok); color: #bbf7d0; }
+  .badge.cpu { border-color: #64748b; color: #cbd5e1; }
+  .badge .q-main { color: var(--accent); }
+  .badge .q-sub { color: var(--warn); }
+  .badge .t-gpu { color: var(--ok); }
+  .badge .t-cpu { color: #94a3b8; }
+  .badge .sep { color: #475569; }
+  .flow-center {
+    text-align: center;
+    padding: 4px 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .flow-center .state-label { display: inline-flex; align-items: center; gap: 5px; }
+  .flow-bar {
+    position: relative; height: 2px; margin: 5px auto 0; max-width: 75%;
+    border-radius: 2px; background: #1e293b; overflow: hidden;
+  }
+  .tile.flowing .flow-bar::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, #22c55e 50%, transparent 100%);
+    animation: slide 1.8s linear infinite;
+  }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .tile.flowing .state-label { color: #86efac; }
+  .tile.connecting .state-label { color: #fcd34d; }
+  .tile.error .state-label { color: #fca5a5; }
+  .tile.paused .state-label, .tile.empty .state-label { color: #64748b; }
+  .cam-badge {
+    position: relative; z-index: 1;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px; font-weight: 700;
+    background: rgba(18, 18, 20, 0.8);
+    border: 1px solid var(--warn);
+    color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tile.has-frame { background: #000; }
+  .tile-frame {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: fill; opacity: 0.88; z-index: 0; pointer-events: none;
+  }
+  .tile-frame.fit-contain { object-fit: contain; }
+  .tile-frame.fit-cover { object-fit: cover; }
+  .tile-frame.fit-stretch { object-fit: fill; }
+  .tile.has-frame .flow-center { opacity: 0; pointer-events: none; }
+  .layout-item {
+    display: flex; align-items: stretch; gap: 4px; flex: 1 1 220px;
+  }
+  .layout-item > .layout-main {
+    flex: 1 1 auto; justify-content: flex-start; min-width: 0;
+  }
+  .layout-item > .layout-main span:last-child {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mode-pill {
+    flex: 0 0 60px; padding: 4px 6px; font-size: 10px; font-weight: 700; gap: 4px;
+    border-radius: 6px;
+  }
+  .mode-pill.gpu {
+    color: #22c55e; border-color: #22c55e; background: #102819;
+  }
+  .mode-pill.gpu:hover:not(:disabled) { background: #173d25; color: #4ade80; border-color: #4ade80; }
+  .mode-pill.def {
+    color: #38bdf8; border-color: #2b6b8f; background: #0f2230;
+  }
+  .mode-pill.def:hover:not(:disabled) { background: #173245; color: #7dd3fc; border-color: #38bdf8; }
+  .mode-pill.cpu {
+    color: #94a3b8; border-color: #475569; background: #1a2027;
+  }
+  .mode-pill.cpu:hover:not(:disabled) { background: #242d37; color: #cbd5e1; border-color: #64748b; }
+  .mode-pill svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .stepper-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .stepper-label { font-size: 12px; color: #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; }
+  .stepper button { min-height: 30px; width: 30px; padding: 0; font-size: 14px; }
+  .stepper input[type="number"] {
+    width: 56px; min-height: 30px; padding: 4px 6px; text-align: center;
+    font: inherit; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+    -moz-appearance: textfield;
+  }
+  .stepper input[type="number"]:focus { outline: none; border-color: var(--warn); }
+  .stepper input[type="number"]::-webkit-outer-spin-button,
+  .stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .file-picker {
+    flex: 1 1 260px;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+  }
+  .file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cfd8dc;
+    background: var(--ctrl);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .file-btn:hover {
+    background: var(--ctrl-hover);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .file-btn svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .file-input-hidden:focus-visible + .file-btn {
+    outline: 2px solid var(--warn);
+    outline-offset: 2px;
+  }
+  .file-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-name.selected {
+    color: var(--accent);
+    border-color: #214f52;
+  }
+  .status-line a { color: var(--accent); text-decoration: underline; }
+  .status-line.checking { color: var(--accent); }
+  .header-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .stats-modal {
+    width: min(820px, 96vw);
+    height: auto;
+    max-height: 92vh;
+  }
+  .stats-body {
+    padding: 14px 16px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0a0e12;
+  }
+  .stat-card {
+    background: #10161d;
+    border: 1px solid #1f332c;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #00ff66;
+  }
+  .stat-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .stat-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .stat-canvas {
+    width: 100%;
+    height: 76px;
+    display: block;
+    border-radius: 4px;
+    background: #0c1216;
+  }
+  .modal-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .aux-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #22303c;
+  }
+  .aux-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    background: #10161d;
+    border: 1px solid #2a3540;
+    color: var(--text);
+  }
+  .aux-chip-id {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .aux-chip-name.empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .aux-gpu-pill {
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok);
+  }
+  .aux-layout-tag {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0b0f13;
+    background: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .aux-fieldset {
+    border-color: #214f52;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #22303c;
+  }
+  .section-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  .section-status .active-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-status .active-name.empty {
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-actions button {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .aux-layouts .aux-layout-btn {
+    flex: 1 1 160px;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+  .aux-layouts .aux-layout-btn span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dec-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 10px;
+    background: #10161d;
+    border: 1px solid #22303c;
+    border-radius: 6px;
+  }
+  .dec-item-all {
+    background: #12202a;
+    border-color: #214f52;
+    margin-bottom: 10px;
+  }
+  .dec-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 180px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .dec-label .dec-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dec-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .dec-seg button {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: 11px;
+    border-radius: 5px;
+  }
+  .dec-seg button.active-def {
+    background: #0f2230;
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+  .dec-seg button.active-gpu {
+    background: #102819;
+    border-color: #22c55e;
+    color: #22c55e;
+  }
+  .dec-seg button.active-cpu {
+    background: #1a2027;
+    border-color: #94a3b8;
+    color: #e2e8f0;
+  }
+  .layout-main .layout-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 6px 14px;
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #e2e8f0;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s;
+  }
+  .chk-row:hover:not(.disabled) {
+    background: var(--ctrl);
+  }
+  .chk-row.master {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .chk-row.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .chk-row input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chk-row.disabled input[type="checkbox"] {
+    cursor: not-allowed;
+  }
+
+  /* Collapsible fieldsets */
+  fieldset.collapsible > legend {
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  fieldset.collapsible > legend:hover { color: #5efce8; }
+  fieldset.collapsible > legend .chev {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform 0.14s;
+    color: var(--muted);
+  }
+  fieldset.collapsible.collapsed { padding-bottom: 10px; }
+  fieldset.collapsible.collapsed > legend .chev { transform: rotate(-90deg); }
+  fieldset.collapsible.collapsed > .fs-body { display: none; }
+
+  /* Hide badges toggle inside grid preview */
+  .grid-canvas.hide-badges .badges-top,
+  .grid-canvas.hide-badges .cam-badge { display: none; }
+
+  /* Generic dialog modals (NVR, Audit, Backups, Restore) */
+  .dialog-modal {
+    width: min(860px, 96vw);
+    height: auto;
+    max-height: 90vh;
+  }
+  .dialog-modal.wide { width: min(1200px, 96vw); }
+  .dialog-modal.narrow { width: min(520px, 94vw); }
+  .dialog-body {
+    padding: 14px 16px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #0a0e12;
+  }
+  .banner {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    border: 1px solid var(--warn);
+    background: var(--warn-bg);
+    color: #fde68a;
+  }
+  .banner.danger {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: #fecaca;
+  }
+  .list-card {
+    background: #10161d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .list-card.has-error { border-color: var(--err); }
+  .list-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .list-card-meta { font-size: 11px; color: var(--muted); }
+  .list-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .list-card-actions button { min-height: 28px; padding: 3px 9px; font-size: 11px; }
+  .err-list { margin: 0; padding-left: 16px; color: #fca5a5; font-size: 11px; }
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .audit-table th, .audit-table td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  .audit-table th { color: var(--muted); font-weight: 700; position: sticky; top: 0; background: #0a0e12; white-space: nowrap; }
+  .audit-table td.nowrap { white-space: nowrap; word-break: normal; }
+  .audit-table td.detail-col { word-break: break-word; overflow-wrap: anywhere; }
+  .pill.err { color: var(--err); border-color: var(--err); background: var(--err-bg); }
+  .pill.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+  button.danger { border-color: #991b1b; color: #fecaca; background: #3b1212; }
+  button.danger:hover:not(:disabled) { border-color: var(--err); background: #5a1a1a; color: #fff; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
 </style>
 </head>
 <body>
 <main>
-  <h1 id="title"></h1>
-  <p id="info" role="status"></p>
-  <section><h2 data-l="layouts"></h2><div class="row" id="layouts"></div></section>
-  <section><h2 data-l="streams"></h2><div class="row" id="streams"></div></section>
-  <section><h2 data-l="program"></h2><div class="row" id="program"></div></section>
+  <div class="header-card">
+    <div class="header-top">
+      <div class="brand">
+        <img class="app-icon" src="/icon.png" alt="KVision" width="38" height="38">
+        <div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h1 id="title" style="margin:0;">KVision VMS</h1>
+            <span class="pill" id="stationPill" style="display:none; color:#00f5d4; border-color:#214f52; background:#10232b; font-size:11px;"></span>
+          </div>
+          <div class="meta">
+            <span id="versionText">&hellip;</span>
+            <span class="pill" id="protoPill">HTTPS</span>
+            <span class="pill" id="appUptimePill" style="display:none; font-variant-numeric:tabular-nums;"></span>
+            <span class="pill update" id="updatePill" style="display:none;"></span>
+            <span class="pill offline" id="offlinePill" style="display:none;"></span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="header-ghost-btn" id="toggleAllSectionsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+        <span id="toggleAllSectionsText" data-l="collapseAll">Collapse all</span>
+      </button>
+    </div>
+    <div class="header-nav">
+      <button type="button" class="primary" id="openStatsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span id="openStatsText" data-l="statsNavShort">Statistics</span>
+      </button>
+      <button type="button" id="openNvrBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        <span data-l="nvrNavShort">NVR</span>
+        <span class="pill" id="nvrHeaderPill" style="display:none;"></span>
+      </button>
+      <button type="button" id="openBackupsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        <span data-l="backups">Backups</span>
+      </button>
+      <button type="button" id="openAuditBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-l="auditLog">Audit log</span>
+      </button>
+    </div>
+  </div>
+
+  <fieldset class="collapsible" data-section="main">
+    <legend><span class="chev">&#9662;</span><span data-l="layouts">Layouts</span> &bull; <span data-l="mainWindowLabel">Main window</span></legend>
+    <div class="fs-body">
+      <div class="section-head">
+        <div class="section-status">
+          <span class="dot" id="mainDot"></span>
+          <span class="active-name" id="mainActiveName">&hellip;</span>
+          <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+        </div>
+        <div class="section-actions">
+          <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
+          <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
+        </div>
+      </div>
+      <div class="row aux-layouts" id="layouts"></div>
+    </div>
+  </fieldset>
+
+  <div id="auxSections"></div>
+
+  <fieldset class="collapsible" data-section="windows">
+    <legend><span class="chev">&#9662;</span><span data-l="windowsSection">Windows &amp; Placement</span></legend>
+    <div class="fs-body">
+      <div class="row stack-mobile">
+        <button type="button" id="openAuxBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span id="openAuxText" data-l="openAuxWindow">Open auxiliary window</span>
+        </button>
+        <button type="button" id="identifyMonitorsBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-l="identifyMonitors">Identify monitors</span>
+        </button>
+      </div>
+      <div class="divider"></div>
+      <div class="chk-grid">
+        <label class="chk-row">
+          <input type="checkbox" id="rememberWindowPlacementChk">
+          <span data-l="rememberWindowPlacement">Remember window positions across restarts</span>
+        </label>
+        <label class="chk-row">
+          <input type="checkbox" id="rememberAuxLayoutsChk">
+          <span data-l="rememberAuxiliaryLayouts">Remember loaded view in auxiliary windows</span>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="warn" id="resetPlacementsBtn" data-l="resetWindowPlacements">Reset window positions to default</button>
+        <span class="status-line" id="placementsMsg" style="margin-top:0;"></span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="streams">
+    <legend><span class="chev">&#9662;</span><span data-l="streams">Global stream</span></legend>
+    <div class="fs-body">
+      <div class="row stack-mobile" id="streams"></div>
+      <div class="divider"></div>
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <div class="stepper-label">
+          <span data-l="globalDecodingLabel">Video Decoding (GPU / CPU)</span>
+        </div>
+        <div class="dec-seg" id="globalDecodingSeg"></div>
+      </div>
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <div class="stepper-label">
+          <span data-l="perfProfileLabel">Performance profile (weak hardware)</span>
+        </div>
+        <div class="dec-seg" id="perfProfileSeg"></div>
+      </div>
+      <div class="stepper-row" id="ecoFpsRow" style="margin-bottom:8px; display:none;">
+        <div class="stepper-label">
+          <span data-l="ecoMaxFpsLabel">Grid FPS limit (Eco)</span>
+        </div>
+        <div class="dec-seg" id="ecoFpsSeg"></div>
+      </div>
+      <div class="stepper-row">
+        <div class="stepper-label">
+          <span data-l="maxGpuSlots">Max concurrent GPU slots</span>
+          <span class="pill" id="gpuSlotsLivePill">0/8</span>
+        </div>
+        <div class="stepper">
+          <button type="button" id="slotsMinusBtn">&minus;</button>
+          <input type="number" id="slotsInput" min="1" max="64" value="8">
+          <button type="button" id="slotsPlusBtn">+</button>
+        </div>
+      </div>
+      <label class="chk-row" style="margin-top:8px;">
+        <input type="checkbox" id="allowGpuAuxChk">
+        <span data-l="allowGpuInAux">Allow GPU decoding in auxiliary windows</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="layoutDecoding">
+    <legend><span class="chev">&#9662;</span><span data-l="layoutDecodingSection">Video decoding per layout</span></legend>
+    <div class="fs-body">
+      <div class="dec-item dec-item-all" id="allLayoutsDecodingRow"></div>
+      <div class="dec-list" id="layoutDecodingList"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="display">
+    <legend><span class="chev">&#9662;</span><span data-l="displaySection">Display &amp; Viewport Overlays</span></legend>
+    <div class="fs-body">
+      <div class="chk-grid" id="displayToggles"></div>
+      <div class="divider"></div>
+      <div class="stepper-row">
+        <div class="stepper-label">
+          <span data-l="viewportBadgeFontSize">Viewport badge font size</span>
+        </div>
+        <div class="stepper">
+          <button type="button" id="badgeFontMinusBtn">&minus;</button>
+          <input type="number" id="badgeFontInput" min="1" max="72" value="8">
+          <button type="button" id="badgeFontPlusBtn">+</button>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="contextMenu">
+    <legend><span class="chev">&#9662;</span><span data-l="contextMenuSection">Right-click context menu</span></legend>
+    <div class="fs-body">
+      <div id="cmMasterRow"></div>
+      <div class="divider"></div>
+      <div class="chk-grid" id="cmItems"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="diagnostics">
+    <legend><span class="chev">&#9662;</span><span data-l="diagnosticsSection">Diagnostics &amp; Logs</span></legend>
+    <div class="fs-body">
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <div class="stepper-label">
+          <span data-l="nvrStatus">NVR Status</span>
+          <span class="pill" id="nvrSummaryPill">--</span>
+        </div>
+        <div class="section-actions">
+          <button type="button" id="diagNvrCheckBtn" data-l="nvrCheckNow">Check now</button>
+          <button type="button" class="primary" id="diagOpenNvrBtn" data-l="nvrStatus">NVR Status</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <label class="chk-row" style="padding:0;">
+          <input type="checkbox" id="diagLogsChk">
+          <span data-l="enableDiagLogs">Enable diagnostic logs</span>
+        </label>
+        <div class="section-actions">
+          <span class="pill" id="diagLogSizePill">--</span>
+          <button type="button" id="downloadDiagLogBtn" data-l="downloadDiagLog">Download diagnostic log</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <button type="button" id="diagOpenAuditBtn" data-l="auditLog">Audit log</button>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="config">
+    <legend><span class="chev">&#9662;</span><span data-l="configSection">Configuration (Import / Export)</span></legend>
+    <div class="fs-body">
+      <div class="banner" data-l="backupPasswordNotice" style="margin-bottom:8px;">Security notice: Configuration backups contain stored NVR, camera, and WebUI passwords.</div>
+      <div class="banner danger" id="configHttpBanner" style="display:none; margin-bottom:8px;" data-l="backupHttpsOnly">Downloads are disabled in plain HTTP mode. Enable HTTPS to download backup files.</div>
+      <div class="row stack-mobile">
+        <button type="button" class="primary" id="exportConfigSanitizedBtn" data-l="downloadSanitized">Download (no passwords)</button>
+        <button type="button" class="warn" id="exportConfigFullBtn" data-l="downloadFull">Download full (with passwords)</button>
+        <button type="button" id="openBackupsBtn2" data-l="manageBackups">Manage backups</button>
+      </div>
+      <div class="divider"></div>
+      <div class="file-row">
+        <div class="file-picker">
+          <input type="file" id="importFileInput" class="file-input-hidden" accept=".conf,.ini">
+          <label for="importFileInput" class="file-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span data-l="chooseFile">Choose file...</span>
+          </label>
+          <div class="file-name" id="importFileName" data-l="noFileSelected">No file selected</div>
+        </div>
+        <button type="button" class="warn" id="importConfigBtn" disabled data-l="importConfig">Import configuration</button>
+      </div>
+      <label class="unlock-row" style="margin-top:8px; margin-bottom:0;">
+        <input type="checkbox" id="restartAfterImport" checked>
+        <span data-l="restartAfterImport">Restart KVision automatically after import</span>
+      </label>
+      <div class="status-line" id="configMsg"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="program">
+    <legend><span class="chev">&#9662;</span><span data-l="program">Program &amp; Updates</span></legend>
+    <div class="fs-body">
+      <div class="row stack-mobile" id="program"></div>
+      <div class="status-line" id="updateStatusLine"></div>
+
+      <div class="divider"></div>
+      <label class="unlock-row">
+        <input type="checkbox" id="unlockChannel">
+        <span data-l="unlockChannel">Unlock custom update channel</span>
+      </label>
+      <div class="row">
+        <input type="text" id="channelInput" disabled placeholder="Arkanista/KVision" spellcheck="false" autocomplete="off">
+        <button type="button" class="primary" id="saveChannelBtn" disabled data-l="save">Save</button>
+        <button type="button" id="resetChannelBtn" disabled data-l="resetDefault">Default</button>
+      </div>
+      <p class="hint" data-l="channelHint">Default: Arkanista/KVision. Accepts owner/repo or a full https:// URL to version.json.</p>
+      <div class="status-line" id="channelMsg"></div>
+    </div>
+  </fieldset>
 </main>
+
+<div class="modal-backdrop" id="gridModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="live-dot"></span>
+        <span id="gridTitle">Live grid preview</span>
+        <span class="pill" id="gridWindowPill"></span>
+        <span class="pill" id="gridDimPill"></span>
+        <span class="pill" id="gridFlowPill"></span>
+        <span class="pill" id="gridGpuPill"></span>
+        <span class="pill" id="gridVramPill"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="toggleBadgesBtn" aria-pressed="false" data-l="hideBadges">Hide badges</button>
+        <span class="pill info-tip" id="gridNoticeTip" title="Live video is intentionally omitted to save CPU, GPU, and network resources.">i</span>
+        <span class="pill" id="captureTimePill" style="display:none;"></span>
+        <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
+        <button type="button" id="clearFramesBtn" style="display:none;" data-l="clearFrames">Clear frames</button>
+        <button type="button" id="closeGridBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="grid-stage" id="gridStage">
+      <div class="grid-canvas" id="gridCanvas"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nvrModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span data-l="nvrStatus">NVR Status</span>
+        <span class="pill" id="nvrModalStatePill" style="display:none;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary" id="nvrCheckNowBtn" data-l="nvrCheckNow">Check now</button>
+        <button type="button" id="closeNvrBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="dialog-body" id="nvrBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal wide">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span data-l="auditLog">Audit log</span>
+        <span class="pill" id="auditRetentionPill"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="refreshAuditBtn" data-l="refresh">Refresh</button>
+        <button type="button" id="closeAuditBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="row" style="justify-content:space-between;">
+        <div class="dec-seg" id="auditCatSeg"></div>
+        <input type="text" id="auditSearchInput" placeholder="Search..." style="max-width:260px;">
+      </div>
+      <div id="auditTableWrap" style="overflow:auto; max-height:60vh;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="backupsModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span data-l="backups">Backups</span>
+        <span class="pill mono" id="backupsDirPill" style="max-width:340px; overflow:hidden; text-overflow:ellipsis;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary" id="createBackupBtn" data-l="createBackupNow">Create backup now</button>
+        <button type="button" id="refreshBackupsBtn" data-l="refresh">Refresh</button>
+        <button type="button" id="closeBackupsBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="banner" id="backupPasswordBanner" data-l="backupPasswordNotice">Security notice: Configuration backups contain stored NVR, camera, and WebUI passwords.</div>
+      <div class="banner danger" id="backupHttpBanner" style="display:none;" data-l="backupHttpsOnly">Downloads are disabled in plain HTTP mode. Enable HTTPS to download backup files.</div>
+      <div class="status-line" id="backupsMsg" style="margin-top:0;"></div>
+      <div id="backupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="restoreConfirmModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal narrow">
+    <div class="modal-header">
+      <div class="modal-title" data-l="restoreDialogTitle">Restore configuration backup</div>
+      <button type="button" id="closeRestoreConfirmBtn" data-l="close">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="banner" id="restoreStep1Banner"></div>
+      <div class="banner danger" id="restoreStep2Banner" style="display:none;"></div>
+      <div class="pill mono" id="restoreTargetFilePill" style="align-self:flex-start;"></div>
+      <label class="unlock-row" id="restoreRestartRow" style="margin:4px 0 0;">
+        <input type="checkbox" id="restoreRestartChk" checked>
+        <span data-l="restartAfterRestore">Restart KVision automatically after restore</span>
+      </label>
+      <div class="row" style="justify-content:flex-end; margin-top:6px;">
+        <button type="button" id="restoreCancelBtn" data-l="cancel">Cancel</button>
+        <button type="button" class="warn" id="restoreStep1NextBtn" data-l="restoreContinue">Continue to final confirmation</button>
+        <button type="button" class="danger" id="restoreStep2ConfirmBtn" style="display:none;" data-l="restoreFinalConfirm">Yes, restore backup now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true">
+  <div class="modal stats-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="live-dot"></span>
+        <span id="statsTitle">System statistics</span>
+        <span class="pill" id="statsSysUptimePill" style="display:none; font-variant-numeric:tabular-nums;"></span>
+        <span class="pill" id="statsRamPill">RAM: --</span>
+        <span class="pill" id="statsVramPill">VRAM: --</span>
+        <span class="pill" id="statsSlotsPill">GPU: --</span>
+        <span class="pill" id="statsGpuNamePill" style="display:none;"></span>
+      </div>
+      <button type="button" id="closeStatsBtn" data-l="close">Close</button>
+    </div>
+    <div class="stats-body">
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statCpuLabel">CPU:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statCpuTotalVal">Total: 0.0%</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statCpuAppVal">KVision: 0.0%</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="cpuChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statGpuLabel">GPU:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statGpuTotalVal">Total: 0.0%</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statGpuAppVal">KVision: 0.0%</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="gpuChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statVramLabel">VRAM:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statVramTotalVal">Total: 0 MB</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statVramAppVal">KVision: 0 MB</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="vramChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statNetLabel">NET: 0 kbps</span>
+        </div>
+        <canvas class="stat-canvas" id="netChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 let labels = {};
 let shown = "";
+let gridTimer = null;
+let statsTimer = null;
+let statsFollowupTimer = null;
+let updatePollTimer = null;
+let updatePollCount = 0;
+let lastGridData = null;
+let capturedFrames = {};
+let capturedLayoutName = "";
+let activeGridWindowId = 0;
+let capturedWindowId = -1;
+let currentMaxSlots = 8;
+const STATS_POINTS = 180;
+let statsHist = { cpuTotal: [], cpuApp: [], gpuTotal: [], gpuApp: [], vramTotal: [], vramApp: [], net: [] };
+function stripIconPrefix(s, fallback) {
+  const cleaned = String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  return cleaned || fallback;
+}
+function fmtVram(mb) {
+  const v = Number(mb || 0);
+  if (v >= 1024) return (v / 1024).toFixed(2) + " GB";
+  return v.toFixed(0) + " MB";
+}
+function fmtNet(mbps) {
+  const v = Number(mbps || 0);
+  if (v >= 1.0) return v.toFixed(1) + " Mbps";
+  return (v * 1000.0).toFixed(0) + " kbps";
+}
+function fmtUptime(seconds) {
+  let s = Math.max(0, Math.floor(Number(seconds || 0)));
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (d > 0) return d + "d " + h + "h " + m + "m " + r + "s";
+  if (h > 0) return h + "h " + m + "m " + r + "s";
+  if (m > 0) return m + "m " + r + "s";
+  return r + "s";
+}
+let isOfflineState = false;
+let appUptimeBaseSec = null;
+let appUptimeSyncMs = 0;
+function updateAppUptimePill() {
+  const pill = el("appUptimePill");
+  if (appUptimeBaseSec === null) {
+    pill.style.display = "none";
+    return;
+  }
+  const elapsed = Math.max(0, Math.floor((Date.now() - appUptimeSyncMs) / 1000));
+  pill.textContent = (labels.appUptime || "App uptime") + ": " + fmtUptime(appUptimeBaseSec + elapsed);
+  pill.style.display = "inline-flex";
+}
 const el = id => document.getElementById(id);
 
 async function send(name, value) {
   try {
-    const r = await fetch(location.origin + "/api/command", { method: "POST", headers: { "X-KVision": "1", "Content-Type": "application/json" }, body: JSON.stringify({ name, value: String(value ?? "") }) });
+    const r = await fetch(location.origin + "/api/command", {
+      method: "POST",
+      headers: { "X-KVision": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({ name, value: String(value ?? "") })
+    });
     if (!r.ok) throw new Error(r.status);
-    setTimeout(refresh, 500);
-  } catch (e) { offline(); }
+    setTimeout(refresh, 400);
+    return true;
+  } catch (e) {
+    setOffline(true);
+    return false;
+  }
 }
-function offline() { el("info").textContent = labels.offline || "\u2026"; }
-function button(text, pressed, onclick, disabled) {
+
+function setOffline(isOff) {
+  isOfflineState = !!isOff;
+  const pill = el("offlinePill");
+  pill.style.display = isOff ? "inline-flex" : "none";
+  pill.textContent = labels.offline || "Offline";
+}
+
+function mkBtn(text, pressed, onclick, extraClass, dotColor) {
   const b = document.createElement("button");
-  b.type = "button"; b.textContent = text; b.disabled = !!disabled; b.onclick = onclick;
+  b.type = "button";
+  if (extraClass) b.className = extraClass;
+  if (dotColor) {
+    const d = document.createElement("span");
+    d.className = "dot";
+    d.style.background = dotColor;
+    b.appendChild(d);
+  }
+  const s = document.createElement("span");
+  s.textContent = text;
+  b.appendChild(s);
+  b.onclick = onclick;
   if (pressed !== null) b.setAttribute("aria-pressed", pressed);
   return b;
 }
-function render(s) {
-  labels = s.labels;
-  document.title = s.name;
-  el("title").textContent = s.name;
-  el("info").textContent = [s.version, s.updateText].filter(Boolean).join(" \u00b7 ");
-  const key = JSON.stringify(s);
-  if (key === shown) return; // keep focus while nothing changed
-  shown = key;
-  document.querySelectorAll("[data-l]").forEach(n => n.textContent = labels[n.dataset.l]);
-  el("layouts").replaceChildren(...s.layouts.map(l => button(l.name, l.index === s.currentLayout, () => send("layout", l.index))));
-  el("streams").replaceChildren(...["auto", "main", "sub"].map(m => button(labels[m], m === s.streamMode, () => send("stream", m))));
-  el("program").replaceChildren(
-    button(labels.fullScreen, s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
-    button(labels.checkUpdates, null, () => send("check-updates")),
-    button(labels.restart, null, () => { if (confirm(labels.restartConfirm)) send("restart"); }));
+
+function updateChannelControls() {
+  const unlocked = el("unlockChannel").checked;
+  el("channelInput").disabled = !unlocked;
+  el("saveChannelBtn").disabled = !unlocked;
+  el("resetChannelBtn").disabled = !unlocked;
 }
+
+el("unlockChannel").addEventListener("change", updateChannelControls);
+el("saveChannelBtn").addEventListener("click", async () => {
+  const val = el("channelInput").value.trim();
+  if (val !== "" && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(val) && !val.startsWith("https://")) {
+    el("channelMsg").textContent = labels.channelInvalid || "Invalid format (use owner/repo or https://...).";
+    el("channelMsg").className = "status-line err";
+    return;
+  }
+  const ok = await send("set-update-channel", val);
+  if (ok) {
+    el("channelMsg").textContent = labels.channelSaved || "Saved";
+    el("channelMsg").className = "status-line ok";
+    el("unlockChannel").checked = false;
+    updateChannelControls();
+  }
+});
+el("resetChannelBtn").addEventListener("click", async () => {
+  const ok = await send("set-update-channel", "");
+  if (ok) {
+    el("channelInput").value = "";
+    el("channelMsg").textContent = labels.channelSaved || "Saved";
+    el("channelMsg").className = "status-line ok";
+    el("unlockChannel").checked = false;
+    updateChannelControls();
+  }
+});
+
+function startUpdatePolling() {
+  if (updatePollTimer) clearInterval(updatePollTimer);
+  updatePollCount = 0;
+  const updLine = el("updateStatusLine");
+  updLine.textContent = labels.updChecking || "Checking...";
+  updLine.className = "status-line checking";
+  updatePollTimer = setInterval(async () => {
+    updatePollCount++;
+    await refresh();
+    if (updatePollCount >= 20) {
+      clearInterval(updatePollTimer);
+      updatePollTimer = null;
+    }
+  }, 500);
+}
+
+function modeIconSvg(mode) {
+  if (mode === "gpu") {
+    return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>";
+  }
+  if (mode === "cpu") {
+    return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='2'/><rect x='9.5' y='9.5' width='5' height='5' rx='0.5'/><path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/></svg>";
+  }
+  return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a9 9 0 1 1-2.64-6.36'/><polyline points='21 3 21 9 15 9'/><circle cx='12' cy='12' r='2.2'/></svg>";
+}
+
+function setGpuSlots(val) {
+  const n = Math.max(1, Math.min(64, parseInt(val, 10) || currentMaxSlots));
+  currentMaxSlots = n;
+  el("slotsInput").value = n;
+  send("max-gpu-slots", n);
+}
+el("slotsMinusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots - 1));
+el("slotsPlusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots + 1));
+el("slotsInput").addEventListener("change", () => setGpuSlots(el("slotsInput").value));
+el("allowGpuAuxChk").addEventListener("change", () => {
+  send("allow-gpu-aux", el("allowGpuAuxChk").checked ? "on" : "off");
+});
+
+function mkChk(text, checked, onchange, extraClass, disabled) {
+  const lbl = document.createElement("label");
+  lbl.className = "chk-row" + (extraClass ? " " + extraClass : "") + (disabled ? " disabled" : "");
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.checked = !!checked;
+  cb.disabled = !!disabled;
+  cb.addEventListener("change", () => onchange(cb.checked));
+  const sp = document.createElement("span");
+  sp.textContent = text;
+  lbl.appendChild(cb);
+  lbl.appendChild(sp);
+  return lbl;
+}
+
+async function exportConfig(mode) {
+  if (mode === "full") {
+    const warn = labels.downloadFullConfirm || "Warning: This file contains plaintext passwords, stream keys, and WebUI credentials. Download only over a trusted device and delete it when done. Continue?";
+    if (!confirm(warn)) return;
+  }
+  const msg = el("configMsg");
+  try {
+    const r = await fetch(location.origin + "/api/config/export?mode=" + encodeURIComponent(mode), { cache: "no-store" });
+    if (!r.ok) {
+      msg.textContent = r.status === 403
+        ? (labels.backupHttpsOnly || "HTTPS required")
+        : ((labels.opFailed || "Operation failed") + " (" + r.status + ")");
+      msg.className = "status-line err";
+      return;
+    }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const fname = mode === "full" ? "KVision.conf" : "KVision_sanitized.conf";
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    msg.textContent = fname;
+    msg.className = "status-line ok";
+  } catch (e) {
+    msg.textContent = labels.opFailed || "Operation failed";
+    msg.className = "status-line err";
+  }
+}
+el("exportConfigSanitizedBtn").addEventListener("click", () => exportConfig("sanitized"));
+el("exportConfigFullBtn").addEventListener("click", () => exportConfig("full"));
+
+let currentIsHttps = true;
+function updateImportFileDisplay() {
+  const input = el("importFileInput");
+  const nameBox = el("importFileName");
+  const files = input.files;
+  const hasFile = !!(files && files.length > 0);
+  el("importConfigBtn").disabled = !currentIsHttps || !hasFile;
+  if (hasFile) {
+    nameBox.textContent = files[0].name;
+    nameBox.title = files[0].name;
+    nameBox.classList.add("selected");
+  } else {
+    nameBox.textContent = labels.noFileSelected || "No file selected";
+    nameBox.title = "";
+    nameBox.classList.remove("selected");
+  }
+}
+
+el("importFileInput").addEventListener("change", updateImportFileDisplay);
+
+el("importConfigBtn").addEventListener("click", async () => {
+  const files = el("importFileInput").files;
+  if (!files || !files.length) return;
+  if (!confirm(labels.importConfirm || "Import configuration and overwrite current settings?")) return;
+  if (!confirm((labels.restoreStep2Text || "Are you sure you know what you are doing? This will overwrite your active KVision configuration with:") + "\n\n" + files[0].name)) return;
+  const msg = el("configMsg");
+  const btn = el("importConfigBtn");
+  btn.disabled = true;
+  try {
+    const text = await files[0].text();
+    const restart = el("restartAfterImport").checked;
+    const r = await fetch(location.origin + "/api/config/import", {
+      method: "POST",
+      headers: {
+        "X-KVision": "1",
+        "X-KVision-Restart": restart ? "1" : "0",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      body: text
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 403 && d.error === "https_required") {
+      throw new Error(labels.backupHttpsOnly || "HTTPS required");
+    }
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    msg.textContent = (labels.importSuccess || "Configuration imported.")
+      + (d.preImportBackup ? (" (" + d.preImportBackup + ")") : "");
+    msg.className = "status-line ok";
+    el("importFileInput").value = "";
+    updateImportFileDisplay();
+    setTimeout(refresh, restart ? 3000 : 500);
+  } catch (e) {
+    msg.textContent = (labels.importError || "Configuration import failed.") + ": " + e.message;
+    msg.className = "status-line err";
+    btn.disabled = false;
+  }
+});
+
+function render(s) {
+  setOffline(false);
+  labels = s.labels || {};
+  const stationName = String(s.stationName || "").trim();
+  document.title = stationName ? ((s.name || "KVision VMS") + " \u2014 " + stationName) : (s.name || "KVision VMS");
+  el("title").textContent = s.name || "KVision VMS";
+  const stPill = el("stationPill");
+  if (stationName) {
+    stPill.textContent = stationName;
+    stPill.style.display = "inline-flex";
+  } else {
+    stPill.style.display = "none";
+  }
+  el("versionText").textContent = s.version || "";
+
+  const proto = (s.protocol || "HTTPS").toUpperCase();
+  const isHttps = (proto === "HTTPS");
+  currentIsHttps = isHttps;
+  const protoPill = el("protoPill");
+  protoPill.textContent = proto;
+  protoPill.className = "pill " + (isHttps ? "https" : "http");
+  el("configHttpBanner").style.display = isHttps ? "none" : "block";
+  el("exportConfigSanitizedBtn").disabled = !isHttps;
+  el("exportConfigFullBtn").disabled = !isHttps;
+  el("importFileInput").disabled = !isHttps;
+  el("exportConfigSanitizedBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
+  el("exportConfigFullBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
+  el("importConfigBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
+  updateImportFileDisplay();
+
+  const updPill = el("updatePill");
+  if (s.updateText) {
+    updPill.style.display = "inline-flex";
+    updPill.textContent = s.updateText;
+  } else {
+    updPill.style.display = "none";
+  }
+
+  const updLine = el("updateStatusLine");
+  const ust = s.updateStatus || "";
+  const timeStr = s.lastUpdateCheckMs ? (" (" + new Date(s.lastUpdateCheckMs).toLocaleTimeString() + ")") : "";
+  if (ust === "checking") {
+    updLine.textContent = labels.updChecking || "Checking...";
+    updLine.className = "status-line checking";
+  } else {
+    if (updatePollTimer) {
+      clearInterval(updatePollTimer);
+      updatePollTimer = null;
+    }
+    if (ust === "up_to_date") {
+      updLine.textContent = (labels.updLatest || "Up to date") + timeStr;
+      updLine.className = "status-line ok";
+    } else if (ust === "error") {
+      updLine.textContent = (labels.updError || "Update check failed") + timeStr;
+      updLine.className = "status-line err";
+    } else if (ust === "available") {
+      updLine.replaceChildren();
+      const txt = document.createTextNode((s.updateText || "Update available") + timeStr + " ");
+      updLine.appendChild(txt);
+      if (s.updateUrl) {
+        const safeUrl = String(s.updateUrl).trim();
+        if (/^https?:\/\//i.test(safeUrl)) {
+          const a = document.createElement("a");
+          a.href = safeUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = safeUrl;
+          updLine.appendChild(a);
+        } else {
+          updLine.appendChild(document.createTextNode(safeUrl));
+        }
+      }
+      updLine.className = "status-line ok";
+    } else {
+      updLine.textContent = "";
+      updLine.className = "status-line";
+    }
+  }
+
+  currentMaxSlots = Number(s.maxGpuSlots || 8);
+  if (document.activeElement !== el("slotsInput")) {
+    el("slotsInput").value = currentMaxSlots;
+  }
+  el("slotsMinusBtn").disabled = currentMaxSlots <= 1;
+  el("slotsPlusBtn").disabled = currentMaxSlots >= 64;
+  const slotsPill = el("gpuSlotsLivePill");
+  slotsPill.textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots
+    + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "")
+    + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
+  slotsPill.style.color = s.vramGuardActive ? "#ff9f1c" : "";
+  slotsPill.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
+  el("allowGpuAuxChk").checked = !!s.allowGpuInAuxiliary;
+
+  if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
+    el("channelInput").value = s.isCustomUpdateChannel ? (s.updateChannel || "") : "";
+  }
+
+  if (s.uptimeSeconds !== undefined && s.uptimeSeconds !== null) {
+    appUptimeBaseSec = Math.max(0, Math.floor(Number(s.uptimeSeconds) || 0));
+    appUptimeSyncMs = Date.now();
+    updateAppUptimePill();
+  }
+
+  const key = JSON.stringify({
+    stationName: s.stationName,
+    layouts: s.layouts, aux: s.auxiliaryWindows, auxLimit: s.auxiliaryLimit,
+    rwp: s.rememberWindowPlacement, ral: s.rememberAuxiliaryLayouts,
+    diagOn: s.enableDiagnosticLogs, diagLog: s.diagnosticLog, nvr: s.nvr,
+    mainGpu: s.mainGpuActive,
+    cur: s.currentLayout, stream: s.streamMode, videoDecodingMode: s.videoDecodingMode,
+    performanceProfile: s.performanceProfile,
+    ecoMaxFps: s.ecoMaxFps,
+    allowGpuAux: s.allowGpuInAuxiliary, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
+  });
+  if (key === shown) return;
+  shown = key;
+
+  document.querySelectorAll("[data-l]").forEach(n => {
+    if (n.id === "importFileName" && el("importFileInput").files && el("importFileInput").files.length > 0) return;
+    if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
+  });
+  if (labels.gridNoVideoNotice) el("gridNoticeTip").title = labels.gridNoVideoNotice;
+  if (labels.searchPlaceholder) el("auditSearchInput").placeholder = labels.searchPlaceholder;
+  updateCollapseToggleLabel();
+  updateHideBadgesButton();
+
+  // Windows & placement controls
+  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
+  const auxLim = Math.max(0, Math.min(3, Number(s.auxiliaryLimit ?? 1)));
+  el("openAuxBtn").disabled = auxList.length >= auxLim;
+  el("openAuxText").textContent = (labels.openAuxWindow || "Open auxiliary window") + " (" + auxList.length + "/" + auxLim + ")";
+  el("rememberWindowPlacementChk").checked = !!s.rememberWindowPlacement;
+  el("rememberAuxLayoutsChk").checked = !!s.rememberAuxiliaryLayouts;
+
+  // NVR summary pills
+  const nvr = s.nvr || {};
+  const nvrErrCount = Number(nvr.errorCount || 0);
+  const nvrTotal = Number(nvr.totalCount || 0);
+  const nvrHdrPill = el("nvrHeaderPill");
+  const nvrSumPill = el("nvrSummaryPill");
+  if (nvr.hasErrors) {
+    nvrHdrPill.textContent = nvrErrCount + " !";
+    nvrHdrPill.className = "pill err";
+    nvrHdrPill.style.display = "inline-flex";
+    nvrSumPill.textContent = (labels.nvrErrorBadge || "ERROR") + " (" + nvrErrCount + ")";
+    nvrSumPill.className = "pill err";
+  } else if (nvrTotal > 0) {
+    nvrHdrPill.textContent = "OK";
+    nvrHdrPill.className = "pill ok";
+    nvrHdrPill.style.display = "inline-flex";
+    nvrSumPill.textContent = (labels.nvrOkBadge || "OK") + " (" + nvrTotal + ")";
+    nvrSumPill.className = "pill ok";
+  } else {
+    nvrHdrPill.style.display = "none";
+    nvrSumPill.textContent = "--";
+    nvrSumPill.className = "pill";
+  }
+
+  // Diagnostic logs controls
+  el("diagLogsChk").checked = !!s.enableDiagnosticLogs;
+  const dlog = s.diagnosticLog || {};
+  if (dlog.exists) {
+    el("diagLogSizePill").textContent = fmtBytes(dlog.sizeBytes || 0);
+    el("downloadDiagLogBtn").disabled = false;
+  } else {
+    el("diagLogSizePill").textContent = labels.noLogFile || "No log file yet";
+    el("downloadDiagLogBtn").disabled = true;
+  }
+
+  // Viewport badge font size stepper
+  const bf = Math.max(1, Math.min(72, Number((s.view && s.view.viewportBadgeFontSize) || 8)));
+  currentBadgeFontSize = bf;
+  if (document.activeElement !== el("badgeFontInput")) {
+    el("badgeFontInput").value = bf;
+  }
+  el("badgeFontMinusBtn").disabled = bf <= 1;
+  el("badgeFontPlusBtn").disabled = bf >= 72;
+  const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
+  el("statsTitle").textContent = statsClean;
+
+  const layoutMap = {};
+  (s.layouts || []).forEach(l => { layoutMap[l.index] = l; });
+
+  const curLayoutObj = layoutMap[s.currentLayout];
+  const curName = curLayoutObj ? curLayoutObj.name : (s.currentLayoutName || "");
+  const curColor = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : (s.currentLayoutBadgeColor || "#475569");
+  el("mainDot").style.background = curName ? curColor : "#475569";
+  if (curName) {
+    el("mainActiveName").textContent = curName;
+    el("mainActiveName").className = "active-name";
+  } else {
+    el("mainActiveName").textContent = labels.auxNoLayout || "No layout selected";
+    el("mainActiveName").className = "active-name empty";
+  }
+  const mainGpuPill = el("mainGpuPill");
+  if ((s.mainGpuActive || 0) > 0) {
+    mainGpuPill.textContent = "GPU: " + s.mainGpuActive;
+    mainGpuPill.style.display = "inline-flex";
+  } else {
+    mainGpuPill.style.display = "none";
+  }
+  const mainFsBtn = el("mainFsBtn");
+  mainFsBtn.textContent = labels.fullScreen || "Fullscreen";
+  mainFsBtn.setAttribute("aria-pressed", !!s.fullScreen);
+  mainFsBtn.onclick = () => send("fullscreen", s.fullScreen ? "off" : "on");
+
+  el("layouts").replaceChildren(...(s.layouts || []).map(l =>
+    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+  ));
+
+  const gDecSeg = el("globalDecodingSeg");
+  const curGlobalMode = s.videoDecodingMode || "cpu";
+  gDecSeg.replaceChildren(...[
+    ["cpu", labels.globalDecodingCpu || "CPU only (Default)", "active-cpu"],
+    ["auto", labels.globalDecodingAuto || "Auto (GPU)", "active-gpu"]
+  ].map(([m, text, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = (curGlobalMode === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("video-decoding-mode", m);
+    return b;
+  }));
+
+  const pProfSeg = el("perfProfileSeg");
+  const curPerf = s.performanceProfile || "normal";
+  const curEcoFps = s.ecoMaxFps || 12;
+  pProfSeg.replaceChildren(...[
+    ["normal", labels.perfNormal || "Normal", "active-def"],
+    ["eco", (labels.perfEco || "Eco") + " (" + curEcoFps + " FPS)", "active-gpu"],
+    ["ultra_eco", labels.perfUltraEco || "Ultra-Eco", "active-cpu"]
+  ].map(([m, text, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = (curPerf === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("performance-profile", m);
+    return b;
+  }));
+
+  const ecoFpsRow = el("ecoFpsRow");
+  const ecoFpsSeg = el("ecoFpsSeg");
+  ecoFpsRow.style.display = (curPerf === "eco") ? "" : "none";
+  ecoFpsSeg.replaceChildren(...[5, 8, 10, 12, 15].map(f => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(f);
+    const isActive = (curEcoFps === f);
+    if (isActive) b.className = "active-gpu";
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("eco-max-fps", f);
+    return b;
+  }));
+
+  const allDecRow = el("allLayoutsDecodingRow");
+  const allDecLbl = document.createElement("div");
+  allDecLbl.className = "dec-label";
+  const allDecSpan = document.createElement("span");
+  allDecSpan.className = "dec-name";
+  allDecSpan.textContent = labels.applyAllLayoutsDecoding || "Apply to all layouts";
+  allDecLbl.appendChild(allDecSpan);
+  const allDecSeg = document.createElement("div");
+  allDecSeg.className = "dec-seg";
+  const allLayouts = s.layouts || [];
+  const allOpts = [
+    ["", labels.modeDefault || "Default", "active-def"],
+    ["gpu", labels.modeGpu || "GPU", "active-gpu"],
+    ["cpu", labels.modeCpu || "CPU", "active-cpu"]
+  ];
+  for (const [m, text, cls] of allOpts) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = allLayouts.length > 0 && allLayouts.every(l => (l.videoDecodingMode || "") === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("all-layouts-decoding", m);
+    allDecSeg.appendChild(b);
+  }
+  allDecRow.replaceChildren(allDecLbl, allDecSeg);
+
+  el("layoutDecodingList").replaceChildren(...allLayouts.map(l => {
+    const item = document.createElement("div");
+    item.className = "dec-item";
+
+    const lbl = document.createElement("div");
+    lbl.className = "dec-label";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = l.badgeColor || "#00f5d4";
+    lbl.appendChild(dot);
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "dec-name";
+    nameSpan.textContent = l.name;
+    lbl.appendChild(nameSpan);
+    item.appendChild(lbl);
+
+    const seg = document.createElement("div");
+    seg.className = "dec-seg";
+    const curMode = l.videoDecodingMode || "";
+    const opts = [
+      ["", labels.modeDefault || "Default", "active-def"],
+      ["gpu", labels.modeGpu || "GPU", "active-gpu"],
+      ["cpu", labels.modeCpu || "CPU", "active-cpu"]
+    ];
+    for (const [m, text, cls] of opts) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      const isActive = (curMode === m);
+      if (isActive) b.className = cls;
+      b.setAttribute("aria-pressed", isActive);
+      b.onclick = () => send("layout-decoding", l.index + ":" + m);
+      seg.appendChild(b);
+    }
+    item.appendChild(seg);
+    return item;
+  }));
+
+  el("auxSections").replaceChildren(...auxList.map(w => {
+    const fs = document.createElement("fieldset");
+    fs.className = "aux-fieldset collapsible";
+    const secKey = "aux_" + w.auxId;
+    fs.dataset.section = secKey;
+    if (collapsedSections[secKey]) fs.classList.add("collapsed");
+
+    const leg = document.createElement("legend");
+    const chev = document.createElement("span"); chev.className = "chev"; chev.innerHTML = "&#9662;";
+    const legTxt = document.createElement("span");
+    legTxt.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
+    leg.appendChild(chev);
+    leg.appendChild(legTxt);
+    leg.addEventListener("click", () => toggleSection(fs, secKey));
+    fs.appendChild(leg);
+
+    const body = document.createElement("div");
+    body.className = "fs-body";
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+
+    const status = document.createElement("div");
+    status.className = "section-status";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    const matched = layoutMap[w.layoutIndex];
+    dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : "#475569";
+    status.appendChild(dot);
+
+    const nameEl = document.createElement("span");
+    if (w.layoutIndex >= 0 && w.layoutName) {
+      nameEl.className = "active-name";
+      nameEl.textContent = w.layoutName;
+    } else {
+      nameEl.className = "active-name empty";
+      nameEl.textContent = labels.auxNoLayout || "No layout selected";
+    }
+    status.appendChild(nameEl);
+
+    if ((w.gpuActive || 0) > 0) {
+      const gp = document.createElement("span");
+      gp.className = "aux-gpu-pill";
+      gp.textContent = "GPU: " + w.gpuActive;
+      status.appendChild(gp);
+    }
+    head.appendChild(status);
+
+    const actions = document.createElement("div");
+    actions.className = "section-actions";
+    if (w.layoutIndex >= 0) {
+      actions.appendChild(mkBtn(labels.clearLayout || "Clear", null, () => send("aux-layout", w.auxId + ":-1")));
+    }
+    actions.appendChild(mkBtn(labels.fullScreen || "Fullscreen", !!w.fullScreen,
+      () => send("aux-fullscreen", w.auxId + ":" + (w.fullScreen ? "off" : "on"))));
+    const gridBtn = mkBtn(labels.gridPreview || "Live grid preview", null, () => openGridModal(w.auxId), "primary");
+    gridBtn.disabled = w.layoutIndex < 0;
+    actions.appendChild(gridBtn);
+    actions.appendChild(mkBtn(labels.closeWindow || "Close window", null, () => {
+      const msg = (labels.closeAuxConfirm || "Close auxiliary window #%1?").replace("%1", String(w.auxId));
+      if (confirm(msg)) send("aux-close", w.auxId);
+    }, "warn"));
+    head.appendChild(actions);
+
+    body.appendChild(head);
+
+    const row = document.createElement("div");
+    row.className = "row aux-layouts";
+    row.replaceChildren(...(s.layouts || []).map(l =>
+      mkBtn(l.name, l.index === w.layoutIndex, () => send("aux-layout", w.auxId + ":" + l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+    ));
+    body.appendChild(row);
+    fs.appendChild(body);
+    return fs;
+  }));
+
+  el("streams").replaceChildren(...["auto", "main", "sub"].map(m =>
+    mkBtn(labels[m] || m, m === s.streamMode, () => send("stream", m))));
+
+  const v = s.view || {};
+  const viewItems = [
+    ["showTopBarByDefault", labels.showTopBar || "Top bar"],
+    ["showChannelStatus", labels.showChannelStatus || "Stream badge"],
+    ["showCameraInfo", labels.showCameraInfo || "Camera info"],
+    ["showDecodingDetails", labels.showDecodingDetails || "Decoding details"],
+    ["hoverControlIcons", labels.hoverControlIcons || "Hover control icons"],
+    ["showInfoOnHoverOnly", labels.showInfoOnHoverOnly || "Info on hover only"]
+  ];
+  el("displayToggles").replaceChildren(...viewItems.map(([k, lbl]) =>
+    mkChk(lbl, !!v[k], on => send("view-toggle", k + ":" + (on ? "on" : "off")))));
+
+  const cm = s.contextMenu || {};
+  const cmMasterOn = cm.enableContextMenu !== false;
+  el("cmMasterRow").replaceChildren(
+    mkChk(labels.cmEnable || "Enable right-click context menu", cmMasterOn,
+          on => send("context-menu-toggle", "enableContextMenu:" + (on ? "on" : "off")), "master", false)
+  );
+  const cmSubItems = [
+    ["allowSwappingViewports", labels.cmSwap || "Swap viewports"],
+    ["enableRemoveCamera", labels.cmRemove || "Remove camera"],
+    ["enableRenameCamera", labels.cmRename || "Rename camera"],
+    ["enableChangeViewportSettings", labels.cmViewportSettings || "Viewport settings"],
+    ["enableStreamSelection", labels.cmStreamSelect || "Stream selection"],
+    ["enableVideoFillMenu", labels.cmVideoFill || "Video scaling"],
+    ["enableMergeViewports", labels.cmMerge || "Merge / split viewports"],
+    ["enableAddCamera", labels.cmAddCamera || "Add camera"]
+  ];
+  el("cmItems").replaceChildren(...cmSubItems.map(([k, lbl]) =>
+    mkChk(lbl, !!cm[k], on => send("context-menu-toggle", k + ":" + (on ? "on" : "off")), "", !cmMasterOn)));
+
+  el("program").replaceChildren(
+    mkBtn(labels.checkUpdates || "Check updates", null, () => {
+      send("check-updates");
+      startUpdatePolling();
+    }),
+    mkBtn(labels.restart || "Restart", null, () => {
+      if (confirm(labels.restartConfirm || "Restart KVision?")) send("restart");
+    }, "warn")
+  );
+}
+
 async function refresh() {
   try {
-    const r = await fetch(location.origin + "/api/status");
+    const r = await fetch(location.origin + "/api/status", { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     render(await r.json());
-  } catch (e) { offline(); }
+  } catch (e) {
+    setOffline(true);
+  }
 }
+
+/* Live Grid Simulation Modal */
+function openGridModal(windowId) {
+  const nextWin = Number(windowId || 0);
+  if (capturedWindowId !== nextWin) {
+    capturedFrames = {};
+    capturedLayoutName = "";
+    capturedWindowId = -1;
+    el("captureTimePill").style.display = "none";
+    el("captureTimePill").textContent = "";
+    el("clearFramesBtn").style.display = "none";
+  }
+  activeGridWindowId = nextWin;
+  el("gridWindowPill").textContent = nextWin === 0
+    ? (labels.mainWindowLabel || "Main window")
+    : (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(nextWin));
+  el("gridModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  refreshGrid();
+  if (!gridTimer) gridTimer = setInterval(refreshGrid, 2000);
+}
+function clearCapturedFrames() {
+  capturedFrames = {};
+  capturedLayoutName = "";
+  capturedWindowId = -1;
+  el("captureTimePill").style.display = "none";
+  el("captureTimePill").textContent = "";
+  el("clearFramesBtn").style.display = "none";
+  if (lastGridData) renderGrid(lastGridData);
+}
+function closeGridModal() {
+  el("gridModal").classList.remove("open");
+  document.body.style.overflow = "";
+  if (gridTimer) {
+    clearInterval(gridTimer);
+    gridTimer = null;
+  }
+  clearCapturedFrames();
+}
+async function captureGridFrames() {
+  const reqWin = activeGridWindowId;
+  const btn = el("captureFramesBtn");
+  btn.disabled = true;
+  btn.textContent = labels.capturingFrames || "Capturing...";
+  try {
+    const r = await fetch(location.origin + "/api/grid-snapshots?window=" + reqWin, {
+      method: "POST",
+      headers: { "X-KVision": "1" },
+      cache: "no-store"
+    });
+    if (!r.ok) throw new Error(r.status);
+    if (reqWin !== activeGridWindowId) return;
+    const data = await r.json();
+    capturedFrames = data.frames || {};
+    capturedLayoutName = lastGridData ? (lastGridData.layoutName || "") : "";
+    capturedWindowId = reqWin;
+    const count = Object.keys(capturedFrames).length;
+    if (count > 0) {
+      const dt = data.capturedAt ? new Date(data.capturedAt) : new Date();
+      el("captureTimePill").textContent = dt.toLocaleTimeString();
+      el("captureTimePill").style.display = "inline-flex";
+      el("clearFramesBtn").style.display = "inline-flex";
+    }
+    if (lastGridData) renderGrid(lastGridData);
+  } catch (e) {
+    setOffline(true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = labels.captureFrames || "Capture frames to view";
+  }
+}
+el("mainGridBtn").addEventListener("click", () => openGridModal(0));
+el("closeGridBtn").addEventListener("click", closeGridModal);
+el("captureFramesBtn").addEventListener("click", captureGridFrames);
+el("clearFramesBtn").addEventListener("click", clearCapturedFrames);
+el("gridModal").addEventListener("click", e => { if (e.target === el("gridModal")) closeGridModal(); });
+
+/* System Statistics Modal */
+function resetStatsHistory() {
+  statsHist = {
+    cpuTotal: new Array(STATS_POINTS).fill(0),
+    cpuApp: new Array(STATS_POINTS).fill(0),
+    gpuTotal: new Array(STATS_POINTS).fill(0),
+    gpuApp: new Array(STATS_POINTS).fill(0),
+    vramTotal: new Array(STATS_POINTS).fill(0),
+    vramApp: new Array(STATS_POINTS).fill(0),
+    net: new Array(STATS_POINTS).fill(0)
+  };
+}
+function drawChartGrid(ctx, w, h) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(0, 255, 102, 0.55)";
+  ctx.lineWidth = 0.8;
+  ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(0, 255, 102, 0.14)";
+  ctx.lineWidth = 0.8;
+  for (let r = 1; r < 4; r++) {
+    const y = (h / 4) * r;
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+  }
+  for (let c = 1; c < 6; c++) {
+    const x = (w / 6) * c;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+  }
+  ctx.stroke();
+}
+function prepCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(100, Math.round(rect.width));
+  const h = Math.max(40, Math.round(rect.height));
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+function drawSeries(ctx, w, h, data, maxVal, stroke, fillTop, fillBottom) {
+  if (!data || data.length <= 1) return;
+  const step = w / (STATS_POINTS - 1);
+  const startX = w - (data.length - 1) * step;
+  const toY = v => Math.max(1, Math.min(h - 1, h - (v / maxVal) * h));
+
+  ctx.beginPath();
+  ctx.moveTo(startX, h);
+  for (let i = 0; i < data.length; i++) ctx.lineTo(startX + i * step, toY(data[i]));
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, fillTop);
+  grad.addColorStop(1, fillBottom);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 1.8;
+  ctx.moveTo(startX, toY(data[0]));
+  for (let i = 1; i < data.length; i++) ctx.lineTo(startX + i * step, toY(data[i]));
+  ctx.stroke();
+}
+function renderStatsCharts(vramCap) {
+  {
+    const { ctx, w, h } = prepCanvas(el("cpuChart"));
+    drawChartGrid(ctx, w, h);
+    drawSeries(ctx, w, h, statsHist.cpuTotal, 100, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.cpuApp, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("gpuChart"));
+    drawChartGrid(ctx, w, h);
+    drawSeries(ctx, w, h, statsHist.gpuTotal, 100, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.gpuApp, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("vramChart"));
+    drawChartGrid(ctx, w, h);
+    let peak = 0;
+    for (const v of statsHist.vramTotal) if (v > peak) peak = v;
+    for (const v of statsHist.vramApp) if (v > peak) peak = v;
+    let maxVal = Math.max(256, peak * 1.15);
+    if (vramCap > 0 && maxVal > vramCap) maxVal = vramCap;
+    drawSeries(ctx, w, h, statsHist.vramTotal, maxVal, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.vramApp, maxVal, "#00ff66", "rgba(0,255,102,0.30)", "rgba(0,255,102,0.03)");
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.font = "9px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(fmtVram(maxVal), w - 4, 2);
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("netChart"));
+    drawChartGrid(ctx, w, h);
+    let maxNet = 4.0;
+    for (const v of statsHist.net) if (v > maxNet) maxNet = v;
+    drawSeries(ctx, w, h, statsHist.net, maxNet, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.font = "9px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(fmtNet(maxNet), w - 4, 2);
+  }
+}
+function pushStat(arr, v) {
+  arr.push(Number(v || 0));
+  if (arr.length > STATS_POINTS) arr.shift();
+}
+async function refreshStats() {
+  try {
+    const r = await fetch(location.origin + "/api/stats", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    pushStat(statsHist.cpuTotal, s.totalCpu);
+    pushStat(statsHist.cpuApp, s.cpu);
+    pushStat(statsHist.gpuTotal, s.totalGpu);
+    pushStat(statsHist.gpuApp, s.gpu);
+    pushStat(statsHist.vramTotal, s.totalVram);
+    pushStat(statsHist.vramApp, s.vram);
+    pushStat(statsHist.net, s.net);
+
+    const sysUpPill = el("statsSysUptimePill");
+    const sysUpVal = Number(s.systemUptimeSeconds);
+    if (s.systemUptimeSeconds !== undefined && s.systemUptimeSeconds !== null && Number.isFinite(sysUpVal) && sysUpVal >= 0) {
+      sysUpPill.textContent = (labels.systemUptime || "System uptime") + ": " + fmtUptime(sysUpVal);
+      sysUpPill.style.display = "inline-flex";
+    } else {
+      sysUpPill.style.display = "none";
+    }
+
+    el("statsRamPill").textContent = (labels.statsRam || "RAM: ") + Number(s.ram || 0).toFixed(1) + " MB";
+    el("statsVramPill").textContent = (labels.statsVram || "VRAM: ") + fmtVram(s.vram);
+    const statsSlots = el("statsSlotsPill");
+    statsSlots.textContent = "GPU: " + (s.gpuSlotsUsed || 0) + "/" + (s.gpuSlotsMax || 0)
+      + (s.hwDecoder ? " (" + s.hwDecoder + ")" : "")
+      + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
+    statsSlots.style.color = s.vramGuardActive ? "#ff9f1c" : "";
+    statsSlots.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
+    const gpuNamePill = el("statsGpuNamePill");
+    if (s.gpus && s.gpus.length > 0) {
+      gpuNamePill.textContent = s.gpus[0];
+      gpuNamePill.style.display = "inline-flex";
+    } else {
+      gpuNamePill.style.display = "none";
+    }
+
+    el("statCpuLabel").textContent = labels.statsCpu || "CPU:";
+    el("statCpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalCpu || 0).toFixed(1) + "%";
+    el("statCpuAppVal").textContent = "KVision: " + Number(s.cpu || 0).toFixed(1) + "%";
+    el("statGpuLabel").textContent = labels.statsGpu || "GPU:";
+    el("statGpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalGpu || 0).toFixed(1) + "%";
+    el("statGpuAppVal").textContent = "KVision: " + Number(s.gpu || 0).toFixed(1) + "%";
+    el("statVramLabel").textContent = labels.statsVram || "VRAM: ";
+    const cap = Number(s.vramCapacity || 0);
+    el("statVramTotalVal").textContent = (labels.statsTotal || "Total") + ": " + fmtVram(s.totalVram) + (cap > 0 ? " / " + fmtVram(cap) : "");
+    el("statVramAppVal").textContent = "KVision: " + fmtVram(s.vram);
+    el("statNetLabel").textContent = (labels.statsNet || "NET: ") + fmtNet(s.net);
+
+    renderStatsCharts(cap);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openStatsModal() {
+  resetStatsHistory();
+  el("statsModal").classList.add("open");
+  refreshStats();
+  if (statsFollowupTimer) clearTimeout(statsFollowupTimer);
+  statsFollowupTimer = setTimeout(refreshStats, 350);
+  if (!statsTimer) statsTimer = setInterval(refreshStats, 1000);
+}
+function closeStatsModal() {
+  el("statsModal").classList.remove("open");
+  if (statsFollowupTimer) {
+    clearTimeout(statsFollowupTimer);
+    statsFollowupTimer = null;
+  }
+  if (statsTimer) {
+    clearInterval(statsTimer);
+    statsTimer = null;
+  }
+}
+el("openStatsBtn").addEventListener("click", openStatsModal);
+el("closeStatsBtn").addEventListener("click", closeStatsModal);
+el("statsModal").addEventListener("click", e => { if (e.target === el("statsModal")) closeStatsModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (el("restoreConfirmModal").classList.contains("open")) { closeRestoreConfirm(); return; }
+    if (el("backupsModal").classList.contains("open")) closeBackupsModal();
+    if (el("auditModal").classList.contains("open")) closeAuditModal();
+    if (el("nvrModal").classList.contains("open")) closeNvrModal();
+    if (el("gridModal").classList.contains("open")) closeGridModal();
+    if (el("statsModal").classList.contains("open")) closeStatsModal();
+  }
+});
+
+/* Utility helpers for bytes & collapsible sections */
+let currentBadgeFontSize = 8;
+let hideGridBadges = false;
+try { hideGridBadges = localStorage.getItem("kvision_remote_hide_badges") === "1"; } catch (_) {}
+let collapsedSections = {};
+try { collapsedSections = JSON.parse(localStorage.getItem("kvision_remote_collapsed") || "{}") || {}; } catch (_) { collapsedSections = {}; }
+
+function saveCollapsedSections() {
+  try { localStorage.setItem("kvision_remote_collapsed", JSON.stringify(collapsedSections)); } catch (_) {}
+}
+function toggleSection(fs, key) {
+  const next = !fs.classList.contains("collapsed");
+  fs.classList.toggle("collapsed", next);
+  if (key) {
+    if (next) collapsedSections[key] = true;
+    else delete collapsedSections[key];
+    saveCollapsedSections();
+  }
+  updateCollapseToggleLabel();
+}
+function updateCollapseToggleLabel() {
+  const all = Array.from(document.querySelectorAll("fieldset.collapsible"));
+  const anyExpanded = all.some(f => !f.classList.contains("collapsed"));
+  const txt = el("toggleAllSectionsText");
+  if (!txt) return;
+  txt.textContent = anyExpanded ? (labels.collapseAll || "Collapse all") : (labels.expandAll || "Expand all");
+}
+document.querySelectorAll("fieldset.collapsible").forEach(fs => {
+  const key = fs.dataset.section;
+  if (key && collapsedSections[key]) fs.classList.add("collapsed");
+  const leg = fs.querySelector(":scope > legend");
+  if (leg) leg.addEventListener("click", () => toggleSection(fs, key));
+});
+el("toggleAllSectionsBtn").addEventListener("click", () => {
+  const all = Array.from(document.querySelectorAll("fieldset.collapsible"));
+  const anyExpanded = all.some(f => !f.classList.contains("collapsed"));
+  all.forEach(fs => {
+    const key = fs.dataset.section;
+    fs.classList.toggle("collapsed", anyExpanded);
+    if (key) {
+      if (anyExpanded) collapsedSections[key] = true;
+      else delete collapsedSections[key];
+    }
+  });
+  saveCollapsedSections();
+  updateCollapseToggleLabel();
+});
+updateCollapseToggleLabel();
+
+function fmtBytes(b) {
+  const n = Number(b || 0);
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + " MB";
+  if (n >= 1024) return (n / 1024).toFixed(1) + " KB";
+  return n + " B";
+}
+
+function updateHideBadgesButton() {
+  const btn = el("toggleBadgesBtn");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", hideGridBadges);
+  btn.textContent = hideGridBadges ? (labels.showBadges || "Show badges") : (labels.hideBadges || "Hide badges");
+  el("gridCanvas").classList.toggle("hide-badges", hideGridBadges);
+}
+el("toggleBadgesBtn").addEventListener("click", () => {
+  hideGridBadges = !hideGridBadges;
+  try { localStorage.setItem("kvision_remote_hide_badges", hideGridBadges ? "1" : "0"); } catch (_) {}
+  updateHideBadgesButton();
+});
+updateHideBadgesButton();
+
+/* Windows & Monitors controls */
+el("openAuxBtn").addEventListener("click", () => send("open-aux"));
+el("identifyMonitorsBtn").addEventListener("click", () => send("identify-monitors"));
+el("rememberWindowPlacementChk").addEventListener("change", () => {
+  send("remember-window-placement", el("rememberWindowPlacementChk").checked ? "on" : "off");
+});
+el("rememberAuxLayoutsChk").addEventListener("change", () => {
+  send("remember-auxiliary-layouts", el("rememberAuxLayoutsChk").checked ? "on" : "off");
+});
+el("resetPlacementsBtn").addEventListener("click", async () => {
+  if (!confirm(labels.resetPlacementsConfirm || "Reset window positions to default?")) return;
+  if (await send("reset-window-placements")) {
+    el("placementsMsg").textContent = labels.resetWindowPlacementsDone || "Window positions reset to default";
+    el("placementsMsg").className = "status-line ok";
+    setTimeout(() => { el("placementsMsg").textContent = ""; }, 3000);
+  }
+});
+
+/* Viewport badge font size stepper */
+function setBadgeFontSize(val) {
+  const n = Math.max(1, Math.min(72, parseInt(val, 10) || currentBadgeFontSize));
+  currentBadgeFontSize = n;
+  el("badgeFontInput").value = n;
+  el("badgeFontMinusBtn").disabled = n <= 1;
+  el("badgeFontPlusBtn").disabled = n >= 72;
+  send("viewport-badge-font-size", n);
+}
+el("badgeFontMinusBtn").addEventListener("click", () => setBadgeFontSize(currentBadgeFontSize - 1));
+el("badgeFontPlusBtn").addEventListener("click", () => setBadgeFontSize(currentBadgeFontSize + 1));
+el("badgeFontInput").addEventListener("change", () => setBadgeFontSize(el("badgeFontInput").value));
+
+/* Diagnostics & Logs controls */
+el("diagLogsChk").addEventListener("change", () => {
+  send("diagnostic-logs", el("diagLogsChk").checked ? "on" : "off");
+});
+el("diagNvrCheckBtn").addEventListener("click", () => send("nvr-check"));
+el("downloadDiagLogBtn").addEventListener("click", async () => {
+  try {
+    const r = await fetch(location.origin + "/api/diagnostic-log", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kvision_diagnostic.log";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    alert(labels.noLogFile || "No log file yet");
+  }
+});
+
+/* NVR Status Modal */
+let nvrPollTimer = null;
+async function refreshNvrStatus() {
+  try {
+    const r = await fetch(location.origin + "/api/nvr-status", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const stPill = el("nvrModalStatePill");
+    if (d.isChecking) {
+      stPill.textContent = labels.nvrChecking || "Checking...";
+      stPill.className = "pill warn";
+      stPill.style.display = "inline-flex";
+      if (!nvrPollTimer) nvrPollTimer = setInterval(refreshNvrStatus, 1500);
+    } else {
+      stPill.style.display = "none";
+      if (nvrPollTimer) { clearInterval(nvrPollTimer); nvrPollTimer = null; }
+    }
+    const body = el("nvrBody");
+    const recs = Array.isArray(d.checkedRecorders) ? d.checkedRecorders : [];
+    if (recs.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "status-line";
+      empty.textContent = labels.noRecordersChecked || "No recorders checked yet.";
+      body.replaceChildren(empty);
+      return;
+    }
+    body.replaceChildren(...recs.map(rec => {
+      const card = document.createElement("div");
+      card.className = "list-card" + (rec.hasError ? " has-error" : "");
+      const head = document.createElement("div");
+      head.className = "list-card-head";
+      const left = document.createElement("div");
+      const title = document.createElement("div");
+      title.style.fontWeight = "700";
+      title.style.fontSize = "12px";
+      title.textContent = (rec.name || "NVR") + (rec.ip ? " (" + rec.ip + ")" : "");
+      const meta = document.createElement("div");
+      meta.className = "list-card-meta";
+      meta.textContent = rec.lastCheck || "";
+      left.appendChild(title);
+      left.appendChild(meta);
+      head.appendChild(left);
+
+      const right = document.createElement("div");
+      right.className = "list-card-actions";
+      right.appendChild(mkChk(labels.nvrMute || "Mute", !!rec.muted, on => {
+        send("nvr-mute", String(rec.name || "") + ":" + (on ? "on" : "off"));
+        setTimeout(refreshNvrStatus, 350);
+      }));
+      const badge = document.createElement("span");
+      badge.className = "pill " + (rec.hasError ? "err" : "ok");
+      badge.textContent = rec.hasError ? (labels.nvrErrorBadge || "ERROR") : (labels.nvrOkBadge || "OK");
+      right.appendChild(badge);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      if (rec.hasError && Array.isArray(rec.errors) && rec.errors.length > 0) {
+        const ul = document.createElement("ul");
+        ul.className = "err-list";
+        rec.errors.forEach(er => {
+          const li = document.createElement("li");
+          li.textContent = er.target ? (er.target + ": " + er.details) : String(er.details || er.type || "Error");
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+      return card;
+    }));
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openNvrModal() {
+  el("nvrModal").classList.add("open");
+  refreshNvrStatus();
+}
+function closeNvrModal() {
+  el("nvrModal").classList.remove("open");
+  if (nvrPollTimer) { clearInterval(nvrPollTimer); nvrPollTimer = null; }
+}
+el("openNvrBtn").addEventListener("click", openNvrModal);
+el("diagOpenNvrBtn").addEventListener("click", openNvrModal);
+el("closeNvrBtn").addEventListener("click", closeNvrModal);
+el("nvrCheckNowBtn").addEventListener("click", () => {
+  send("nvr-check");
+  setTimeout(refreshNvrStatus, 250);
+});
+el("nvrModal").addEventListener("click", e => { if (e.target === el("nvrModal")) closeNvrModal(); });
+
+/* Audit Log Modal */
+let auditCategory = "all";
+let auditSearchTimer = null;
+function renderAuditCats() {
+  const cats = [
+    ["all", labels.auditAll || "All"],
+    ["auth", labels.auditLogins || "Logins"],
+    ["action", labels.auditActions || "Actions"],
+    ["blocked", labels.auditBlocked || "Blocked"],
+    ["system", labels.auditSystem || "System"]
+  ];
+  el("auditCatSeg").replaceChildren(...cats.map(([k, txt]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = txt;
+    if (auditCategory === k) b.className = "active-def";
+    b.setAttribute("aria-pressed", auditCategory === k);
+    b.onclick = () => { auditCategory = k; renderAuditCats(); refreshAuditLog(); };
+    return b;
+  }));
+}
+async function refreshAuditLog() {
+  try {
+    const q = encodeURIComponent(el("auditSearchInput").value.trim());
+    const r = await fetch(location.origin + "/api/audit-log?category=" + encodeURIComponent(auditCategory) + "&q=" + q + "&limit=200", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    el("auditRetentionPill").textContent = (labels.auditRetention || "Retention: %1 days").replace("%1", String(d.retentionDays || 30));
+    const entries = Array.isArray(d.entries) ? d.entries : [];
+    const wrap = el("auditTableWrap");
+    if (entries.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "status-line";
+      empty.textContent = labels.noAuditEntries || "No audit entries found.";
+      wrap.replaceChildren(empty);
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.className = "audit-table";
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    [
+      labels.auditColTime || "Time",
+      labels.auditColType || "Type",
+      labels.auditColIp || "IP",
+      labels.auditColUser || "User",
+      labels.auditColAction || "Action",
+      labels.auditColDetail || "Detail"
+    ].forEach(h => {
+      const th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    entries.forEach(e => {
+      const tr = document.createElement("tr");
+      const tdTime = document.createElement("td"); tdTime.className = "mono nowrap"; tdTime.textContent = String(e.iso || e.isoTime || "").replace("T", " ").replace("Z", "");
+      const tdType = document.createElement("td"); tdType.className = "nowrap";
+      const pill = document.createElement("span");
+      const t = String(e.type || "");
+      pill.className = "pill" + (t.includes("fail") || t.includes("lock") || t.includes("block") ? " err" : (t === "login_ok" ? " ok" : ""));
+      pill.textContent = t;
+      tdType.appendChild(pill);
+      const tdIp = document.createElement("td"); tdIp.className = "mono nowrap"; tdIp.textContent = e.ip || "";
+      const tdUser = document.createElement("td"); tdUser.className = "nowrap"; tdUser.textContent = e.user || "";
+      const tdAct = document.createElement("td"); tdAct.className = "nowrap"; tdAct.textContent = e.action || "";
+      const tdDet = document.createElement("td"); tdDet.className = "mono detail-col"; tdDet.textContent = e.detail || "";
+      tr.append(tdTime, tdType, tdIp, tdUser, tdAct, tdDet);
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    wrap.replaceChildren(tbl);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openAuditModal() {
+  renderAuditCats();
+  el("auditModal").classList.add("open");
+  refreshAuditLog();
+}
+function closeAuditModal() { el("auditModal").classList.remove("open"); }
+el("openAuditBtn").addEventListener("click", openAuditModal);
+el("diagOpenAuditBtn").addEventListener("click", openAuditModal);
+el("refreshAuditBtn").addEventListener("click", refreshAuditLog);
+el("closeAuditBtn").addEventListener("click", closeAuditModal);
+el("auditSearchInput").addEventListener("input", () => {
+  if (auditSearchTimer) clearTimeout(auditSearchTimer);
+  auditSearchTimer = setTimeout(refreshAuditLog, 250);
+});
+el("auditModal").addEventListener("click", e => { if (e.target === el("auditModal")) closeAuditModal(); });
+
+/* Backups Modal & 2-step Restore Confirmation */
+let pendingRestoreName = "";
+let pendingRestoreStep = 1;
+
+function openRestoreConfirm(name) {
+  pendingRestoreName = name;
+  pendingRestoreStep = 1;
+  el("restoreTargetFilePill").textContent = name;
+  el("restoreStep1Banner").textContent = labels.restoreStep1Text || "Active settings will be backed up automatically before restoring this file. All current settings will be replaced.";
+  el("restoreStep1Banner").style.display = "block";
+  el("restoreStep2Banner").style.display = "none";
+  el("restoreRestartRow").style.display = "flex";
+  el("restoreRestartChk").checked = true;
+  el("restoreStep1NextBtn").style.display = "inline-flex";
+  el("restoreStep2ConfirmBtn").style.display = "none";
+  el("restoreConfirmModal").classList.add("open");
+}
+function closeRestoreConfirm() {
+  el("restoreConfirmModal").classList.remove("open");
+  pendingRestoreName = "";
+  pendingRestoreStep = 1;
+}
+el("closeRestoreConfirmBtn").addEventListener("click", closeRestoreConfirm);
+el("restoreCancelBtn").addEventListener("click", closeRestoreConfirm);
+el("restoreConfirmModal").addEventListener("click", e => { if (e.target === el("restoreConfirmModal")) closeRestoreConfirm(); });
+el("restoreStep1NextBtn").addEventListener("click", () => {
+  pendingRestoreStep = 2;
+  el("restoreStep1Banner").style.display = "none";
+  el("restoreStep2Banner").textContent = labels.restoreStep2Text || "Are you sure you know what you are doing? This will overwrite your active KVision configuration with:";
+  el("restoreStep2Banner").style.display = "block";
+  el("restoreStep1NextBtn").style.display = "none";
+  el("restoreStep2ConfirmBtn").style.display = "inline-flex";
+});
+el("restoreStep2ConfirmBtn").addEventListener("click", async () => {
+  const name = pendingRestoreName;
+  const restart = el("restoreRestartChk").checked;
+  if (!name) return;
+  closeRestoreConfirm();
+  const msg = el("backupsMsg");
+  try {
+    const r = await fetch(location.origin + "/api/backups/restore", {
+      method: "POST",
+      headers: { "X-KVision": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({ name, restart })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    msg.textContent = (labels.backupRestoredMsg || "Backup restored: %1 (safety backup: %2)")
+      .replace("%1", d.restored || name)
+      .replace("%2", d.preRestoreBackup || "");
+    msg.className = "status-line ok";
+    refreshBackups();
+    setTimeout(refresh, restart ? 3000 : 500);
+  } catch (e) {
+    msg.textContent = (labels.opFailed || "Operation failed") + ": " + e.message;
+    msg.className = "status-line err";
+  }
+});
+
+async function downloadBackup(name, mode) {
+  if (mode === "full") {
+    const warn = labels.downloadFullConfirm || "Warning: This file contains plaintext passwords, stream keys, and WebUI credentials. Download only over a trusted device and delete it when done. Continue?";
+    if (!confirm(warn)) return;
+  }
+  const msg = el("backupsMsg");
+  try {
+    const url = location.origin + "/api/backups/download?name=" + encodeURIComponent(name) + "&mode=" + encodeURIComponent(mode);
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const dlUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = dlUrl;
+    const base = name.replace(/\.[^.]+$/, "");
+    a.download = mode === "full" ? name : (base + "_sanitized.conf");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+  } catch (e) {
+    msg.textContent = (labels.opFailed || "Operation failed") + ": " + e.message;
+    msg.className = "status-line err";
+  }
+}
+
+async function refreshBackups() {
+  try {
+    const r = await fetch(location.origin + "/api/backups", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    el("backupsDirPill").textContent = d.backupDir || "";
+    el("backupsDirPill").title = d.backupDir || "";
+    const httpsOn = !!d.useHttps;
+    el("backupHttpBanner").style.display = httpsOn ? "none" : "block";
+    const files = Array.isArray(d.files) ? d.files : [];
+    const listEl = el("backupsList");
+    if (files.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "status-line";
+      empty.textContent = labels.noBackupsFound || "No backups found yet.";
+      listEl.replaceChildren(empty);
+      return;
+    }
+    listEl.replaceChildren(...files.map(f => {
+      const card = document.createElement("div");
+      card.className = "list-card";
+      const head = document.createElement("div");
+      head.className = "list-card-head";
+      const left = document.createElement("div");
+      const nameDiv = document.createElement("div");
+      nameDiv.className = "mono";
+      nameDiv.style.fontWeight = "700";
+      nameDiv.style.fontSize = "12px";
+      nameDiv.textContent = f.name;
+      const meta = document.createElement("div");
+      meta.className = "list-card-meta";
+      const dt = f.modifiedMs ? new Date(f.modifiedMs).toLocaleString() : "";
+      const srcPill = document.createElement("span");
+      srcPill.className = "pill";
+      srcPill.style.marginRight = "6px";
+      srcPill.textContent = f.source === "auto" ? (labels.backupSourceAuto || "Auto (.bak)") : (labels.backupSourceService || "Service backup");
+      meta.appendChild(srcPill);
+      meta.appendChild(document.createTextNode(dt + " \u2022 " + fmtBytes(f.sizeBytes || 0)));
+      left.appendChild(nameDiv);
+      left.appendChild(meta);
+      head.appendChild(left);
+
+      const actions = document.createElement("div");
+      actions.className = "list-card-actions";
+      const dlSan = mkBtn(labels.downloadSanitized || "Download (no passwords)", null, () => downloadBackup(f.name, "sanitized"), "primary");
+      dlSan.disabled = !httpsOn;
+      if (!httpsOn) dlSan.title = labels.backupHttpsOnly || "HTTPS required";
+      const dlFull = mkBtn(labels.downloadFull || "Download full (with passwords)", null, () => downloadBackup(f.name, "full"), "warn");
+      dlFull.disabled = !httpsOn;
+      if (!httpsOn) dlFull.title = labels.backupHttpsOnly || "HTTPS required";
+      const resBtn = mkBtn(labels.restoreBackup || "Restore", null, () => openRestoreConfirm(f.name), "danger");
+      actions.append(dlSan, dlFull, resBtn);
+      head.appendChild(actions);
+      card.appendChild(head);
+      return card;
+    }));
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openBackupsModal() {
+  el("backupsMsg").textContent = "";
+  el("backupsModal").classList.add("open");
+  refreshBackups();
+}
+function closeBackupsModal() { el("backupsModal").classList.remove("open"); }
+el("openBackupsBtn").addEventListener("click", openBackupsModal);
+el("openBackupsBtn2").addEventListener("click", openBackupsModal);
+el("refreshBackupsBtn").addEventListener("click", refreshBackups);
+el("closeBackupsBtn").addEventListener("click", closeBackupsModal);
+el("createBackupBtn").addEventListener("click", async () => {
+  const msg = el("backupsMsg");
+  try {
+    const r = await fetch(location.origin + "/api/backups/create", {
+      method: "POST",
+      headers: { "X-KVision": "1" }
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    msg.textContent = (labels.backupCreatedMsg || "Backup created: %1").replace("%1", d.file || "");
+    msg.className = "status-line ok";
+    refreshBackups();
+  } catch (e) {
+    msg.textContent = (labels.opFailed || "Operation failed") + ": " + e.message;
+    msg.className = "status-line err";
+  }
+});
+el("backupsModal").addEventListener("click", e => { if (e.target === el("backupsModal")) closeBackupsModal(); });
+
+function updateGridCanvasSize(g) {
+  const stage = el("gridStage");
+  const canvas = el("gridCanvas");
+  if (!stage || !canvas || !g) return;
+  const cols = Math.max(1, Number(g.columns || 1));
+  const rows = Math.max(1, Number(g.rows || 1));
+  const arW = Math.max(1, Number(g.aspectWidth || 16));
+  const arH = Math.max(1, Number(g.aspectHeight || 9));
+  const isDense = (cols >= 7 || rows >= 7);
+  stage.classList.toggle("dense", isDense);
+  canvas.classList.toggle("dense", isDense);
+
+  const pad = isDense ? 6 : 8;
+  const gap = isDense ? 3 : 5;
+  const totalGapW = (cols - 1) * gap;
+  const totalGapH = (rows - 1) * gap;
+  const availW = Math.max(120, stage.clientWidth - pad * 2);
+  const availH = Math.max(120, stage.clientHeight - pad * 2);
+
+  const layoutRatio = (arW * cols) / (arH * rows);
+  let innerW = Math.max(1, availW - totalGapW);
+  let innerH = Math.max(1, availH - totalGapH);
+  if (innerW / innerH <= layoutRatio) {
+    innerH = innerW / layoutRatio;
+  } else {
+    innerW = innerH * layoutRatio;
+  }
+  const minCellH = 44;
+  if (innerH / rows < minCellH) {
+    innerH = minCellH * rows;
+    innerW = innerH * layoutRatio;
+  }
+  const gridW = Math.round(innerW + totalGapW);
+  const gridH = Math.round(innerH + totalGapH);
+
+  canvas.style.width = gridW + "px";
+  canvas.style.height = gridH + "px";
+  canvas.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+  canvas.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
+}
+
+window.addEventListener("resize", () => {
+  if (lastGridData && el("gridModal").classList.contains("open")) {
+    updateGridCanvasSize(lastGridData);
+  }
+});
+
+function renderGrid(g) {
+  lastGridData = g;
+  const cols = Math.max(1, g.columns || 1);
+  const rows = Math.max(1, g.rows || 1);
+  const sum = g.summary || {};
+
+  if (capturedWindowId !== activeGridWindowId || (capturedLayoutName && (g.layoutName || "") !== capturedLayoutName)) {
+    capturedFrames = {};
+    capturedLayoutName = "";
+    capturedWindowId = -1;
+    el("captureTimePill").style.display = "none";
+    el("clearFramesBtn").style.display = "none";
+  }
+
+  el("gridTitle").textContent = (g.layoutName || (labels.gridPreview || "Live grid preview"));
+  el("gridDimPill").textContent = cols + "\u00d7" + rows;
+  el("gridFlowPill").textContent = (labels.gridFlowing || "Flowing") + ": " + (sum.flowing || 0) + "/" + (sum.active || 0);
+  el("gridGpuPill").textContent = "GPU: " + (sum.gpu || 0) + "  CPU: " + (sum.cpu || 0);
+  el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
+
+  updateGridCanvasSize(g);
+  const canvas = el("gridCanvas");
+
+  const frag = document.createDocumentFragment();
+  for (const c of (g.cells || [])) {
+    const frameSrc = (!c.empty && capturedFrames) ? capturedFrames[String(c.index)] : "";
+    const tile = document.createElement("div");
+    tile.className = "tile " + (c.state || "empty") + (frameSrc ? " has-frame" : "");
+    if (c.colSpan > 1) tile.style.gridColumn = "span " + c.colSpan;
+    if (c.rowSpan > 1) tile.style.gridRow = "span " + c.rowSpan;
+
+    if (frameSrc) {
+      const img = document.createElement("img");
+      const fm = String(c.videoFillMode || g.videoFillMode || "stretch");
+      const fitCls = fm === "fit" ? "fit-contain" : (fm === "fill" ? "fit-cover" : "fit-stretch");
+      img.className = "tile-frame " + fitCls;
+      img.src = frameSrc;
+      img.alt = c.cameraName || "";
+      tile.appendChild(img);
+    }
+
+    if (!c.empty) {
+      const top = document.createElement("div");
+      top.className = "badges-top";
+
+      const b1 = document.createElement("div");
+      b1.className = "badge" + (c.quality === "SUB" ? " sub" : "");
+      const qSpan = document.createElement("span");
+      qSpan.className = c.quality === "SUB" ? "q-sub" : "q-main";
+      qSpan.textContent = (c.quality || "SUB") + " | " + (c.protocol || "RTSP");
+      b1.appendChild(qSpan);
+
+      const sep1 = document.createElement("span"); sep1.className = "sep"; sep1.textContent = "|"; b1.appendChild(sep1);
+      const fpsSpan = document.createElement("span"); fpsSpan.textContent = (c.fps || 0) + " FPS"; b1.appendChild(fpsSpan);
+
+      if (c.bitrate) {
+        const sep2 = document.createElement("span"); sep2.className = "sep"; sep2.textContent = "|"; b1.appendChild(sep2);
+        const brSpan = document.createElement("span"); brSpan.textContent = c.bitrate; b1.appendChild(brSpan);
+      }
+
+      const sep3 = document.createElement("span"); sep3.className = "sep"; sep3.textContent = "|"; b1.appendChild(sep3);
+      const hwSpan = document.createElement("span");
+      hwSpan.className = c.hwDecoding ? "t-gpu" : "t-cpu";
+      hwSpan.textContent = c.hwDecoding ? "GPU" : "CPU";
+      b1.appendChild(hwSpan);
+      top.appendChild(b1);
+
+      const b2 = document.createElement("div");
+      b2.className = "badge " + (c.hwDecoding ? "gpu" : "cpu");
+      const parts = [c.hwDecoding ? "GPU" : "CPU", c.decoder || "Software"];
+      if (c.codec) parts.push(c.codec);
+      if (c.vramMB > 0) parts.push("~" + Number(c.vramMB).toFixed(1) + " MB VRAM");
+      b2.textContent = parts.join(" | ");
+      top.appendChild(b2);
+      tile.appendChild(top);
+    }
+
+    const mid = document.createElement("div");
+    mid.className = "flow-center";
+    const lbl = document.createElement("span");
+    lbl.className = "state-label";
+    if (c.state === "flowing") {
+      const d = document.createElement("span"); d.className = "live-dot"; lbl.appendChild(d);
+      const t = document.createElement("span"); t.textContent = labels.stateFlowing || "Stream active & flowing"; lbl.appendChild(t);
+    } else if (c.state === "connecting") {
+      lbl.textContent = labels.stateConnecting || "Connecting\u2026";
+    } else if (c.state === "error") {
+      lbl.textContent = labels.stateError || "Offline / error";
+    } else if (c.state === "paused") {
+      lbl.textContent = labels.statePaused || "Paused";
+    } else {
+      lbl.textContent = labels.stateEmpty || "Empty slot";
+    }
+    mid.appendChild(lbl);
+    if (!c.empty) {
+      const bar = document.createElement("div");
+      bar.className = "flow-bar";
+      mid.appendChild(bar);
+    }
+    tile.appendChild(mid);
+
+    if (!c.empty && c.cameraName) {
+      const cam = document.createElement("div");
+      cam.className = "cam-badge";
+      cam.textContent = c.cameraName;
+      tile.appendChild(cam);
+    }
+    frag.appendChild(tile);
+  }
+  canvas.replaceChildren(frag);
+}
+
+async function refreshGrid() {
+  const reqWin = activeGridWindowId;
+  try {
+    const r = await fetch(location.origin + "/api/grid?window=" + reqWin, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    if (reqWin !== activeGridWindowId) return;
+    renderGrid(data);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+
 refresh();
 setInterval(refresh, 5000);
+setInterval(() => {
+  if (!isOfflineState && appUptimeBaseSec !== null) updateAppUptimePill();
+}, 1000);
 </script>
 </body>
 </html>

@@ -36,7 +36,6 @@ public:
     Q_INVOKABLE void installGpuDriver();
     Q_INVOKABLE void setRemotePort(int port, bool open);
     // Starts KVision again once this process has exited. The caller saves settings and quits.
-    Q_INVOKABLE void relaunchAfterExit();
 
 signals:
     void stateChanged();
