@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - fork: cloudit24/KVision
+
+### Documentation
+* **README rewritten** for this edition, with credits for KVision, cctv-viewer and NoCapOS. The detailed parts moved to `docs/FEATURES.md`, `docs/BUILDING.md` and `docs/TROUBLESHOOTING.md`.
+
 ## [3.2.0-station.2] - fork: cloudit24/KVision
 
 ### NoCapOS
