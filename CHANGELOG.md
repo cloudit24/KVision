@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - fork: cloudit24/KVision
 
+### Windows
+* **Smaller download**: the Windows packages now use an FFmpeg built with only the parts KVision needs (`tools/build_ffmpeg_windows.sh`). All of FFmpeg's own video formats, AV1, GPU decoding and clip downloads are kept. The FFmpeg, x264 and dav1d licences are now included.
+
 ### Documentation
 * **README rewritten** for this edition, with credits for KVision, cctv-viewer and NoCapOS. The detailed parts moved to `docs/FEATURES.md`, `docs/BUILDING.md` and `docs/TROUBLESHOOTING.md`.
 
