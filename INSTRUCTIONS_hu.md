@@ -1,9 +1,7 @@
 # KVision felhasználói kézikönyv
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Támogasd a projektet:** Ha hasznosnak találod a KVisiont és tetszik a szoftver, támogathatod a fejlesztését azzal, hogy [meghívsz egy kávéra](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> A **KVision (Station)** a [cloudit24](https://github.com/cloudit24/KVision) által karbantartott kiadás. Hozzáadja a streamtitkosítást használó rögzítők visszafejtését, a webböngészős távvezérlést és a kameraállomás beállítását Linuxon. Alapja a [KVision](https://github.com/Arkanista/KVision) (szerző: Arkanista) és a [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) (szerző: Evgeny S. Maksimov).
 
 > [!MEGJEGYZÉS]
 > Ezt a használati útmutatót a mesterséges intelligencia (AI) segítségével automatikusan lefordították és formázták.

@@ -1,9 +1,7 @@
 # Посібник користувача KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Підтримайте проєкт:** Якщо KVision корисний для вас і вам подобається програмне забезпечення, ви можете підтримати його розробку, [купивши мені каву](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** — це видання, яке підтримує [cloudit24](https://github.com/cloudit24/KVision). Воно додає розшифрування для реєстраторів з увімкненим шифруванням потоку, віддалене керування з веббраузера та налаштування станції камер у Linux. Базується на [KVision](https://github.com/Arkanista/KVision) від Arkanista та [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) від Evgeny S. Maksimov.
 
 > [!ПРИМІТКА]
 > Цю інструкцію з експлуатації було автоматично перекладено та відформатовано за допомогою штучного інтелекту (AI).

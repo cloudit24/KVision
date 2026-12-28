@@ -1,9 +1,7 @@
 # Manual de utilizare pentru KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Susține proiectul:** Dacă găsești util KVision și îți place aplicația, poți susține dezvoltarea acesteia [cumpărându-mi o cafea](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** este ediția întreținută de [cloudit24](https://github.com/cloudit24/KVision). Adaugă decriptarea pentru recordere cu criptarea fluxului activată, control de la distanță dintr-un browser web și configurarea ca stație de camere pe Linux. Se bazează pe [KVision](https://github.com/Arkanista/KVision) de Arkanista și [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) de Evgeny S. Maksimov.
 
 > [!NOTĂ]
 > Acest manual de instrucțiuni a fost tradus și formatat automat cu ajutorul Inteligenței Artificiale (AI).

@@ -1,9 +1,7 @@
 # Användarmanual för KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Stöd projektet:** Om du tycker att KVision är användbart och gillar programvaran kan du stödja dess utveckling genom att [bjuda mig på en kaffe](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** är utgåvan som underhålls av [cloudit24](https://github.com/cloudit24/KVision). Den lägger till dekryptering för inspelare med strömkryptering, fjärrstyrning från en webbläsare och konfiguration som kamerastation på Linux. Den bygger på [KVision](https://github.com/Arkanista/KVision) av Arkanista och [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) av Evgeny S. Maksimov.
 
 > [!OBS]
 > Den här bruksanvisningen har automatiskt översatts och formaterats med hjälp av artificiell intelligens (AI).

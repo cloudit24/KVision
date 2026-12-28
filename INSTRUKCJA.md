@@ -1,9 +1,7 @@
 # Instrukcja Obsługi programu KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Wsparcie projektu:** Jeśli program KVision jest dla Ciebie przydatny i podoba Ci się wykonana praca, możesz wesprzeć rozwój projektu [stawiając mi kawę](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** to edycja rozwijana przez [cloudit24](https://github.com/cloudit24/KVision). Dodaje odszyfrowywanie obrazu z rejestratorów z włączonym szyfrowaniem strumienia, zdalne sterowanie z przeglądarki oraz konfigurację stacji monitoringu w systemie Linux. Bazuje na [KVision](https://github.com/Arkanista/KVision) (autor: Arkanista) i [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) (autor: Evgeny S. Maksimov).
 
 > [!NOTE]
 > Ta instrukcja obsługi została przygotowana, sformatowana i przetłumaczona przy użyciu sztucznej inteligencji (AI).

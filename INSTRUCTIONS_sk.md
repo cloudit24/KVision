@@ -1,9 +1,7 @@
 # Používateľská príručka pre KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Podporte projekt:** Ak je pre vás KVision užitočný a softvér sa vám páči, môžete podporiť jeho vývoj tým, že [mi kúpite kávu](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** je edícia, ktorú spravuje [cloudit24](https://github.com/cloudit24/KVision). Pridáva dešifrovanie pre rekordéry so zapnutým šifrovaním streamu, vzdialené ovládanie z webového prehliadača a nastavenie kamerovej stanice v Linuxe. Vychádza z [KVision](https://github.com/Arkanista/KVision) (autor Arkanista) a [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) (autor Evgeny S. Maksimov).
 
 > [!POZNÁMKA]
 > Tento návod na použitie bol automaticky preložený a naformátovaný s pomocou umelej inteligencie (AI).

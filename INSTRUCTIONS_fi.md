@@ -1,9 +1,7 @@
 # KVisionin käyttöopas
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Tue projektia:** Jos pidät KVisionia hyödyllisenä ja pidät ohjelmistosta, voit tukea sen kehitystä [ostamalla minulle kahvin](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** on versio, jota ylläpitää [cloudit24](https://github.com/cloudit24/KVision). Se lisää salauksen purun tallentimille, joissa on käytössä suoratoiston salaus, etäohjauksen verkkoselaimesta sekä kamera-aseman käyttöönoton Linuxissa. Se perustuu ohjelmiin [KVision](https://github.com/Arkanista/KVision) (tekijä Arkanista) ja [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) (tekijä Evgeny S. Maksimov).
 
 > [!HUOM]
 > Tämä käyttöohje on käännetty ja muotoiltu automaattisesti tekoälyn (AI) avulla.

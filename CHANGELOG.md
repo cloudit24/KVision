@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 ### Windows
 * **Smaller download**: the Windows packages now use an FFmpeg built with only the parts KVision needs (`tools/build_ffmpeg_windows.sh`). All of FFmpeg's own video formats, AV1, GPU decoding and clip downloads are kept. The FFmpeg, x264 and dav1d licences are now included.
 
+### User manual
+* **Raw code in the manual window**: note blocks, tables, small headings and an image link were shown as plain code. They now display properly, web links open in the browser, and Arabic text is no longer cut off.
+* The manuals now introduce this edition and credit KVision and cctv-viewer, in place of the donation link.
+
 ### Documentation
 * **README rewritten** for this edition, with credits for KVision, cctv-viewer and NoCapOS. The detailed parts moved to `docs/FEATURES.md`, `docs/BUILDING.md` and `docs/TROUBLESHOOTING.md`.
 

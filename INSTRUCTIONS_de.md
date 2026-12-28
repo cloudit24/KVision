@@ -1,9 +1,7 @@
 # Benutzerhandbuch für KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Projekt unterstützen:** Wenn Sie KVision nützlich finden und Ihnen die Software gefällt, können Sie die Weiterentwicklung unterstützen, indem Sie [mir einen Kaffee spendieren](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** ist die von [cloudit24](https://github.com/cloudit24/KVision) gepflegte Ausgabe. Sie ergänzt die Entschlüsselung für Rekorder mit aktivierter Stream-Verschlüsselung, die Fernsteuerung über den Webbrowser und die Einrichtung als Kamerastation unter Linux. Sie basiert auf [KVision](https://github.com/Arkanista/KVision) von Arkanista und [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) von Evgeny S. Maksimov.
 
 > [!NOTE]
 > Diese Bedienungsanleitung wurde mithilfe künstlicher Intelligenz (KI) automatisch übersetzt und formatiert.

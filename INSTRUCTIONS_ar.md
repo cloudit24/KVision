@@ -1,9 +1,7 @@
 # دليل المستخدم لبرنامج KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **دعم المشروع:** إذا وجدتم KVision مفيداً وأعجبكم البرنامج، يمكنكم دعم استمرار تطويره من خلال [شراء قهوة لي](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** هو الإصدار الذي يطوّره [cloudit24](https://github.com/cloudit24/KVision). يضيف فك تشفير أجهزة التسجيل التي تستخدم تشفير البث، والتحكم عن بُعد من متصفح الويب، وإعداد محطة كاميرات على Linux. وهو مبني على [KVision](https://github.com/Arkanista/KVision) من Arkanista و[cctv-viewer](https://github.com/iEvgeny/cctv-viewer) من Evgeny S. Maksimov.
 
 > [!ملاحظة]
 > تمت ترجمة دليل التعليمات هذا وتنسيقه تلقائيًا بمساعدة الذكاء الاصطناعي (AI).

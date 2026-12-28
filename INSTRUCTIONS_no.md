@@ -1,9 +1,7 @@
 # Brukerhåndbok for KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Støtt prosjektet:** Hvis du finner KVision nyttig og liker programvaren, kan du støtte utviklingen ved å [spandere en kaffe på meg](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** er utgaven som vedlikeholdes av [cloudit24](https://github.com/cloudit24/KVision). Den legger til dekryptering for opptakere med strømkryptering, fjernstyring fra en nettleser og oppsett som kamerastasjon på Linux. Den er basert på [KVision](https://github.com/Arkanista/KVision) av Arkanista og [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) av Evgeny S. Maksimov.
 
 > [!MERK]
 > Denne bruksanvisningen er automatisk oversatt og formatert ved hjelp av kunstig intelligens (AI).

@@ -1,9 +1,7 @@
 # Εγχειρίδιο χρήστη για το KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Υποστηρίξτε το έργο:** Εάν βρίσκετε το KVision χρήσιμο και σας αρέσει το λογισμικό, μπορείτε να υποστηρίξετε την ανάπτυξή του [κερνώντας με έναν καφέ](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> Το **KVision (Station)** είναι η έκδοση που συντηρεί ο λογαριασμός [cloudit24](https://github.com/cloudit24/KVision). Προσθέτει αποκρυπτογράφηση για καταγραφικά με κρυπτογράφηση ροής, απομακρυσμένο έλεγχο από πρόγραμμα περιήγησης και ρύθμιση σταθμού καμερών σε Linux. Βασίζεται στο [KVision](https://github.com/Arkanista/KVision) του Arkanista και στο [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) του Evgeny S. Maksimov.
 
 > [!ΣΗΜΕΙΩΣΗ]
 > Αυτό το εγχειρίδιο οδηγιών έχει μεταφραστεί και μορφοποιηθεί αυτόματα με τη βοήθεια της Τεχνητής Νοημοσύνης (AI).

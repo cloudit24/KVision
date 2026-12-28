@@ -69,6 +69,35 @@ Window {
         return rawMarkdownText.indexOf(anchor);
     }
 
+    // "> [!NOTE]" and plain "> " blocks -> an indented paragraph. Expects escaped text.
+    function quoteToHtml(block) {
+        var body = block.replace(/^&gt; ?/gm, "").replace(/^\[![^\]\n]*\]\s*/, "").trim().replace(/\n/g, "<br/>");
+        return "<table width='100%' cellspacing='0' cellpadding='0' style='margin-top: 6px; margin-bottom: 6px;'><tr>"
+            + "<td style='padding: 2px 0 2px 10px;'>" + body + "</td></tr></table>\n";
+    }
+
+    // "| a | b |" rows with a "|---|---|" line after the header -> an HTML table.
+    function tableToHtml(block) {
+        var rows = block.trim().split("\n");
+        if (rows.length < 2 || !/^[|\s:\-]+$/.test(rows[1])) {
+            return block;
+        }
+        var out = "<table width='100%' cellspacing='0' cellpadding='5' border='1' style='margin-top: 6px; margin-bottom: 6px; border-collapse: collapse; border-color: #2a3540;'>";
+        for (var i = 0; i < rows.length; ++i) {
+            if (i === 1) {
+                continue;
+            }
+            var tag = i === 0 ? "th" : "td";
+            var cells = rows[i].trim().replace(/^\||\|$/g, "").split("|");
+            out += "<tr>";
+            for (var c = 0; c < cells.length; ++c) {
+                out += "<" + tag + " align='left'>" + cells[c].trim() + "</" + tag + ">";
+            }
+            out += "</tr>";
+        }
+        return out + "</table>\n";
+    }
+
     function markdownToHtml(md) {
         if (!md) return "";
         
@@ -159,10 +188,14 @@ Window {
             return getIconHtml(iconName);
         });
             
+        html = html.replace(/(?:^&gt;.*(?:\n|$))+/gm, quoteToHtml);
+        html = html.replace(/(?:^\|.*\|[ \t]*(?:\n|$))+/gm, tableToHtml);
+
         // Headers: # Header -> <h1>Header</h1> (lower margins to fix chapter spacing)
         html = html.replace(/^#\s+(.+)$/gm, "<h1 style='color: #00f5d4; font-size: 18px; font-weight: bold; margin-top: 14px; margin-bottom: 6px;'>$1</h1>");
         html = html.replace(/^##\s+(.+)$/gm, "<h2 style='color: #00f5d4; font-size: 15px; font-weight: bold; margin-top: 12px; margin-bottom: 4px;'>$1</h2>");
         html = html.replace(/^###\s+(.+)$/gm, "<h3 style='color: #ff7a00; font-size: 12px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h3>");
+        html = html.replace(/^####\s+(.+)$/gm, "<h4 style='color: #eeeeee; font-size: 12px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h4>");
         
         // Bold: **text** -> <b>text</b>
         html = html.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
@@ -189,8 +222,8 @@ Window {
         html = html.replace(/\n\n/g, "<br/>");
         
         // Clean up redundant breaks around headers, code blocks and horizontal rules
-        html = html.replace(/(<\/h[1-3]>|<\/pre>|<hr[^>]*\/?>)\s*(?:<br\s*\/?>\s*)+/gi, "$1");
-        html = html.replace(/(?:<br\s*\/?>\s*)+(<h[1-3][^>]*>|<pre[^>]*>|<hr[^>]*\/?>)/gi, "$1");
+        html = html.replace(/(<\/h[1-4]>|<\/pre>|<\/table>|<hr[^>]*\/?>)\s*(?:<br\s*\/?>\s*)+/gi, "$1");
+        html = html.replace(/(?:<br\s*\/?>\s*)+(<h[1-4][^>]*>|<pre[^>]*>|<table[^>]*>|<hr[^>]*\/?>)/gi, "$1");
         
         return html;
     }
@@ -206,6 +239,7 @@ Window {
             width: scroll.width - 24
             textFormat: Text.RichText
             wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignLeft // automatic alignment misplaces right-to-left rich text
             color: "#eeeeee"
             font {
                 pixelSize: 13
@@ -214,6 +248,10 @@ Window {
             lineHeight: 1.3
             
             onLinkActivated: {
+                if (/^https?:/.test(link)) {
+                    Qt.openUrlExternally(link);
+                    return;
+                }
                 var anchor = link;
                 if (anchor.indexOf("#") === 0) {
                     anchor = anchor.substring(1);

@@ -1,9 +1,7 @@
 # KVision Kullanım Kılavuzu
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Projeyi Destekleyin:** KVision'ı faydalı buluyor ve yazılımı beğeniyorsanız, [bana bir kahve ısmarlayarak](https://buymeacoffee.com/arkanis) gelişimini destekleyebilirsiniz! ☕
+> [!NOTE]
+> **KVision (Station)**, [cloudit24](https://github.com/cloudit24/KVision) tarafından sürdürülen sürümdür. Akış şifrelemesi açık kayıt cihazları için şifre çözme, web tarayıcısından uzaktan kontrol ve Linux üzerinde kamera istasyonu kurulumu ekler. Arkanista tarafından geliştirilen [KVision](https://github.com/Arkanista/KVision) ve Evgeny S. Maksimov tarafından geliştirilen [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) temel alınmıştır.
 
 > [!NOT]
 > Bu kullanım kılavuzu Yapay Zeka (AI) yardımıyla otomatik olarak tercüme edilmiş ve formatlanmıştır.

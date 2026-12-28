@@ -1,9 +1,7 @@
 # KVision 用户手册
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **支持本项目：** 如果您觉得 KVision 对您有帮助并且喜欢这款软件，可以通过[请我喝杯咖啡](https://buymeacoffee.com/arkanis)来支持它的持续开发！☕
+> [!NOTE]
+> **KVision (Station)** 是由 [cloudit24](https://github.com/cloudit24/KVision) 维护的版本。它增加了对启用码流加密的录像机的解密、通过网页浏览器进行远程控制,以及在 Linux 上设置摄像头监控站的功能。它基于 Arkanista 的 [KVision](https://github.com/Arkanista/KVision) 和 Evgeny S. Maksimov 的 [cctv-viewer](https://github.com/iEvgeny/cctv-viewer)。
 
 > [!注意]
 > 本使用说明书已在人工智能 (AI) 的帮助下自动翻译和格式化。

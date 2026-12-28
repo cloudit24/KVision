@@ -1,9 +1,7 @@
 # Gebruikershandleiding voor KVision
 
-<a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
-
-> [!TIP]
-> **Ondersteun het project:** Als je KVision nuttig vindt en van de software geniet, kun je de ontwikkeling ondersteunen door [een kopje koffie voor me te kopen](https://buymeacoffee.com/arkanis)! ☕
+> [!NOTE]
+> **KVision (Station)** is de editie die wordt onderhouden door [cloudit24](https://github.com/cloudit24/KVision). Ze voegt ontsleuteling toe voor recorders met streamversleuteling, bediening op afstand via een webbrowser en de inrichting als camerastation op Linux. Ze is gebaseerd op [KVision](https://github.com/Arkanista/KVision) van Arkanista en [cctv-viewer](https://github.com/iEvgeny/cctv-viewer) van Evgeny S. Maksimov.
 
 > [!NOTE]
 > Deze handleiding is automatisch vertaald en opgemaakt met behulp van kunstmatige intelligentie (AI).
