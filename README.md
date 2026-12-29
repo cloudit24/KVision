@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cloudit24/KVision/releases/tag/v3.3.3-station.1"><img src="https://img.shields.io/badge/release-3.3.3--station.1-00c8b4.svg" alt="Release 3.3.3-station.1"></a>
+  <a href="https://github.com/cloudit24/KVision/releases/tag/v3.3.3-station.2"><img src="https://img.shields.io/badge/release-3.3.3--station.2-00c8b4.svg" alt="Release 3.3.3-station.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64-555.svg" alt="Platform: Linux x86_64">
 </p>
@@ -41,6 +41,7 @@ It includes everything in KVision 3.3.3 and installs over an existing KVision, k
 |---|---|
 | **Encrypted recorders** | Decrypts live view, playback, clip downloads and thumbnails with the recorder's stream key. The key support is now shared with KVision; this edition maintains and packages it. |
 | **Dark and light theme** | A redesigned live view bar, settings window and Recorders page, with a theme switch in the settings. |
+| **Smooth scrolling in recordings** | Every camera shows the picture while you drag the timeline, and the timeline glides. |
 | **One-command install** | Finds the right package for the system. Works on Debian, Ubuntu, their derivatives and NoCapOS. |
 | **Camera station setup** | Optional: graphics driver, automatic login and KVision full screen at login. |
 | **NoCapOS support** | Runs on NoCapOS, both installed from its ISO and on top of Debian or Ubuntu. |
@@ -56,7 +57,7 @@ From KVision itself: synchronized multi-camera playback, motion markers on the t
 Run this as your normal user, not as root:
 
 ```bash
-curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.3.3-station.1/install.sh | sh
+curl -fsSL https://github.com/cloudit24/KVision/releases/download/v3.3.3-station.2/install.sh | sh
 ```
 
 The installer asks whether to set the PC up as a [camera station](#camera-station). To answer in advance, end the command with `| sh -s -- --station` or `| sh -s -- --no-station`.
@@ -69,7 +70,7 @@ The installer asks whether to set the PC up as a [camera station](#camera-statio
 | NoCapOS on top of Debian or Ubuntu | `.deb` | Update button |
 | NoCapOS from its ISO | Flatpak | The newer release's install command |
 
-The [release page](https://github.com/cloudit24/KVision/releases/tag/v3.3.3-station.1) also has automatically built Windows and Arch Linux files. They are not covered by this edition's testing, and the installer, camera station setup and in-app updates do not apply to them.
+The [release page](https://github.com/cloudit24/KVision/releases/tag/v3.3.3-station.2) also has automatically built Windows and Arch Linux files. They are not covered by this edition's testing, and the installer, camera station setup and in-app updates do not apply to them.
 
 The installer is [`tools/install_deb.sh`](tools/install_deb.sh), if you want to read it first.
 
@@ -132,6 +133,7 @@ It is off by default. The password is stored as a hash and never sent as plain t
 | Area | Status |
 |---|---|
 | Decryption: live view, playback, downloads | Confirmed on a real encrypted Hikvision recorder (`.deb` version) |
+| Smooth scrolling in recordings | Tested with a stand-in recorder; not yet on a real one |
 | Sound from encrypted cameras | Not confirmed |
 | Installer | Tested on all six supported Debian and Ubuntu versions |
 | NoCapOS | Tested in containers; not yet on an installed PC |

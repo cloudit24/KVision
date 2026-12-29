@@ -2,7 +2,7 @@
 
 Name:           kvision
 Version:        %{?pkg_version:%{pkg_version}}%{!?pkg_version:3.3.3}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        KVision - NVR and IP camera viewing application
 
 License:        GPL-3.0-or-later

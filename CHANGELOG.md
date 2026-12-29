@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] - fork: cloudit24/KVision
+## [3.3.3-station.2] - 2026-12-29 - fork: cloudit24/KVision
 
 ### Smooth scrolling in recordings
 * **The picture follows the playhead**: dragging the red line shows the picture at that time on every camera, instead of only after letting go. Parts without a recording say so while you drag over them.

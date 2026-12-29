@@ -22,8 +22,8 @@ set -eu
 # Debian leaves these out of a normal user's PATH, which would hide ufw and firewall-cmd.
 PATH="$PATH:/usr/local/sbin:/usr/sbin:/sbin"
 
-RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.3.3-station.1}"
-PKG_VERSION="${KVISION_PKG_VERSION:-3.3.3-2}"
+RELEASE_URL="${KVISION_RELEASE_URL:-https://github.com/cloudit24/KVision/releases/download/v3.3.3-station.2}"
+PKG_VERSION="${KVISION_PKG_VERSION:-3.3.3-3}"
 
 say()  { printf '[*] %s\n' "$*"; }
 ok()   { printf '[+] %s\n' "$*"; }
